@@ -378,7 +378,6 @@ private fun GuitarApp(
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     screenState.SaveableStateProvider(model.screen) {
                         when (model.screen) {
-                            SCREEN_PLAY -> PlayScreen(model, tuning, left, audioReady, instrument)
                             SCREEN_CHORDS -> ChordPanel(tuning, model, audioReady, instrument, left)
                             SCREEN_SCALES -> ScalePanel(tuning, left, audioReady, instrument)
                             SCREEN_TOOLS -> ToolsPanel(audioReady, metronome)
