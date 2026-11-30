@@ -12,6 +12,12 @@ class StageTest {
         assertEquals(emptyList<Pair<Int, Int>>(), decodeChords(""))
     }
 
+    @Test fun preferredShapesMatchCommonOpenChords() {
+        assertEquals(listOf(3, 2, 0, 0, 0, 3), preferredVoicing(Standard, 7, ChordTypes[0])?.frets)
+        assertEquals(listOf(-1, 3, 2, 0, 1, 0), preferredVoicing(Standard, 0, ChordTypes[0])?.frets)
+        assertEquals(listOf(0, 2, 2, 0, 0, 0), preferredVoicing(Standard, 4, ChordTypes[1])?.frets)
+    }
+
     @Test fun chordSymbolsAreCompact() {
         assertEquals("G", chordSymbol(7, 0))
         assertEquals("Em", chordSymbol(4, 1))
@@ -22,8 +28,10 @@ class StageTest {
 
     @Test fun everyDefaultChordHasAPlayableStandardVoicing() {
         for ((root, type) in DefaultChordSet) {
-            val shape = voicings(Standard, root, type).first()
+            val shape = checkNotNull(preferredVoicing(Standard, root, ChordTypes[type]))
             assertTrue(chordName(root, type), shape.frets.count { it >= 0 } >= 4)
+            val bass = shape.frets.indexOfFirst { it >= 0 }
+            assertEquals(chordName(root, type), root, (Standard.notes[bass] + shape.frets[bass]) % 12)
         }
     }
 }

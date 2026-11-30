@@ -319,7 +319,7 @@ private fun ChordColumn(model: GuitarModel, tuning: Tuning, instrument: Instrume
     val shapes by produceState(emptyMap<Pair<Int, Int>, List<Int>?>(), options.chords, chordTuning, instrument) {
         value = withContext(Dispatchers.Default) {
             options.chords.associateWith { (root, type) ->
-                voicings(chordTuning, root, type, instrument.frets).firstOrNull()?.frets?.let { frets ->
+                preferredVoicing(chordTuning, root, ChordTypes[type], instrument.frets)?.frets?.let { frets ->
                     if (instrument == Instrument.TWELVE) frets.flatMap { listOf(it, it) } else frets
                 }
             }

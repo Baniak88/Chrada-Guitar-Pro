@@ -96,3 +96,15 @@ internal fun voicings(tuning: Tuning, root: Int, type: Pattern, fretCount: Int =
     visit(0, 0, fretCount + 1, 0, 0)
     return found.sortedWith(compareBy({ it.frets.max() }, { it.frets.count { fret -> fret < 0 } }, { it.frets.sum() }))
 }
+
+/** The shape a player would reach for first: root in the bass, most sounding strings, lowest position. */
+internal fun preferredVoicing(tuning: Tuning, root: Int, type: Pattern, fretCount: Int = 22): Voicing? {
+    val all = voicings(tuning, root, type, fretCount)
+    val low = all.filter { it.frets.max() <= 5 }.ifEmpty { all }
+    fun bass(voicing: Voicing): Int {
+        val string = voicing.frets.indexOfFirst { it >= 0 }
+        return if (string < 0) 1 else if ((tuning.notes[string] + voicing.frets[string]) % 12 == root) 0 else 1
+    }
+    return low.minWithOrNull(compareBy<Voicing>({ bass(it) }, { -it.frets.count { fret -> fret >= 0 } },
+        { it.frets.max() }, { it.frets.sum() }))
+}
