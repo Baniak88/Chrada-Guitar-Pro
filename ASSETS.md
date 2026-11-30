@@ -22,6 +22,6 @@ The fretboard, chord diagrams, and launcher icon were drawn for Chrada Guitar Pr
 
 | Original artwork or educational content | Repository path | SHA-256 of the source file |
 | --- | --- | --- |
-| Fretboard and chord diagrams | `app/src/main/java/com/chrada/guitar/MainActivity.kt` | `6b842ef4d51d2275068497ba8643457158544de058e66223a81702f28899460b` |
+| Fretboard and chord diagrams | `app/src/main/java/com/chrada/guitar/MainActivity.kt` | `3519d5d62b127777ebff74e82bf8df8d58e64243b177a03dfe5448a902cc0396` |
 | Lesson text and exercise notation | `app/src/main/java/com/chrada/guitar/Lessons.kt` | `f296a943fb3a9de4cb007b1acb443f96e907f0c6a4d7f511f5b481cd364c4cff` |
 | Launcher artwork | `app/src/main/res/drawable/ic_chrada.xml` | `a379d9b031f9d3249e3266eaa8649d6324d684cec71243037e45d71297d0fc2d` |

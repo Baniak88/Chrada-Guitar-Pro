@@ -489,6 +489,7 @@ private fun ScalePanel(tuning: Tuning, left: Boolean, ready: Boolean, instrument
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ChordPanel(tuning: Tuning, model: GuitarModel, ready: Boolean, instrument: Instrument, left: Boolean) {
     val database = PlayerDatabase.get(LocalContext.current)
@@ -574,7 +575,7 @@ private fun ChordPanel(tuning: Tuning, model: GuitarModel, ready: Boolean, instr
                     Text(stringResource(R.string.shape_index, index + 1, results.size))
                     TextButton({ model.shapeIndex = index + 1 }, enabled = index < results.lastIndex) { Text(stringResource(R.string.next)) }
                 }
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(enabled = ready, onClick = {
                         frets.forEachIndexed { string, fret ->
                             if (fret >= 0) GuitarNotes.pluck(string, tuning.notes[string] + fret, 0.75f)

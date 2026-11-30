@@ -29,7 +29,8 @@ class AppSmokeTest {
         rule.waitUntil(5_000) {
             rule.onAllNodesWithText(strings.getString(R.string.use_chord)).fetchSemanticsNodes().isNotEmpty()
         }
-        rule.onNodeWithText(strings.getString(R.string.use_chord)).performScrollTo().performClick()
+        rule.onNodeWithText(strings.getString(R.string.use_chord))
+            .performScrollTo().assertIsDisplayed().performClick()
         rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertExists()
     }
 
@@ -81,7 +82,10 @@ class AppSmokeTest {
                     rule.onAllNodesWithText(rule.activity.getString(R.string.use_chord)).fetchSemanticsNodes().isNotEmpty()
                 }
             } else if (id == R.string.backing) {
-                rule.waitUntil(5_000) { rule.onAllNodesWithText(rule.activity.getString(R.string.play)).fetchSemanticsNodes().size > 1 }
+                rule.waitUntil(5_000) {
+                    rule.onAllNodesWithText("Copper Blues", substring = true).fetchSemanticsNodes().isNotEmpty() ||
+                        rule.onAllNodesWithText("Miedziany blues", substring = true).fetchSemanticsNodes().isNotEmpty()
+                }
             }
             capture(name)
         }
