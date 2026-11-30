@@ -21,13 +21,29 @@ import org.junit.runner.RunWith
 class AppSmokeTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
 
+    private fun go(screen: Int) {
+        rule.waitForIdle()
+        if (rule.onAllNodesWithTag("nav-$screen").fetchSemanticsNodes().isEmpty()) {
+            if (rule.onAllNodesWithTag("nav-0").fetchSemanticsNodes().isNotEmpty()) {
+                rule.onNodeWithTag("nav-0").performSemanticsAction(SemanticsActions.OnClick)
+                rule.waitForIdle()
+            }
+            if (rule.onAllNodesWithTag("nav-$screen").fetchSemanticsNodes().isEmpty()) {
+                rule.onNodeWithContentDescription(rule.activity.getString(R.string.menu)).performClick()
+                rule.waitForIdle()
+            }
+        }
+        rule.onNodeWithTag("nav-$screen").performSemanticsAction(SemanticsActions.OnClick)
+        rule.waitForIdle()
+    }
+
     @Test fun launchAndBrowseChords() {
         val strings = rule.activity.resources
         rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertIsDisplayed()
         rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).performTouchInput {
             swipe(centerLeft + androidx.compose.ui.geometry.Offset(20f, 4f), centerRight)
         }
-        rule.onNode(hasText(strings.getString(R.string.chords)) and hasClickAction()).performClick()
+        rule.onNodeWithContentDescription(strings.getString(R.string.chords)).performClick()
         rule.onNodeWithText(strings.getString(R.string.search_chords)).assertIsDisplayed()
         rule.waitUntil(5_000) {
             rule.onAllNodesWithText(strings.getString(R.string.use_chord)).fetchSemanticsNodes().isNotEmpty()
@@ -35,17 +51,35 @@ class AppSmokeTest {
         rule.onNodeWithText(strings.getString(R.string.use_chord))
             .performScrollTo().assertIsDisplayed().performClick()
         rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertIsDisplayed()
-        rule.onNodeWithText(strings.getString(R.string.change_chord)).assertIsDisplayed()
+        rule.waitUntil(5_000) {
+            rule.onAllNodesWithContentDescription(chordName(0, 0)).fetchSemanticsNodes().isNotEmpty()
+        }
+        rule.onNodeWithContentDescription(chordName(0, 0)).assertIsDisplayed()
+        rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).performTouchInput {
+            swipe(topCenter + androidx.compose.ui.geometry.Offset(0f, 4f), bottomCenter - androidx.compose.ui.geometry.Offset(0f, 4f))
+        }
     }
 
     @Test fun moreScreenOpensSecondaryToolsAndReturns() {
         val strings = rule.activity.resources
-        rule.onNode(hasText(strings.getString(R.string.more)) and hasClickAction()).performClick()
+        go(SCREEN_MORE)
         rule.onNode(hasText(strings.getString(R.string.tools)) and hasClickAction()).performScrollTo().performClick()
         rule.onNode(hasText(strings.getString(R.string.metronome)) and hasClickAction()).performClick()
         rule.onNodeWithText(strings.getString(R.string.start)).assertIsDisplayed()
         rule.onNodeWithContentDescription(strings.getString(R.string.back)).performClick()
         rule.onNode(hasText(strings.getString(R.string.scales)) and hasClickAction()).performScrollTo().performClick()
+        rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertIsDisplayed()
+        go(SCREEN_EFFECTS)
+        rule.onNodeWithText(Effect.TONE.en).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test fun optionsChangeCapoAndReturnToStage() {
+        val strings = rule.activity.resources
+        rule.onNodeWithContentDescription(strings.getString(R.string.options)).performClick()
+        rule.onNodeWithContentDescription(strings.getString(R.string.capo_up)).performClick()
+        rule.onNodeWithText(strings.getString(R.string.capo, 1)).assertIsDisplayed()
+        rule.onNodeWithContentDescription(strings.getString(R.string.capo_down)).performClick()
+        rule.onNodeWithText(strings.getString(R.string.done)).performClick()
         rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertIsDisplayed()
     }
 
@@ -87,29 +121,30 @@ class AppSmokeTest {
         rule.waitUntil(10_000) { rule.activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE }
         rule.onNodeWithContentDescription(rule.activity.getString(R.string.fretboard)).assertIsDisplayed()
         capture("02-play-landscape")
+        rule.onNode(hasText(rule.activity.getString(R.string.chord_mode)) and hasClickAction())
+            .performSemanticsAction(SemanticsActions.OnClick)
+        rule.waitUntil(10_000) {
+            rule.onAllNodesWithContentDescription(chordName(7, 0)).fetchSemanticsNodes().isNotEmpty()
+        }
+        capture("03-play-chords-landscape")
         rule.activityRule.scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT }
         rule.waitUntil(10_000) { rule.activity.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT }
+        capture("04-play-chords-portrait")
 
         val destinations = listOf(
-            R.string.chords to "03-chords",
-            R.string.scales to "04-scales",
-            R.string.learn to "05-learn",
-            R.string.backing to "06-backing",
-            R.string.effects to "07-effects",
-            R.string.tools to "08-tools",
-            R.string.more to "09-more",
+            R.string.chords to "05-chords",
+            R.string.scales to "06-scales",
+            R.string.learn to "07-learn",
+            R.string.backing to "08-backing",
+            R.string.effects to "09-effects",
+            R.string.tools to "10-tools",
+            R.string.more to "11-more",
         )
-        val secondary = setOf(R.string.scales, R.string.effects, R.string.tools)
+        val screens = mapOf(R.string.chords to SCREEN_CHORDS, R.string.scales to SCREEN_SCALES, R.string.learn to SCREEN_LEARN,
+            R.string.backing to SCREEN_BACKING, R.string.effects to SCREEN_EFFECTS, R.string.tools to SCREEN_TOOLS,
+            R.string.more to SCREEN_MORE)
         for ((id, name) in destinations) {
-            if (id in secondary) {
-                rule.onNode(hasText(rule.activity.getString(R.string.more)) and hasClickAction())
-                    .performSemanticsAction(SemanticsActions.OnClick)
-                rule.onNode(hasText(rule.activity.getString(id)) and hasClickAction())
-                    .performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
-            } else {
-                rule.onNode(hasText(rule.activity.getString(id)) and hasClickAction())
-                    .performSemanticsAction(SemanticsActions.OnClick)
-            }
+            go(screens.getValue(id))
             if (id == R.string.chords) {
                 rule.waitUntil(5_000) {
                     rule.onAllNodesWithText(rule.activity.getString(R.string.use_chord)).fetchSemanticsNodes().isNotEmpty()
@@ -125,6 +160,9 @@ class AppSmokeTest {
             }
             capture(name)
         }
+        rule.onNode(hasText(rule.activity.getString(R.string.options)) and hasClickAction()).performScrollTo().performClick()
+        rule.onNodeWithContentDescription(rule.activity.getString(R.string.capo_up)).assertIsDisplayed()
+        capture("12-options")
     }
 
     @Test fun bundledAudioCanBeReadByAndroidAndRenderedNatively() {

@@ -7,7 +7,7 @@
 namespace chrada {
 class Effects {
 public:
-    static constexpr int count = 15;
+    static constexpr int count = 20;
 
     void set(int index, float amount) {
         if (index >= 0 && index < count) {
@@ -43,6 +43,25 @@ public:
             input = std::tanh(drive * (input + 0.025f)) - std::tanh(drive * 0.025f);
             input *= 0.64f;
         }
+        if (amounts[15] > 0) {
+            const float rectified = std::abs(input);
+            octaveDc += (rectified - octaveDc) * 30.0f / rate;
+            input = input * (1 - 0.55f * amounts[15]) + (rectified - octaveDc) * 1.5f * amounts[15];
+        }
+        if (amounts[16] > 0) {
+            ringPhase += 6.28318530718f * (160 + 640 * amounts[16]) / rate;
+            if (ringPhase >= 6.28318530718f) ringPhase -= 6.28318530718f;
+            input = input * (1 - amounts[16]) + input * std::sin(ringPhase) * amounts[16];
+        }
+        if (amounts[17] > 0) {
+            const float levels = std::pow(2.0f, 12 - 9 * amounts[17]);
+            const int hold = 1 + static_cast<int>(amounts[17] * 15 * rate / 44100.0f);
+            if (++crushCount >= hold) {
+                crushCount = 0;
+                crushHeld = std::round(input * levels) / levels;
+            }
+            input = crushHeld;
+        }
         if (amounts[13] > 0) {
             ampLow += (input - ampLow) * std::min(4200.0f / rate, 0.9f);
             input = std::tanh((input - 0.64f * ampLow) * (1.5f + 12 * amounts[13]))
@@ -54,6 +73,11 @@ public:
             cabCone += (input - cabBass - cabCone) * k;
             cabOutput += (cabCone - cabOutput) * k;
             input = cabOutput;
+        }
+        if (amounts[19] > 0) {
+            const float cutoff = 9000 - 8400 * amounts[19];
+            toneLow += (input - toneLow) * (1 - std::exp(-6.28318530718f * cutoff / rate));
+            input = toneLow;
         }
         if (amounts[4] > 0) {
             eqLow += (input - eqLow) * 1650.0f / rate;
@@ -77,6 +101,13 @@ public:
             input += phased * amounts[8] * 0.65f;
         }
         if (amounts[9] > 0) input *= 1 - lfo(tremoloPhase, 4.7f, rate) * amounts[9];
+        if (amounts[18] > 0) {
+            const float shifted = tap(vibe, vibePosition,
+                (0.002f + lfo(vibePhase, 5.6f, rate) * 0.0045f * amounts[18]) * rate);
+            vibe[vibePosition] = input;
+            vibePosition = (vibePosition + 1) % vibe.size();
+            input = shifted;
+        }
         const float chorus = amounts[6];
         const float flanger = amounts[7];
         if (chorus > 0 || flanger > 0) {
@@ -128,10 +159,13 @@ private:
 
     std::array<float, count> amounts{};
     std::array<float, 4096> modulation{};
+    std::array<float, 2048> vibe{};
     std::array<float, 65536> delay{};
     std::array<std::array<float, 8192>, 4> room{};
     std::array<float, 4> damp{}, phaser{};
-    size_t modPosition = 0, delayPosition = 0, roomPosition = 0;
+    size_t modPosition = 0, delayPosition = 0, roomPosition = 0, vibePosition = 0;
+    int crushCount = 0;
+    float octaveDc = 0, ringPhase = 0, crushHeld = 0, toneLow = 0, vibePhase = 0;
     float envelopeGate = 0, envelopeComp = 0, open = 0;
     float eqLow = 0, wahLow = 0, wahBand = 0, ampLow = 0, cabBass = 0, cabCone = 0, cabOutput = 0;
     float wahPhase = 0, chorusPhase = 0, flangerPhase = 0, phaserPhase = 0, tremoloPhase = 0;

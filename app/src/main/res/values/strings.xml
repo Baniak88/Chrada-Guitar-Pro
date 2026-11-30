@@ -79,7 +79,6 @@
     <string name="free_play">Free</string>
     <string name="solo_mode">Solo</string>
     <string name="chord_mode">Chord</string>
-    <string name="choose_chord">Choose a chord</string>
     <string name="use_chord">Strum on fretboard</string>
     <string name="favorites">Favorites</string>
     <string name="add_favorite">Add favorite</string>
@@ -100,8 +99,6 @@
     <string name="effects_hint">Overdrive, delay, reverb and 50 presets</string>
     <string name="tools_hint">Tuner, metronome, recording, tab import, MIDI</string>
     <string name="setup_hint">Guitar type, tuning and left-handed mode</string>
-    <string name="choose_chord_hint">Pick a chord, then strum across the strings to play it.</string>
-    <string name="change_chord">Change chord</string>
     <string name="zoom_in">Show fewer frets</string>
     <string name="zoom_out">Show more frets</string>
     <string name="move_lower">Move toward the nut</string>
@@ -114,4 +111,28 @@
     <string name="midi_short">MIDI</string>
     <string name="key">Key</string>
     <string name="speed">Tempo</string>
+    <string name="menu">Menu</string>
+    <string name="options">Play options</string>
+    <string name="options_hint">Capo, note names, let ring, vibration, language</string>
+    <string name="capo">Capo: fret %1$d</string>
+    <string name="capo_short">Capo %1$d</string>
+    <string name="capo_up">Move capo up</string>
+    <string name="capo_down">Move capo down</string>
+    <string name="note_names">Show note names</string>
+    <string name="let_ring">Let notes ring after lifting a finger</string>
+    <string name="haptics">Vibrate on touch</string>
+    <string name="note_buttons">Note buttons for screen readers</string>
+    <string name="language">Language</string>
+    <string name="language_system">System</string>
+    <string name="stop_recording">Stop recording</string>
+    <string name="record_saved">Take ready. Open Tools, Recording to play or export it.</string>
+    <string name="neck_position">Neck position, frets %1$d to %2$d</string>
+    <string name="add_chord">Add chord</string>
+    <string name="add">Add</string>
+    <string name="cancel">Cancel</string>
+    <string name="remove_chord_hint">Long-press a chord in the panel to remove it.</string>
+    <string name="remove_chord">Remove %1$s</string>
+    <string name="preset">Preset</string>
+    <string name="all_effects_off">Turn all effects off</string>
+    <string name="stop_backing">Stop backing track</string>
 </resources>

@@ -79,7 +79,6 @@
     <string name="free_play">Swobodnie</string>
     <string name="solo_mode">Solo</string>
     <string name="chord_mode">Akord</string>
-    <string name="choose_chord">Wybierz akord</string>
     <string name="use_chord">Zagraj na gryfie</string>
     <string name="favorites">Ulubione</string>
     <string name="add_favorite">Dodaj do ulubionych</string>
@@ -100,8 +99,6 @@
     <string name="effects_hint">Przester, delay, pogłos i 50 presetów</string>
     <string name="tools_hint">Stroik, metronom, nagrywanie, import tabulatur, MIDI</string>
     <string name="setup_hint">Rodzaj gitary, strój i tryb dla leworęcznych</string>
-    <string name="choose_chord_hint">Wybierz akord, a potem przeciągnij palcem po strunach, aby go zagrać.</string>
-    <string name="change_chord">Zmień akord</string>
     <string name="zoom_in">Pokaż mniej progów</string>
     <string name="zoom_out">Pokaż więcej progów</string>
     <string name="move_lower">W stronę siodełka</string>
@@ -114,4 +111,28 @@
     <string name="midi_short">MIDI</string>
     <string name="key">Tonacja</string>
     <string name="speed">Tempo</string>
+    <string name="menu">Menu</string>
+    <string name="options">Opcje gry</string>
+    <string name="options_hint">Kapodaster, nazwy dźwięków, wybrzmiewanie, wibracje, język</string>
+    <string name="capo">Kapodaster: próg %1$d</string>
+    <string name="capo_short">Kapo %1$d</string>
+    <string name="capo_up">Przesuń kapodaster wyżej</string>
+    <string name="capo_down">Przesuń kapodaster niżej</string>
+    <string name="note_names">Pokaż nazwy dźwięków</string>
+    <string name="let_ring">Wybrzmiewanie po oderwaniu palca</string>
+    <string name="haptics">Wibracja przy dotyku</string>
+    <string name="note_buttons">Przyciski dźwięków dla czytników ekranu</string>
+    <string name="language">Język</string>
+    <string name="language_system">Systemowy</string>
+    <string name="stop_recording">Zatrzymaj nagrywanie</string>
+    <string name="record_saved">Nagranie gotowe. Otwórz Narzędzia, Nagrywanie, aby je odtworzyć lub wyeksportować.</string>
+    <string name="neck_position">Pozycja na gryfie, progi od %1$d do %2$d</string>
+    <string name="add_chord">Dodaj akord</string>
+    <string name="add">Dodaj</string>
+    <string name="cancel">Anuluj</string>
+    <string name="remove_chord_hint">Przytrzymaj akord w panelu, aby go usunąć.</string>
+    <string name="remove_chord">Usuń %1$s</string>
+    <string name="preset">Preset</string>
+    <string name="all_effects_off">Wyłącz wszystkie efekty</string>
+    <string name="stop_backing">Zatrzymaj podkład</string>
 </resources>

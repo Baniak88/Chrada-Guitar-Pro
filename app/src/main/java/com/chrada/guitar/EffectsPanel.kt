@@ -33,6 +33,11 @@ internal enum class Effect(val en: String, val pl: String, val controlEn: String
     WAH("Auto wah", "Wah automatyczny", "Mix", "Domieszka"),
     AMP("Amp", "Wzmacniacz", "Gain", "Wzmocnienie"),
     CAB("Cabinet", "Kolumna", "Damping", "Tłumienie"),
+    OCTAVE("Octave up", "Oktawa w górę", "Octave level", "Poziom oktawy"),
+    RING("Ring modulator", "Modulator kołowy", "Mix and frequency", "Domieszka i częstotliwość"),
+    CRUSH("Bitcrusher", "Bitcrusher", "Reduction", "Redukcja"),
+    VIBE("Pitch vibrato", "Wibrato wysokości", "Depth", "Głębokość"),
+    TONE("Tone", "Barwa", "Darkness", "Przyciemnienie"),
 }
 
 internal data class FxPreset(val en: String, val pl: String, val chain: Map<Effect, Float>)
@@ -91,6 +96,16 @@ internal val FxPresets =
         preset("Filter echoes", "Echo z filtrem", WAH to 48, DELAY to 40, REVERB to 38),
         preset("Sparse picking", "Oszczędne kostkowanie", GATE to 22, DELAY to 29, EQ to 21),
         preset("Solid rhythm", "Zwarty rytm", COMPRESSOR to 51, EQ to 20, AMP to 19, CAB to 19),
+        preset("Octave lead", "Solówka z oktawą", OCTAVE to 55, OVERDRIVE to 38, CAB to 26),
+        preset("Octave fuzz", "Fuzz z oktawą", OCTAVE to 72, FUZZ to 46, CAB to 35),
+        preset("Bell tones", "Dzwonki", RING to 45, REVERB to 40),
+        preset("Robot ring", "Robotyczny ring", RING to 82, DELAY to 22),
+        preset("Lo-fi tape", "Taśma lo-fi", CRUSH to 38, TONE to 42, CHORUS to 22),
+        preset("8-bit lead", "Solówka 8-bit", CRUSH to 74, DELAY to 26),
+        preset("Warbling vibrato", "Falujące wibrato", VIBE to 52, REVERB to 26),
+        preset("Seasick chorus", "Chorus z wibratem", VIBE to 34, CHORUS to 41, DELAY to 18),
+        preset("Jazz warmth", "Ciepły jazz", TONE to 46, COMPRESSOR to 18, REVERB to 18),
+        preset("Dark doom", "Mroczny doom", TONE to 62, DISTORTION to 70, GATE to 30, CAB to 52),
     )
 
 internal object GuitarEffects {
@@ -115,51 +130,76 @@ internal object GuitarEffects {
     fun snapshot() = if (bypass) List(levels.size) { 0f } else levels.toList()
 }
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun EffectsPanel() {
     val polish = LocalConfiguration.current.locales[0].language == "pl"
     val selected = FxPresets.indexOfFirst { preset ->
         Effect.entries.all { (preset.chain[it] ?: 0f) == GuitarEffects.levels[it.ordinal] }
     }
-    var effectIndex by rememberSaveable { mutableIntStateOf(0) }
-    val effect = Effect.entries[effectIndex]
     val editable = !GuitarNotes.recording
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        StudioCard {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.bypass), Modifier.weight(1f))
-                val label = stringResource(R.string.bypass)
-                Switch(GuitarEffects.bypass, GuitarEffects::changeBypass,
-                    modifier = Modifier.semantics { contentDescription = label }, enabled = editable)
-            }
-            val names = FxPresets.map { if (polish) it.pl else it.en }
-            Choice(if (selected < 0) stringResource(R.string.custom_fx) else names[selected], names, editable) { index ->
-                Effect.entries.forEach { GuitarEffects.set(it, FxPresets[index].chain[it] ?: 0f) }
-            }
-            val active = Effect.entries.filter { GuitarEffects.levels[it.ordinal] > 0f }
-            if (active.isNotEmpty()) {
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    active.forEach {
-                        FilterChip(effect == it, { effectIndex = it.ordinal },
-                            label = { Text(if (polish) it.pl else it.en) })
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val columns = when {
+            maxWidth >= 840.dp -> 3
+            maxWidth >= 520.dp -> 2
+            else -> 1
+        }
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            StudioCard {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val names = FxPresets.map { if (polish) it.pl else it.en }
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.preset), style = MaterialTheme.typography.labelLarge)
+                        Choice(if (selected < 0) stringResource(R.string.custom_fx) else names[selected], names, editable) { index ->
+                            Effect.entries.forEach { GuitarEffects.set(it, FxPresets[index].chain[it] ?: 0f) }
+                        }
                     }
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        val label = stringResource(R.string.bypass)
+                        Text(label, style = MaterialTheme.typography.labelMedium)
+                        Switch(GuitarEffects.bypass, GuitarEffects::changeBypass,
+                            modifier = Modifier.semantics { contentDescription = label }, enabled = editable)
+                    }
+                }
+                TextButton(enabled = editable && Effect.entries.any { GuitarEffects.levels[it.ordinal] > 0f },
+                    onClick = { Effect.entries.forEach { GuitarEffects.set(it, 0f) } }) {
+                    Text(stringResource(R.string.all_effects_off))
+                }
+            }
+            Effect.entries.chunked(columns).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    row.forEach { effect -> PedalCard(effect, polish, editable, Modifier.weight(1f)) }
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
-        StudioCard {
-            Choice(if (polish) effect.pl else effect.en, Effect.entries.map { if (polish) it.pl else it.en }) {
-                effectIndex = it
+    }
+}
+
+@Composable
+private fun PedalCard(effect: Effect, polish: Boolean, editable: Boolean, modifier: Modifier) {
+    val level = GuitarEffects.levels[effect.ordinal]
+    val on = level > 0f
+    val name = if (polish) effect.pl else effect.en
+    Surface(
+        modifier, shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+        color = if (on && !GuitarEffects.bypass) MaterialTheme.colorScheme.primaryContainer
+        else MaterialTheme.colorScheme.surfaceContainer,
+    ) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(name, style = MaterialTheme.typography.titleMedium)
+                    Text("${if (polish) effect.controlPl else effect.controlEn} · ${(level * 100).roundToInt()}%",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Switch(on, { GuitarEffects.set(effect, if (it) 0.5f else 0f) }, enabled = editable,
+                    modifier = Modifier.semantics { contentDescription = name })
             }
-            val level = GuitarEffects.levels[effectIndex]
-            Text("${if (polish) effect.controlPl else effect.controlEn} · ${(level * 100).roundToInt()}%",
-                style = MaterialTheme.typography.titleMedium)
             Slider(level, { GuitarEffects.set(effect, it) }, enabled = editable)
-            TextButton(enabled = level > 0 && editable, onClick = { GuitarEffects.set(effect, 0f) }) {
-                Text(stringResource(R.string.disable_effect))
-            }
         }
     }
 }
