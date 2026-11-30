@@ -96,7 +96,7 @@
     <string name="instrument_title">Instrument &amp; tuning</string>
     <string name="instrument">Instrument</string>
     <string name="scales_hint">Highlight any of 32 scales on the fretboard</string>
-    <string name="effects_hint">Overdrive, delay, reverb and 50 presets</string>
+    <string name="effects_hint">20 effects including overdrive, delay and reverb, with 60 presets</string>
     <string name="tools_hint">Tuner, metronome, recording, tab import, MIDI</string>
     <string name="setup_hint">Guitar type, tuning and left-handed mode</string>
     <string name="zoom_in">Show fewer frets</string>

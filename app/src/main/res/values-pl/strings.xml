@@ -96,7 +96,7 @@
     <string name="instrument_title">Instrument i strój</string>
     <string name="instrument">Instrument</string>
     <string name="scales_hint">Podświetl jedną z 32 skal na gryfie</string>
-    <string name="effects_hint">Przester, delay, pogłos i 50 presetów</string>
+    <string name="effects_hint">20 efektów, m.in. przester, delay i pogłos, oraz 60 presetów</string>
     <string name="tools_hint">Stroik, metronom, nagrywanie, import tabulatur, MIDI</string>
     <string name="setup_hint">Rodzaj gitary, strój i tryb dla leworęcznych</string>
     <string name="zoom_in">Pokaż mniej progów</string>
