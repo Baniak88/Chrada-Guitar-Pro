@@ -11,18 +11,18 @@ Use JDK 17 and install Android platform 36, build-tools 35.0.0, NDK 27.2.1247901
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-On GitHub, open the Android Actions run and download the `chrada-guitar-pro-debug` artifact. It contains `app-debug.apk` and `app-debug.apk.sha256`. Check the download from the extracted directory with `sha256sum -c app-debug.apk.sha256`. The artifact uses Android's debug signing certificate. A release signing key is separate.
+Each successful push build also replaces the `debug-latest` pre-release on the repository's Releases page with `chrada-guitar-pro-debug.apk`, its `.sha256` file, and emulator screenshots, so the APK can be downloaded directly on a phone. Alternatively, open the Android Actions run and download the `chrada-guitar-pro-debug` artifact. It contains `app-debug.apk` and `app-debug.apk.sha256`. Check the download from the extracted directory with `sha256sum -c app-debug.apk.sha256`. The artifact uses Android's debug signing certificate. A release signing key is separate.
 
 ## Use
 
-Portrait layouts use top tabs. Wide landscape layouts use side navigation. The Android Actions run also exports PNG captures in the `studio-screens` artifact.
+Portrait layouts use a bottom navigation bar and landscape layouts use a side rail, each with five sections: **Play**, **Chords**, **Learn**, **Backing**, and **More**. **More** opens Scales, Effects, Tools, and instrument settings. Android's Back gesture returns to the previous level. While a backing track plays, a mini player with a Stop button stays above every screen.
 
-- **Play** offers free play, solo, and chord strumming. Open **Setup** to change the instrument, tuning, or handedness. Swipe across strings and use the fret controls below the board to change position. Enable individual note buttons for screen reader use.
-- **Chords** supports labeled chord diagrams, alternate shapes, playback, favorites, and sending a selected shape to the fretboard. **Scales** highlights the chosen scale on the same fretboard.
+- **Play** has three modes (Free, Solo, Chord) and one-tap technique chips. The chip in the header changes the instrument, tuning, or handedness. Swipe across strings to strum. The arrows beside the fretboard move along the neck and the − and + buttons change how many frets are visible. Enable individual note buttons for screen reader use.
+- **Chords** selects a root and chord type from chips or by search. Each chord shows a diagram, alternate shapes, playback, a favorite star, and **Strum on fretboard**. **Scales** highlights the chosen scale on the same fretboard.
 - **Learn** provides original lessons in both languages with tab, a count-in, variable tempo, note and timing feedback, and saved scores.
-- **Backing** provides offline arrangements filtered by tonic and tempo. The player continues across app tabs and has its own volume and loop controls.
+- **Backing** provides offline arrangements filtered by key and tempo chips, with volume and loop controls.
 - **Effects** provides an adjustable guitar signal chain, presets, and global bypass.
-- **Tools** includes a microphone tuner, metronome, session recording, playback, WAV and MIDI export, six-line ASCII tab import, and available Android MIDI ports. The tuner requests microphone access when started. Recordings capture virtual guitar note events and effects settings. Keep exported takes through Android's document picker.
+- **Tools** shows one tool at a time: microphone tuner, metronome, session recording with WAV and MIDI export, six-line ASCII tab import, and Android MIDI ports. The tuner requests microphone access when started. Recordings capture virtual guitar note events and effects settings. Keep exported takes through Android's document picker.
 
 ## Verification
 

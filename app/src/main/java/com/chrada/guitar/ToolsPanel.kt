@@ -58,27 +58,47 @@ internal fun RunMetronome(state: MetronomeState, audioReady: Boolean) {
 
 @Composable
 internal fun ToolsPanel(audioReady: Boolean, metronome: MetronomeState) {
-    Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        StudioCard {
-            StudioHeading(R.string.metronome)
-            Text(stringResource(R.string.tempo, metronome.tempo), style = MaterialTheme.typography.headlineSmall)
-            Slider(metronome.tempo.toFloat(), { metronome.tempo = it.roundToInt() }, valueRange = 35f..220f)
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Button(onClick = { metronome.running = !metronome.running }, enabled = audioReady) {
-                    Text(stringResource(if (metronome.running) R.string.stop else R.string.start))
+    var tool by rememberSaveable { mutableIntStateOf(0) }
+    val names = listOf(R.string.tuner_short, R.string.metronome, R.string.recording, R.string.tab_short, R.string.midi_short)
+        .map { stringResource(it) }
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        ChipRow(names, tool) { tool = it }
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            when (tool) {
+                0 -> StudioCard { TunerPanel(audioReady) }
+                1 -> StudioCard {
+                    StudioHeading(R.string.metronome)
+                    Text(stringResource(R.string.tempo, metronome.tempo), style = MaterialTheme.typography.displaySmall)
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        OutlinedButton({ metronome.tempo = (metronome.tempo - 1).coerceAtLeast(35) }) { Text("−1") }
+                        Slider(metronome.tempo.toFloat(), { metronome.tempo = it.roundToInt() }, Modifier.weight(1f).padding(horizontal = 8.dp),
+                            valueRange = 35f..220f)
+                        OutlinedButton({ metronome.tempo = (metronome.tempo + 1).coerceAtMost(220) }) { Text("+1") }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Button(onClick = { metronome.running = !metronome.running }, enabled = audioReady) {
+                            Text(stringResource(if (metronome.running) R.string.stop else R.string.start))
+                        }
+                        if (metronome.beat > 0) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                for (beat in 1..4) {
+                                    Surface(Modifier.size(18.dp), shape = androidx.compose.foundation.shape.CircleShape,
+                                        color = if (beat == metronome.beat) MaterialTheme.colorScheme.primary
+                                        else MaterialTheme.colorScheme.surfaceVariant) {}
+                                }
+                            }
+                            Text(stringResource(R.string.beat, metronome.beat))
+                        }
+                    }
                 }
-                if (metronome.beat > 0) {
-                    Text(stringResource(R.string.beat, metronome.beat), Modifier.padding(top = 12.dp))
-                }
+                2 -> StudioCard { RecordingPanel(audioReady) }
+                3 -> StudioCard { TabPanel(audioReady) }
+                else -> StudioCard { MidiPanel(audioReady) }
             }
         }
-        StudioCard { TunerPanel(audioReady) }
-        StudioCard { RecordingPanel(audioReady) }
-        StudioCard { TabPanel(audioReady) }
-        StudioCard { MidiPanel(audioReady) }
     }
 }
 

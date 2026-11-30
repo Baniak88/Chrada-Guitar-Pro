@@ -18,10 +18,10 @@ The bank conversion scripts under `tools/` verify source hashes or pinned Git bl
 
 The 100 bundled backing arrangements were created for this project from ten original progressions and ten groove arrangements. `tools/build_backings.py` renders them using the steel and bass banks and three CC0 recordings from the [Versilian Community Sample Library](https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e). `app/src/main/assets/backing/percussion.json` records the source paths and hashes, `VCSL-LICENSE.txt` records the license, and `catalog.json` records each arrangement, path, and Ogg checksum.
 
-The fretboard, chord diagrams, and launcher icon were drawn for Chrada Guitar Pro. The English and Polish lesson text and exercises were authored for this project in `Lessons.kt`. The project uses algorithmic cabinet and room filters and includes no third-party impulse responses.
+The fretboard, chord diagrams, and launcher icon were drawn for Chrada Guitar Pro. The navigation and control glyphs in `StudioUi.kt` reuse SVG path data from Google's [Material icons](https://github.com/google/material-design-icons) (Apache License 2.0): play arrow, apps grid, school, music note, more, tune, arrow back, stop, star, chevrons, add, remove, and close. The English and Polish lesson text and exercises were authored for this project in `Lessons.kt`. The project uses algorithmic cabinet and room filters and includes no third-party impulse responses.
 
 | Original artwork or educational content | Repository path | SHA-256 of the source file |
 | --- | --- | --- |
-| Fretboard and chord diagrams | `app/src/main/java/com/chrada/guitar/MainActivity.kt` | `c19909dd5ebd828f865b9ec044d92ac9777c5db2b52f1e1fe950bd4daffcc6bf` |
+| Fretboard and chord diagrams | `app/src/main/java/com/chrada/guitar/MainActivity.kt` | `1ea65b4ce370ba9cfc1157213ba08e30cf4cb0c48fc8e1bfa8b061adeef54e63` |
 | Lesson text and exercise notation | `app/src/main/java/com/chrada/guitar/Lessons.kt` | `f296a943fb3a9de4cb007b1acb443f96e907f0c6a4d7f511f5b481cd364c4cff` |
 | Launcher artwork | `app/src/main/res/drawable/ic_chrada.xml` | `a379d9b031f9d3249e3266eaa8649d6324d684cec71243037e45d71297d0fc2d` |

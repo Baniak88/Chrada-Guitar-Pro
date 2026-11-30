@@ -34,13 +34,24 @@ class AppSmokeTest {
         }
         rule.onNodeWithText(strings.getString(R.string.use_chord))
             .performScrollTo().assertIsDisplayed().performClick()
-        rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertExists()
+        rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertIsDisplayed()
+        rule.onNodeWithText(strings.getString(R.string.change_chord)).assertIsDisplayed()
+    }
+
+    @Test fun moreScreenOpensSecondaryToolsAndReturns() {
+        val strings = rule.activity.resources
+        rule.onNode(hasText(strings.getString(R.string.more)) and hasClickAction()).performClick()
+        rule.onNode(hasText(strings.getString(R.string.tools)) and hasClickAction()).performScrollTo().performClick()
+        rule.onNode(hasText(strings.getString(R.string.metronome)) and hasClickAction()).performClick()
+        rule.onNodeWithText(strings.getString(R.string.start)).assertIsDisplayed()
+        rule.onNodeWithContentDescription(strings.getString(R.string.back)).performClick()
+        rule.onNode(hasText(strings.getString(R.string.scales)) and hasClickAction()).performScrollTo().performClick()
+        rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertIsDisplayed()
     }
 
     @Test fun instrumentSetupOpensAndReturnsToPlayableFretboard() {
         val strings = rule.activity.resources
-        val setup = strings.getString(R.string.instrument_setup)
-        rule.onNode(hasText(setup) and hasClickAction()).performClick()
+        rule.onNodeWithTag("setup").performClick()
         val leftHand = rule.onNodeWithContentDescription(strings.getString(R.string.left_handed))
         leftHand.assertIsDisplayed()
         leftHand.performClick()
@@ -76,6 +87,8 @@ class AppSmokeTest {
         rule.waitUntil(10_000) { rule.activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE }
         rule.onNodeWithContentDescription(rule.activity.getString(R.string.fretboard)).assertIsDisplayed()
         capture("02-play-landscape")
+        rule.activityRule.scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT }
+        rule.waitUntil(10_000) { rule.activity.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT }
 
         val destinations = listOf(
             R.string.chords to "03-chords",
@@ -84,10 +97,19 @@ class AppSmokeTest {
             R.string.backing to "06-backing",
             R.string.effects to "07-effects",
             R.string.tools to "08-tools",
+            R.string.more to "09-more",
         )
+        val secondary = setOf(R.string.scales, R.string.effects, R.string.tools)
         for ((id, name) in destinations) {
-            rule.onNode(hasText(rule.activity.getString(id)) and hasClickAction())
-                .performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+            if (id in secondary) {
+                rule.onNode(hasText(rule.activity.getString(R.string.more)) and hasClickAction())
+                    .performSemanticsAction(SemanticsActions.OnClick)
+                rule.onNode(hasText(rule.activity.getString(id)) and hasClickAction())
+                    .performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+            } else {
+                rule.onNode(hasText(rule.activity.getString(id)) and hasClickAction())
+                    .performSemanticsAction(SemanticsActions.OnClick)
+            }
             if (id == R.string.chords) {
                 rule.waitUntil(5_000) {
                     rule.onAllNodesWithText(rule.activity.getString(R.string.use_chord)).fetchSemanticsNodes().isNotEmpty()

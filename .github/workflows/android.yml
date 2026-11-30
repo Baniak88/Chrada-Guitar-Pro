@@ -87,3 +87,46 @@ jobs:
           name: studio-screens
           path: ui-screens/*.png
           if-no-files-found: error
+
+  publish-apk:
+    needs: [debug-apk, emulator-smoke]
+    if: always() && needs.debug-apk.result == 'success' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-debug-apk
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: chrada-guitar-pro-debug
+          path: dist
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: studio-screens
+          path: screens
+      - name: Publish rolling debug pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+          EMULATOR: ${{ needs.emulator-smoke.result }}
+        run: |
+          set -eu
+          cd dist
+          sha256sum -c app-debug.apk.sha256
+          cp app-debug.apk chrada-guitar-pro-debug.apk
+          sha256sum chrada-guitar-pro-debug.apk > chrada-guitar-pro-debug.apk.sha256
+          set -- chrada-guitar-pro-debug.apk chrada-guitar-pro-debug.apk.sha256
+          if ls ../screens/*.png >/dev/null 2>&1; then
+            (cd ../screens && zip -q ../dist/screenshots.zip ./*.png)
+            set -- "$@" screenshots.zip
+          fi
+          checksum=$(cut -d' ' -f1 chrada-guitar-pro-debug.apk.sha256)
+          notes="Debug APK built from ${BRANCH} at ${SHA}. Emulator test job: ${EMULATOR}. Signed with the Android debug key, so it is not a store release. SHA-256: ${checksum}"
+          gh release delete debug-latest --repo "$REPO" --cleanup-tag --yes || true
+          gh release create debug-latest "$@" --repo "$REPO" --target "$SHA" --prerelease \
+            --title "Chrada Guitar Pro debug APK" --notes "$notes"

@@ -161,13 +161,11 @@ internal fun BackingPanel(audioReady: Boolean, player: BackingPlayer) {
         ) {
             item {
                 StudioCard {
-                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        val keys = listOf(stringResource(R.string.all_keys)) + PitchNames
-                        Choice(keys[key], keys) { key = it }
-                        val speeds = listOf(R.string.all_tempos, R.string.slow_tempos, R.string.mid_tempos, R.string.fast_tempos)
-                            .map { stringResource(it) }
-                        Choice(speeds[pace], speeds) { pace = it }
-                    }
+                    Text(stringResource(R.string.key), style = MaterialTheme.typography.labelLarge)
+                    ChipRow(listOf(stringResource(R.string.all_keys)) + PitchNames, key) { key = it }
+                    Text(stringResource(R.string.speed), style = MaterialTheme.typography.labelLarge)
+                    ChipRow(listOf(R.string.all_tempos, R.string.slow_tempos, R.string.mid_tempos, R.string.fast_tempos)
+                        .map { stringResource(it) }, pace) { pace = it }
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Column(Modifier.weight(1f)) {
                             Text(stringResource(R.string.backing_volume, (player.volume * 100).roundToInt()))

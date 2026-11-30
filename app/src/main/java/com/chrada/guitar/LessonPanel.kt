@@ -106,7 +106,7 @@ internal fun LessonPanel(audioReady: Boolean, left: Boolean) {
                 style = MaterialTheme.typography.bodyLarge)
         }
         val exerciseNames = lesson.exercises.indices.map { stringResource(R.string.exercise, it + 1) }
-        Choice(exerciseNames[exercise], exerciseNames, mode == 0) { exercise = it; result = null }
+        ChipRow(exerciseNames, exercise, enabled = mode == 0) { exercise = it; result = null }
         StudioCard {
             Text(lessonTab(phrase), Modifier.horizontalScroll(rememberScrollState()), fontFamily = FontFamily.Monospace)
         }
