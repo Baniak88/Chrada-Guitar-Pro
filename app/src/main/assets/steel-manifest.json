@@ -1,0 +1,1449 @@
+{
+  "source": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/systems/instruments/meta-steel-guitar",
+  "author": "Meta Open Sound",
+  "license": "CC0-1.0",
+  "sample_rate": 24000,
+  "bank_sha256": "9c09e904e345c830237b30bb8190cbd263edff31337f9821fab4c4bd864b7a68",
+  "samples": [
+    {
+      "string": 0,
+      "note": 40,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel01_E2_01.ogg",
+      "source_sha256": "a5c46bf56925d738523458065a4d35e5d20f196143faed5123c8634361501009",
+      "pcm_sha256": "18499b9f4e66d037d5c4d913e6a740f0245f32d1971e6a47b1e9b17344619f34"
+    },
+    {
+      "string": 0,
+      "note": 40,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel02_E2_01.ogg",
+      "source_sha256": "07643f0430551e6cbba6c9884c0ca8a1ea2f7f23e3daa12fa141d9476d84fd6d",
+      "pcm_sha256": "38f80a7bc9ee08846e147ae6f67a3a8cdf2404c8794989280dee61a8913c8db2"
+    },
+    {
+      "string": 0,
+      "note": 40,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel03_E2_01.ogg",
+      "source_sha256": "96fde5b81e2d8e2d4bb69f509ba7f19d6b46f59de351552c21ea49a0c9711962",
+      "pcm_sha256": "00aaeba0de9ce5213e1affe867265295d4ab15c649ae01ae84715c494b7398f5"
+    },
+    {
+      "string": 0,
+      "note": 43,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel01_G2_01.ogg",
+      "source_sha256": "5883e472c609e370c507c924a4000a28dc777d38b8a787119a8fd6ffd7f517a1",
+      "pcm_sha256": "0d9966b39d18b127915df612f33565c39c0ac4e1f93e4b74fc1dab429a960f66"
+    },
+    {
+      "string": 0,
+      "note": 43,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel02_G2_01.ogg",
+      "source_sha256": "c641ff5f3b777fac567abce68645aeaaa984ddc8eb37cbdda87faad1895270c4",
+      "pcm_sha256": "0a0a590b13353ab66fdadafa3c956ec6822e33a818632d7d3b723de9d1cbba06"
+    },
+    {
+      "string": 0,
+      "note": 43,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel03_G2_01.ogg",
+      "source_sha256": "de54855122d6a2eba9a16592a629e35ecb0b417e31633c37775378fdb9037176",
+      "pcm_sha256": "8726f264757820027436be6bda4eb7d2b2c29f6f3b601ff4ff288ca4828a104b"
+    },
+    {
+      "string": 0,
+      "note": 46,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel01_As2_01.ogg",
+      "source_sha256": "0cea4b818b71f02985c31161ed0920dda2dc7a0252e34aeaeadc5709855dfa4f",
+      "pcm_sha256": "6bbbe9a11ce82da8200fd2506ebbd662bee2752d266b3b75bf9cc9d974612772"
+    },
+    {
+      "string": 0,
+      "note": 46,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel02_As2_01.ogg",
+      "source_sha256": "3e3b06198209f123230cfc2fa085cb2093a3acaee8f4047a6238cf54ae79fa37",
+      "pcm_sha256": "28ad0a7a2e6d5d5e867e55b57b80df7ddb8be5dcaf7f3d0ec27271de4a13d43b"
+    },
+    {
+      "string": 0,
+      "note": 46,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel03_As2_01.ogg",
+      "source_sha256": "4e14b5cdf475f647cd8b1a761a00c469736433d226ddef35dacf0f2d83dd5d2b",
+      "pcm_sha256": "46ddd85bf27d63139a4b610b761725043bf3166d763ce4f7e45a1141e13ecaad"
+    },
+    {
+      "string": 0,
+      "note": 50,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel01_D3_01.ogg",
+      "source_sha256": "064c5f0fbcea4ffa12f97a5803c05154413a0f090b21ce2da7fdbef5f7417851",
+      "pcm_sha256": "71351aa3c49428c0615d8341bf02859f951fcede1d14ef295e7753cb86a50613"
+    },
+    {
+      "string": 0,
+      "note": 50,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel02_D3_01.ogg",
+      "source_sha256": "e81d4470eab084bd4f2e78cf19a9f6326c23c3d83766a9b26c26331264d90994",
+      "pcm_sha256": "305cefc8e7a276b75978c397147d785289971d66f297de27091912211eaa2bc3"
+    },
+    {
+      "string": 0,
+      "note": 50,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel03_D3_01.ogg",
+      "source_sha256": "84ff01cd23125efb077fa0673164b6297336b2dc4392fd5b75a322b4a84f69e3",
+      "pcm_sha256": "e64cf8b1de70cd189b8ceded42449fa50d9ffe261c996dd490e04705189fa2a3"
+    },
+    {
+      "string": 0,
+      "note": 53,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel01_F3_01.ogg",
+      "source_sha256": "0575b23501a69943f25f4aceb874ad874d6fd4909f28c774d3b32c7db610bbe9",
+      "pcm_sha256": "506aaa7b80116788127c02f628763a4d841e7f673885fd1b763a5463920747de"
+    },
+    {
+      "string": 0,
+      "note": 53,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel02_F3_01.ogg",
+      "source_sha256": "af36dcbc9863a46919dd4d43d2805cd657268b7138d911707b172dd6b1825a3a",
+      "pcm_sha256": "1d8fb52c2792b61a51de70f1f39c1e96f4f2b25e7d3314478f9ea15a5b8fdcfb"
+    },
+    {
+      "string": 0,
+      "note": 53,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel03_F3_01.ogg",
+      "source_sha256": "44d9d75e17a82aa41ecd41a19545744c698c9719573c1e1f33c364b849222a2c",
+      "pcm_sha256": "e51e54c26f09385b6ebc7a3044e5b9c8c5a147bf46e361e97ca1a41e10b8e994"
+    },
+    {
+      "string": 0,
+      "note": 56,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel01_Gs3_01.ogg",
+      "source_sha256": "32a097d660d4cd07a569fa8c6571ddb0e92d6cce6c0603b8b88d8ce32b3d3f78",
+      "pcm_sha256": "18d2a4f1fa0c297c9331fa58519e2be6da3c358c19798b0028a022a1f38f6120"
+    },
+    {
+      "string": 0,
+      "note": 56,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel02_Gs3_01.ogg",
+      "source_sha256": "cec0952fd3fce14373043ccb0229f016763636bf15ef0afec18153b553e98056",
+      "pcm_sha256": "c64ca46b7a270cde244818d1f01447faf3fa77f1440e273fadad1291d64be533"
+    },
+    {
+      "string": 0,
+      "note": 56,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel03_Gs3_01.ogg",
+      "source_sha256": "a81e8a313761c2b6d1b1e27673f202422e8df2739bfdb07f59ce9d7381b7b798",
+      "pcm_sha256": "6c7b99205780987c53733a0a7bd10e8bc4110839187810bc291b124139981a53"
+    },
+    {
+      "string": 0,
+      "note": 59,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel01_B3_01.ogg",
+      "source_sha256": "fa2e63026098f6cea6a77847d8bf0878c1b75dd767fd373e26e4167311d27f6a",
+      "pcm_sha256": "120748a5be23fa6429e6e10ccf5a36a907576602506010f6d923fcb966524e73"
+    },
+    {
+      "string": 0,
+      "note": 59,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel02_B3_01.ogg",
+      "source_sha256": "7d75e781e6cc97ac7985d690dbf2f026cc8026c64960fb5213d45df34764c875",
+      "pcm_sha256": "332e01ba0ed879daa236f7b747fcf0c1bd05a7a270ea2a3887ded902d647a85f"
+    },
+    {
+      "string": 0,
+      "note": 59,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel03_B3_01.ogg",
+      "source_sha256": "b85792d3b68329ab4d7ada5fdc4d747d518f43d0a230dcc6b6d089a8c9defde6",
+      "pcm_sha256": "6c0a15b1fbda652a6ec4bce73a20de06bfa315fb40b08e34a38ec5e71bbc171a"
+    },
+    {
+      "string": 0,
+      "note": 60,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel01_C4_01.ogg",
+      "source_sha256": "510d3a5a1be198d85b215baba8bc2059ce0703bdb724dff52a2803f9e6b9375b",
+      "pcm_sha256": "8953f0e50b4922d3a088fe4bf13a2f2444f15eebfb9d21f3a8d023963872467a"
+    },
+    {
+      "string": 0,
+      "note": 60,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel02_C4_01.ogg",
+      "source_sha256": "4a649b95d4b0e2f603338b05ae01027248382398f8e838baa98a8b98fcde762a",
+      "pcm_sha256": "17c604ea64fe8d829266162fce0eed615804c6a5352d12636b851a54d65d5fff"
+    },
+    {
+      "string": 0,
+      "note": 60,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringLowE_Vel03_C4_01.ogg",
+      "source_sha256": "d7237e2a5c3b36e636eac2320ef26216066f0ee2a454e83884e6f59ab80f349e",
+      "pcm_sha256": "63377d92bd81ef85aea73fb07ac54403f87878ac9b64388742d90754660a028c"
+    },
+    {
+      "string": 1,
+      "note": 45,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel01_A2_01.ogg",
+      "source_sha256": "5110a8218ac6723c2cc37dd6b792f365ed76148f623d10edddfa23019eb2f885",
+      "pcm_sha256": "342d51f4f577af947d3881a7cd2ec7a6d75a8709f223130b670aa7736b3c2396"
+    },
+    {
+      "string": 1,
+      "note": 45,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel02_A2_01.ogg",
+      "source_sha256": "b60289b81de9f65d5c9c4653d9e76286413bcb0fd8283f62a25a05b574b24d23",
+      "pcm_sha256": "d334587c0cd749f8b2ee99d85e39f517ee2f7de057416cc91f61c1edc823b452"
+    },
+    {
+      "string": 1,
+      "note": 45,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel03_A2_01.ogg",
+      "source_sha256": "6aa682d42a29953c16b04e0abc55286346fda6426dca59ce442ec9b1c0dc1bd2",
+      "pcm_sha256": "f070a03b2ae261b7fdf6fee142075ee6adfedce8e969319c9527c68f2ab23e01"
+    },
+    {
+      "string": 1,
+      "note": 48,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel01_C3_01.ogg",
+      "source_sha256": "5010d4d6e92fda6d564a09af91b39836773c7b84fae674944a5eb35cc5982f51",
+      "pcm_sha256": "7a7092520f492334e4cf841bc22da071493bd315069b25d903b125b2fa2653f1"
+    },
+    {
+      "string": 1,
+      "note": 48,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel02_C3_01.ogg",
+      "source_sha256": "ac74e2a3ebfedf276a45881f8b16d6deaa35fe50d9db8fa5e9b496423dfb7b68",
+      "pcm_sha256": "b4ac7354cc1e7aef410a224b3d916de4fe7ff1c3a089cf59a3c150de68e68e13"
+    },
+    {
+      "string": 1,
+      "note": 48,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel03_C3_01.ogg",
+      "source_sha256": "eb64d234fcd1b62ec602999a4c78c1159154520bf9e579ef398a24e28e0244b8",
+      "pcm_sha256": "0cefb857540cb40b69e44cd31c399fe9550ff9840d785aa18133221296f8dfed"
+    },
+    {
+      "string": 1,
+      "note": 51,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel01_Ds3_01.ogg",
+      "source_sha256": "ea0c9c67e43a164f8d9a9b272d8195ece5428c612d04e88785387427feb728cc",
+      "pcm_sha256": "1e12db6b151079a5954f3d1d38be726a6b6c22ee92a4f3a999e261525bf3b4df"
+    },
+    {
+      "string": 1,
+      "note": 51,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel02_Ds3_01.ogg",
+      "source_sha256": "707af009024af4ffcc7abc9ca79c307c8047413ade6cdda793b64f87490017d3",
+      "pcm_sha256": "3e53077bec8179ca0bc3f97c9b78fc4072333765a0d6bda352deb0dc0fb07013"
+    },
+    {
+      "string": 1,
+      "note": 51,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel03_Ds3_01.ogg",
+      "source_sha256": "2ddfa491e21f6f90171dc5edbe6abc98dc06a3653e114e0797b9b3a44b6f50b8",
+      "pcm_sha256": "121b97d9d4d6fbfd2de2543031fff670f7b10d0c095f0dd238783f22c24094df"
+    },
+    {
+      "string": 1,
+      "note": 54,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel01_Fs3_01.ogg",
+      "source_sha256": "7122441c5b76e80bf8dee3606da7405754944090ee66c6e870cb951f8c1c300d",
+      "pcm_sha256": "1f8400773305cc2123a0155a4a448ddf5d1af04797fb32e5d19d25c052ff598c"
+    },
+    {
+      "string": 1,
+      "note": 54,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel02_Fs3_01.ogg",
+      "source_sha256": "32a2ce132597e3f5453ac78ce720d555c3e3ed628a96924e1da12264a7e9a18c",
+      "pcm_sha256": "1105e9564fb632e2182a95895f4ed200c299f5befd25b846d6f94522f8151226"
+    },
+    {
+      "string": 1,
+      "note": 54,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel03_Fs3_01.ogg",
+      "source_sha256": "f80aaddee14646d46819bfb96787f7c30587b57482553172a66135a5042225a1",
+      "pcm_sha256": "dda4aeb1ba8d9255285ece62787e2034d08daf5e892ed4f0bdb5dc28e7657aea"
+    },
+    {
+      "string": 1,
+      "note": 57,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel01_A3_01.ogg",
+      "source_sha256": "c1172757411aaf971658d2195aad36fcb66996b91f4f0e8fd016d0f0ca7de6e9",
+      "pcm_sha256": "c65f03af0c868984e0d6ce1ae1bfb52d76493e363e282a45375e0fef0b7e8daa"
+    },
+    {
+      "string": 1,
+      "note": 57,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel02_A3_01.ogg",
+      "source_sha256": "2d940306cf0a3ea97940d358ea986d73b281d781d86c119a9e738e4d5d89beb5",
+      "pcm_sha256": "579193eb0e0d4bb552adc258b54c355bb284155d746b9783858340200d7df2a2"
+    },
+    {
+      "string": 1,
+      "note": 57,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel03_A3_01.ogg",
+      "source_sha256": "50e64a10a91f3098d5c1d8d764235e96d2591cf989c523929cbdf09a6be1104c",
+      "pcm_sha256": "0bdea48279a92efc7708a40e616fcdf938e0c191f74bcb4e481fb1d8a9b61599"
+    },
+    {
+      "string": 1,
+      "note": 60,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel01_C4_01.ogg",
+      "source_sha256": "8f3037da1dca97ab9e425b3714e386e02489ea51ad19a22471c2aeaaa1da90d2",
+      "pcm_sha256": "14c76ec84b3cf5ee618a281ecc5f693c1d8556b5948fc99ccf654fba8f4b941d"
+    },
+    {
+      "string": 1,
+      "note": 60,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel02_C4_01.ogg",
+      "source_sha256": "260cd485b0d067b1c18c44d31788e57db5910e79dc0cadb5ae5648f59f1be707",
+      "pcm_sha256": "67696915ddc64e2150db99cd0b46212a0951dbf180499b02cc4cd365d17f4be6"
+    },
+    {
+      "string": 1,
+      "note": 60,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel03_C4_01.ogg",
+      "source_sha256": "846a4940be9a0cfa7b521825ebdc3b603ac0efbe3a7f7eb78d38b2d82ba28492",
+      "pcm_sha256": "0f9d073cda051f303a225bc8687ec0a5dce1bb8811f429a8275541db1cc90744"
+    },
+    {
+      "string": 1,
+      "note": 63,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel01_Ds4_01.ogg",
+      "source_sha256": "c78a8344affb2325c7362d5356e35a26f8c160d0ee4b3adc921ee8a56a45d161",
+      "pcm_sha256": "f931c71bd4e639fb00b5e02e56f076c4d25b8e0055ba7aa4b282a0d6bf8e0fc4"
+    },
+    {
+      "string": 1,
+      "note": 63,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel02_Ds4_01.ogg",
+      "source_sha256": "f7dcc2dfd70c93649f2bbdf297cd1cd79972a31941c7acf7036d7eed26e3ae5f",
+      "pcm_sha256": "eede7aa85138853c9e6040e9f25d0349e67436bfa11fda863882ea5ef1653500"
+    },
+    {
+      "string": 1,
+      "note": 63,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringA_Vel03_Ds4_01.ogg",
+      "source_sha256": "574ea9a9c25412b7ac60cc9b6ca59e9f03159bbebd33f613c6bf0475082fc14b",
+      "pcm_sha256": "cf64b365e0bc2f21f58d61030698591f82c85b59076259819528fd7984258f71"
+    },
+    {
+      "string": 1,
+      "note": 65,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 64752,
+      "source": "ogg/INSGuitarSteel_StringA_Vel01_F4_01.ogg",
+      "source_sha256": "972a93ca75170032a5de784a78d1719305e31f2df46f0bd9c359b9837bb21a3f",
+      "pcm_sha256": "880c7022bb83ceab537e4a56d12f423719a7281dbd62bedf3d9baa67b69e7728"
+    },
+    {
+      "string": 1,
+      "note": 65,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 55056,
+      "source": "ogg/INSGuitarSteel_StringA_Vel02_F4_01.ogg",
+      "source_sha256": "b20ddf04450bcba4ee2bc671d0e1b3153bc4a967fdfd5f95a38d0ab922f44184",
+      "pcm_sha256": "0019c765b11fef13af0cc0ec3771402e16a814163b015d0405d9cd1c4c564e4c"
+    },
+    {
+      "string": 1,
+      "note": 65,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 49024,
+      "source": "ogg/INSGuitarSteel_StringA_Vel03_F4_01.ogg",
+      "source_sha256": "d041d73fb904ff8c4e4e1f381533eac1b17117efcb8192e36a0bb879a1f62dd7",
+      "pcm_sha256": "56c96377cf60456b0f5a02cb7d2c17e625c8112e069476a5a384fb15f0dfcdc2"
+    },
+    {
+      "string": 2,
+      "note": 50,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel01_D3_01.ogg",
+      "source_sha256": "22f3862521158efbed7954a219a6baf8d9d66b88714ff30216cc2fc43748600c",
+      "pcm_sha256": "b3373fbc0473c0bf94c5530d5730bf0ad867add563f00836542f77a06f04b8aa"
+    },
+    {
+      "string": 2,
+      "note": 50,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel02_D3_01.ogg",
+      "source_sha256": "e7a377f4dca632ea11c0faca9b52b1463f7e9ff1325bd3643198774e08d1935b",
+      "pcm_sha256": "f7ad240b056db8b9cc7d3c555346a1f047c9ab900cf8da1927064fbd24aef2af"
+    },
+    {
+      "string": 2,
+      "note": 50,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel03_D3_01.ogg",
+      "source_sha256": "1bd9fd5dd3f4b5dafa62be47e7104b17c5291e66e455543024777ebdcbf90420",
+      "pcm_sha256": "90fc53f9126a468bdea8bd3d52fbbdc397bac26c329126fc45c7134d357a9b81"
+    },
+    {
+      "string": 2,
+      "note": 53,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel01_F3_01.ogg",
+      "source_sha256": "ff5771280f91ae8f63123fde958bfae3c79f9b5d70b0e7df0e17bb34d3bcce4a",
+      "pcm_sha256": "3168dd6659acd62229cc5604053b03c89d367a55dd8a5596c42e8c7a1e606294"
+    },
+    {
+      "string": 2,
+      "note": 53,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel02_F3_01.ogg",
+      "source_sha256": "52436f0c7d8f3b073d4d7833c63353eff1a52d9269f2d0394a64902602ee3198",
+      "pcm_sha256": "3c2e64d44679a73ea168c4e328f2922aabf8278a0ebee0a13cbf1d33faebf88e"
+    },
+    {
+      "string": 2,
+      "note": 53,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel03_F3_01.ogg",
+      "source_sha256": "91ad288c6180b160801654e58c857de2c6406ccab7cf769d4ec3ba3366200b5c",
+      "pcm_sha256": "3aa45d13233fe109256dff3bf13ebb843d0c882e27d5ddf1827eb28a1e162e7d"
+    },
+    {
+      "string": 2,
+      "note": 56,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel01_Gs3_01.ogg",
+      "source_sha256": "b6e7276ee583baae2302f0a4987110eb27c27a30016832067c6e298ae7275c9f",
+      "pcm_sha256": "30e04c88cbfddd944e0b6dda34104bffde2f15a2f67bf60189fc86f4b85ab41f"
+    },
+    {
+      "string": 2,
+      "note": 56,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel02_Gs3_01.ogg",
+      "source_sha256": "d7cbcb82025344f81aa8bfd2ccb3c28694c5bdba9b6d776615a7929ed127c646",
+      "pcm_sha256": "d43bce8d82b1539914258233d3eb83dd7ac3bdf8c1d2614ef8e7dcfccf3a1c99"
+    },
+    {
+      "string": 2,
+      "note": 56,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel03_Gs3_01.ogg",
+      "source_sha256": "d609b348686d40d6a4336e96aaaca1c472946807652a205fc5a0cb9447572f30",
+      "pcm_sha256": "4130b2a4c2f8e1c6db6f91d103283ad8e4cd841d51575fd64c0450e3d4b89183"
+    },
+    {
+      "string": 2,
+      "note": 59,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel01_B3_01.ogg",
+      "source_sha256": "a24ed8c8c635370a6ef59ed4da9e718b93154c91a9f060ee36dfa6e37bb08289",
+      "pcm_sha256": "39dcd88d679dd7e4a9e65b7faada84f29bf7d5d5093e695f89105937c1234f84"
+    },
+    {
+      "string": 2,
+      "note": 59,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel02_B3_01.ogg",
+      "source_sha256": "58a22089f982e6641f921d27592672e6abb8409259d8911757dab5e2d4bfdca0",
+      "pcm_sha256": "53e4cd8c1815b73eadf0cca5bff4a5a7b09457a74c9e0bdcffd215fcb0a101a6"
+    },
+    {
+      "string": 2,
+      "note": 59,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel03_B3_01.ogg",
+      "source_sha256": "f1d3d5d536c17d626ba8699dd4aeccbfa5eb162260a08575a37aa885df6c4ccd",
+      "pcm_sha256": "1e1935d92b0451a8e286c5ce8ffb98bfd93999f7161952b9ff08bde5b00055cf"
+    },
+    {
+      "string": 2,
+      "note": 62,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel01_D4_01.ogg",
+      "source_sha256": "283782289b3af14907732d0f5f56ff4807d9f7e435a5601d91c1766074541677",
+      "pcm_sha256": "6dcc54caa5f55bf7a2abce7f480c2357472c514a729400310a568f1ef534216e"
+    },
+    {
+      "string": 2,
+      "note": 62,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel02_D4_01.ogg",
+      "source_sha256": "a888e57febc586ea12c6e15a05edf69df25fa54c3a796290652cfce04a0f263e",
+      "pcm_sha256": "3889edcb5e8572634d5fc98758a18970f5f97347aa29e0f7333687e05457bf9d"
+    },
+    {
+      "string": 2,
+      "note": 62,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel03_D4_01.ogg",
+      "source_sha256": "f7b8823864ccb8652c469880a64b5e99046415cedea4d4ee21c1d943ebf947be",
+      "pcm_sha256": "9552c3e72a899c9945f3a33968b1f8622ac69a6662331ccc55affd9238908ccf"
+    },
+    {
+      "string": 2,
+      "note": 65,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel01_F4_01.ogg",
+      "source_sha256": "72572228f719fac089d1fbacd4d5e9e0a764534f4f7bc8fafa93e487fb7b4335",
+      "pcm_sha256": "b0b71e878ad6ff19e4aa1e3d04925f10d81e2f25f01bd411e911aa5d132d8bb3"
+    },
+    {
+      "string": 2,
+      "note": 65,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel02_F4_01.ogg",
+      "source_sha256": "64eb2da38aefbedc699aa08e8f383b5c2e858e5db4327680179a873413321617",
+      "pcm_sha256": "d58f4c7654fc92c0ff0b5b4ad89269f59a9b868ef19658b21f84cb581653c78c"
+    },
+    {
+      "string": 2,
+      "note": 65,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel03_F4_01.ogg",
+      "source_sha256": "9224e82f8703e52432c13f4fa80f9645975cbce2b4aebf98b75a22f3c901578d",
+      "pcm_sha256": "04d9bfce97dc78fd6efee5c2e9176c9f6ba22ca65a5fe0963d4c1d3bc01d0ca8"
+    },
+    {
+      "string": 2,
+      "note": 68,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel01_Gs4_01.ogg",
+      "source_sha256": "0715638ab59661543ab0d4415522b64dd8fe6585356824d88e3e85bbf8cfecf2",
+      "pcm_sha256": "3d36822e92b746603fe36b2cf8690fe767fa6f7eab3d33bcb8fc3f98cc54572c"
+    },
+    {
+      "string": 2,
+      "note": 68,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel02_Gs4_01.ogg",
+      "source_sha256": "c5686919b1a9e69d4fcd1ac9a0c8ac8f7df78d32f4cf905ba587a7bc53643bf6",
+      "pcm_sha256": "abc0416d37b3c2d5950b07b9e91da200c60a25f8c15d790b612fdf4b67c10136"
+    },
+    {
+      "string": 2,
+      "note": 68,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel03_Gs4_01.ogg",
+      "source_sha256": "cf629d20747e2226a4b639b8b5b41da8370208ca04ec78978f2c887f590233b8",
+      "pcm_sha256": "df44ffb6f371d2c5cae710fa22c61ab43741d2ee67d8e9c5144d7f96180a6c4b"
+    },
+    {
+      "string": 2,
+      "note": 70,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 45312,
+      "source": "ogg/INSGuitarSteel_StringD_Vel01_As4_01.ogg",
+      "source_sha256": "de5c8574346d721e733b0fbb9d4c3e4fdc998ea6c378cf0a513fc5df2826330e",
+      "pcm_sha256": "a2162a6900299317e602a09392e9ee1f818a3d8643cd9193942d855c06f7f1b5"
+    },
+    {
+      "string": 2,
+      "note": 70,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel02_As4_01.ogg",
+      "source_sha256": "611d6c613d3a13f0de20dfd82447d8abee20bebef12a6cd98d3b9cbb4b1b0e97",
+      "pcm_sha256": "1ceb153805ce57a4de02d8d167d8be3293ae26013d8ec81f3b613f02ce1f76a4"
+    },
+    {
+      "string": 2,
+      "note": 70,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringD_Vel03_As4_01.ogg",
+      "source_sha256": "843a2bdf1ed6e27ef9589331b077ddd10c2bc6b9d3d6ee9fbd40fb5273e6730f",
+      "pcm_sha256": "5290ec306d407308e7978f532fac1026dacf473b811fca9b40fb0bf2631d9ab7"
+    },
+    {
+      "string": 3,
+      "note": 55,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel01_G3_01.ogg",
+      "source_sha256": "ac241e6442693e437242cb6d20aa97fe3cff298938e76fc55e7b56cec627937e",
+      "pcm_sha256": "3ecf0ed9163ecee9ef9b487afd668f6be83322e4456bfe60820a92e35a2d2229"
+    },
+    {
+      "string": 3,
+      "note": 55,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel02_G3_01.ogg",
+      "source_sha256": "5a32cb4e292aaa759c90fdaf922f5512558ff1f89bfd3574477f0f72795a24f8",
+      "pcm_sha256": "c0f58a4d701411f8d35b52631ff0305d82b876b961e8f922644923f794492af2"
+    },
+    {
+      "string": 3,
+      "note": 55,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel03_G3_01.ogg",
+      "source_sha256": "de3de7b7e87c07b47f23ce92162aca96c239f5ea8e01fbff2c236a21ab611893",
+      "pcm_sha256": "c16d8f29ad7c0dad76f3a433a1a6413f84d266486fc71ee214b355d0d1b7e82b"
+    },
+    {
+      "string": 3,
+      "note": 58,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel01_As3_01.ogg",
+      "source_sha256": "9663fafa95e47c732fd3d2a8f41a073588b13163f75af4b53cac49fbe13a3330",
+      "pcm_sha256": "893611e464f33ef4431e4edd754314bf86aeaad9574405b0e9105c1208384987"
+    },
+    {
+      "string": 3,
+      "note": 58,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel02_As3_01.ogg",
+      "source_sha256": "a14225590cf32a782d6b4f07a48d05df28323b40903ac0fee706d08983f83021",
+      "pcm_sha256": "3babb84f93c67306e730bf2ed33111b9209b8acb03e2e65227b7cfc346bb2924"
+    },
+    {
+      "string": 3,
+      "note": 58,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel03_As3_01.ogg",
+      "source_sha256": "bd6b7fbd6ec8fec49a3265148e5837f2e2d95e5dbe0ba115039ce37318723255",
+      "pcm_sha256": "872f71337ac9826e7916d259b635e610358435043e9d4dbe3a5692b050faaf06"
+    },
+    {
+      "string": 3,
+      "note": 61,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel01_Cs4_01.ogg",
+      "source_sha256": "317270a88ea378a5ce95f1f3f6612519c60e57fbd136a62f960a18c7d076bca7",
+      "pcm_sha256": "5a70ab13b193bdeae8ca87d8d146993deb35b5c7d483a44794db438158bea2da"
+    },
+    {
+      "string": 3,
+      "note": 61,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel02_Cs4_01.ogg",
+      "source_sha256": "8fd61367cacd97909ec453ab49413a0c3a8f65af32b4b192229f15112a35909e",
+      "pcm_sha256": "7119d36e3238f0982451772ed7c345d2c1bcec1f51b62749ed699d27d636b433"
+    },
+    {
+      "string": 3,
+      "note": 61,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel03_Cs4_01.ogg",
+      "source_sha256": "7404250211dfb20d6e2c5ba9c095ec6264556080526de4d17bbf3ed2dc1a216f",
+      "pcm_sha256": "56834886defee8838856a8b04fcf78233930ec5123d7528976080d0d4430fdf3"
+    },
+    {
+      "string": 3,
+      "note": 64,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel01_E4_01.ogg",
+      "source_sha256": "397cf4430ac8d02983f09b380bd4b13aa1d563750d5d777bcf0c1e4ef01f4978",
+      "pcm_sha256": "87464e9be6adc5985df46e6fddc686b57397140a9073292825cc48434ea8ee2a"
+    },
+    {
+      "string": 3,
+      "note": 64,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel02_E4_01.ogg",
+      "source_sha256": "8cf5d5079f507618b0f3a17b70778cf11857acf930bb733836887b1d5d7315e7",
+      "pcm_sha256": "eb969551bbad5eacdfd50cf90be06285e3139f042d9386acf450c7e59aeb36e6"
+    },
+    {
+      "string": 3,
+      "note": 64,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel03_E4_01.ogg",
+      "source_sha256": "a3b54efb8d98a024418024fa35a2ab125ae2781e6a6aeb1fa1a88baacad1da88",
+      "pcm_sha256": "1457cde1aed7a9dcfb14e171d20103d2737a4ec892e616a99d5e8ab04ed9d2cc"
+    },
+    {
+      "string": 3,
+      "note": 67,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel01_G4_01.ogg",
+      "source_sha256": "d786ae5c1dadba05e331ee1dc21e3bc49b8c836bb254062ef48fbad2936c5851",
+      "pcm_sha256": "9185b8bce672b2002d92498e09c45a6da4979a40b408190723ac498bfe87a87d"
+    },
+    {
+      "string": 3,
+      "note": 67,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel02_G4_01.ogg",
+      "source_sha256": "a61b8f596e83e5dbc111db1a5009df15e447edd5bc2ecd0df63eb5b34f77d376",
+      "pcm_sha256": "40f702e9073224ac72170bdbe4c2267991b8a52c4fda80e021c0e8ef30d7f754"
+    },
+    {
+      "string": 3,
+      "note": 67,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel03_G4_01.ogg",
+      "source_sha256": "42216a76698085f91693d19c6ed98d5cdbf116355536818135190ed2b21d794c",
+      "pcm_sha256": "6112c7b239d6e16488ec132880a84864e625129d617acde915e523f6619db9bb"
+    },
+    {
+      "string": 3,
+      "note": 70,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel01_As4_01.ogg",
+      "source_sha256": "785cd0e7ff8cef534fbc17d0fde188028e6496ee7111d4f55277b6f998c16eea",
+      "pcm_sha256": "c923723ee115d4b886d23ec6b8f2bbbaa51d6267182b31fe01c17ddf66e49033"
+    },
+    {
+      "string": 3,
+      "note": 70,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel02_As4_01.ogg",
+      "source_sha256": "7a7e3c4468052c75eb8262360addf9baffa949d9705cfb9de089c2a46dafd1a2",
+      "pcm_sha256": "7901501e83bf1102e257ffc13ec0665a7b44e2140d050359a4e7f3bdf5d8d818"
+    },
+    {
+      "string": 3,
+      "note": 70,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel03_As4_01.ogg",
+      "source_sha256": "88edd8ec0dc0a02f27c1350af0e841707aeb6690d881e6c98c062e1df3b94c3c",
+      "pcm_sha256": "b9fb924cf59b0fb7239d61cf4d6d3bdcb0ecdf4c5b41372acf26ff5ff876f313"
+    },
+    {
+      "string": 3,
+      "note": 73,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 66432,
+      "source": "ogg/INSGuitarSteel_StringG_Vel01_Cs5_01.ogg",
+      "source_sha256": "e2578f419eeb9afd9cbc96599d663444817f6dd1e9f33cbb5ff1612c050212f3",
+      "pcm_sha256": "01fdb35df0d4855e5df89078acb58dae36aecb9f65a201877a5735cadd673b2c"
+    },
+    {
+      "string": 3,
+      "note": 73,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel02_Cs5_01.ogg",
+      "source_sha256": "fb276239c4345bdbe748df5f4c8f12bf84c1fa7e2e53742c2462a2b9e44b3216",
+      "pcm_sha256": "bfdaedf8dcc8de6cf4a37a722a62bb30ee27efef83f15f00555ae29ac486ce33"
+    },
+    {
+      "string": 3,
+      "note": 73,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel03_Cs5_01.ogg",
+      "source_sha256": "2fb6ba68d1236f7cf8fa89f8d348873496d06aef4e3083f17cbf4e9596f53335",
+      "pcm_sha256": "fa247da1bbec11fb380269b9dfebc003df20818c0ac726a6877c6e1927ced5f7"
+    },
+    {
+      "string": 3,
+      "note": 75,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 49568,
+      "source": "ogg/INSGuitarSteel_StringG_Vel01_Ds5_01.ogg",
+      "source_sha256": "45cfca9281756f5c2ad032542c31f77a2970bedbeefadd5173c955736fd996e1",
+      "pcm_sha256": "9426605e10289c3a7fc878e53aeae72177815f1c3df8d66b2acb40d247e981d4"
+    },
+    {
+      "string": 3,
+      "note": 75,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 64960,
+      "source": "ogg/INSGuitarSteel_StringG_Vel02_Ds5_01.ogg",
+      "source_sha256": "54c15819f3a25ea81b222d90e83fb7eca13dbb185eb2ec184754a657a5cfab1b",
+      "pcm_sha256": "c5c251f6723dc3cefde7603176a31326742a5a59c572bc13425699066b115dcf"
+    },
+    {
+      "string": 3,
+      "note": 75,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringG_Vel03_Ds5_01.ogg",
+      "source_sha256": "553b888df8b8104caad90627434046916af953df38291a178cc3c8dfcb2fb4a3",
+      "pcm_sha256": "38f1d1778ba215100d52ed7bd8ccc997b97a94919d69a0a3cc5f6e6b62b9a974"
+    },
+    {
+      "string": 4,
+      "note": 59,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel01_B3_01.ogg",
+      "source_sha256": "6fbe92f8276fd3df8d7d1a9ac9dcf49dc6148376db818f35458ea7c0607a2acb",
+      "pcm_sha256": "9f1851fb721b909d83226f74c2bfa3af3999eb5a7a70c753cd0b6e60c92d004b"
+    },
+    {
+      "string": 4,
+      "note": 59,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel02_B3_01.ogg",
+      "source_sha256": "3ab0cd1d96a456d6f62f5845c646e4516991c6882b4706e1a2fcdf919f27e8f0",
+      "pcm_sha256": "ef70a2a69544c90e0e35632bec4dc8ded054247c9ac0eed9474e45c81220c1e0"
+    },
+    {
+      "string": 4,
+      "note": 59,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel03_B3_01.ogg",
+      "source_sha256": "9263de3b0b4c95009b82c897fae6cf0099b35dfb81d1c9f430bf1c2621ae704e",
+      "pcm_sha256": "c39cbefdec3c13d962022d840178dbf254b9800a457696b60cb624700ed1fb1c"
+    },
+    {
+      "string": 4,
+      "note": 62,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel01_D4_01.ogg",
+      "source_sha256": "fe81cf02faed2649528b18c1e679aa592bb846db2f2c2916e865bc66d90c74c2",
+      "pcm_sha256": "b79f2af49dde29491d05c1cb047e9650611239b8bf771fb840ae2dd7cac43c1b"
+    },
+    {
+      "string": 4,
+      "note": 62,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel02_D4_01.ogg",
+      "source_sha256": "60dc643394427f0166241e2fcba86e376310a80d8b5cb302dca03b64293549c7",
+      "pcm_sha256": "f0c50dc2979deb16467be8fe6767f2449af90b8dbfbc9d7e39afd50fb77882ac"
+    },
+    {
+      "string": 4,
+      "note": 62,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel03_D4_01.ogg",
+      "source_sha256": "b2b0c240ed1d608f7f5877a7ee720871ca42801a414e54dafde1be2105c24534",
+      "pcm_sha256": "ff602fe7214f7191492ffd0316ebe94fcc8b60a92ca02569f834717ba97fa5ce"
+    },
+    {
+      "string": 4,
+      "note": 65,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel01_F4_01.ogg",
+      "source_sha256": "1527184f513ae147740f8da8a5e62441ee91d60d1497a1a47916996b2077d52d",
+      "pcm_sha256": "c03b2ed96232c5c2a4c85ca247034436cf5d63842ecf5be2591be2e8ec0a73eb"
+    },
+    {
+      "string": 4,
+      "note": 65,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel02_F4_01.ogg",
+      "source_sha256": "8f2be247d19814e7cf606eea788a05bb4ff8633d29bde9164de9f6fcf5f18b3d",
+      "pcm_sha256": "62a7540ca6c25ef1b8548a19c0cf39df00e969fe44aed8f9edde439a8b434aa4"
+    },
+    {
+      "string": 4,
+      "note": 65,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel03_F4_01.ogg",
+      "source_sha256": "f3c3fe3fa9f61d9549dbbfd2847ad2cc8e8d012bf1aabd64dc252f9b306dee52",
+      "pcm_sha256": "02dc770725db31b612e48acda5ad00496c9a81026091ef9a7477b2e5ca0a5ccb"
+    },
+    {
+      "string": 4,
+      "note": 68,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel01_Gs4_01.ogg",
+      "source_sha256": "804673ff745ad4dbee71eeb92948a6004a21858beb25c7448042cf0c4ab515de",
+      "pcm_sha256": "317b79b98b141a35c959daabb2fd9aeefaebc47b52107c882d792da960c6c9c9"
+    },
+    {
+      "string": 4,
+      "note": 68,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel02_Gs4_01.ogg",
+      "source_sha256": "f20abe415babd03adbac36a6a19de3e7c4c615e739bfb5c6f840dcaf43fa6c5f",
+      "pcm_sha256": "60db71e576ca494bea5478419a892c5a6f63b8dcac53815684d1e3d06eb769d3"
+    },
+    {
+      "string": 4,
+      "note": 68,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel03_Gs4_01.ogg",
+      "source_sha256": "a9b3e02e502fc1211b8063d0f29d5638b91f2e1fbd520f4a6b1c88e1bdcb59a3",
+      "pcm_sha256": "aab9aa18b1996bf95b134be254a31bc0f30d0736bf04fd4308c01debb87ed7cd"
+    },
+    {
+      "string": 4,
+      "note": 71,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel01_B4_01.ogg",
+      "source_sha256": "b9ae3ac52a42635ef3b8d8029e617e717b88f2da06bcfd030e80806c4f9fa242",
+      "pcm_sha256": "fd01bf0004ed08335bacf5dbddf24738c90a32ca3c9d7bd5a0e80c4858b4f224"
+    },
+    {
+      "string": 4,
+      "note": 71,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel02_B4_01.ogg",
+      "source_sha256": "23090c9529a9f36c5f1b41d922a3aa23a31b6ec4621ecc1eda521b46fe337373",
+      "pcm_sha256": "48995c9904d659d22eeb72db3c63cc11220b48bfdb2bc27370b1b2720dbbe41d"
+    },
+    {
+      "string": 4,
+      "note": 71,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel03_B4_01.ogg",
+      "source_sha256": "e44ed16fc703842415145ea0b50a2b243889d801932a4d30d7361a7ba8de562d",
+      "pcm_sha256": "c47cd542bbfe0fa8f1491fb45f6585c8ba4b9770c57cbc37661b8cfe6e822168"
+    },
+    {
+      "string": 4,
+      "note": 74,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 64768,
+      "source": "ogg/INSGuitarSteel_StringB_Vel01_D5_01.ogg",
+      "source_sha256": "a88edc6635ffd0a2ffce9416616b7923c12677e85819e14b7bde4847e8f924fe",
+      "pcm_sha256": "0ed0ae448d0abb8ce56a8992c7d200aa2c45c75a53615d4d9a93b4615c38a993"
+    },
+    {
+      "string": 4,
+      "note": 74,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel02_D5_01.ogg",
+      "source_sha256": "e85fa80040c747539e39b6e5beba3b8eb6de6cc5dfd039041a41f472f22c084d",
+      "pcm_sha256": "4ffe4a29651170a82336ebcb86b8df198f1596488189080cb7358fa3beefaa3b"
+    },
+    {
+      "string": 4,
+      "note": 74,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel03_D5_01.ogg",
+      "source_sha256": "93799c228bd29e748c5206b9f50b5ea85fd2f5f46e60db0ba88af80093401d2d",
+      "pcm_sha256": "39c460af6af84619fe0af215f096b38bd6078813d2d9e0becc5344c1de2f78ee"
+    },
+    {
+      "string": 4,
+      "note": 77,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel01_F5_01.ogg",
+      "source_sha256": "80c4ce8119a841bcaa6bd9eedac5a8f1cd82288f4817316f1bbe51bff7a918df",
+      "pcm_sha256": "89df9cc770dbb146a49d20e9cfe1f0a89c54dfc5a9e14343c1bdc9ad964ab6c8"
+    },
+    {
+      "string": 4,
+      "note": 77,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel02_F5_01.ogg",
+      "source_sha256": "ade4f7382f28cd3095f38a2405f6f81ec9a4d4c6e0ea816fcca9c383fdca6edd",
+      "pcm_sha256": "08ba6a0631b6a5317fb998e5d6225d9750f2f87685aad40d195130e3731eb147"
+    },
+    {
+      "string": 4,
+      "note": 77,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel03_F5_01.ogg",
+      "source_sha256": "b4e58c6b4402a7c5a84aa03042d353f0b9012a900dc6678bd90ba3c5b8f7f73d",
+      "pcm_sha256": "92f86c6b8b8752d79ab40d9e325bdd9cab31341724d2209057d7abbd4b8b4c78"
+    },
+    {
+      "string": 4,
+      "note": 79,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 65024,
+      "source": "ogg/INSGuitarSteel_StringB_Vel01_G5_01.ogg",
+      "source_sha256": "1d533646c16421fcf75387d2ed59e13b350653d8c29aa4f9449acc2ed0202e2c",
+      "pcm_sha256": "907f821531ae8c61f0014a6211deda1b9e42492e6ff04ba792bf4df981a97490"
+    },
+    {
+      "string": 4,
+      "note": 79,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 66816,
+      "source": "ogg/INSGuitarSteel_StringB_Vel02_G5_01.ogg",
+      "source_sha256": "9c7d2e1c33d900226ced95719969dde15a3f650812bdf1a5aeefd6efa9907fbf",
+      "pcm_sha256": "c756deced465f268320daa976d356097b4248938216bb1376e66baf986e0db02"
+    },
+    {
+      "string": 4,
+      "note": 79,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringB_Vel03_G5_01.ogg",
+      "source_sha256": "ee44a31368676c281b5f3d53cd18f1a87a27ff31cf5881d416a808ec18a0fad4",
+      "pcm_sha256": "334b6baf0e87224f8f14186fc682edbcc8dce52fa2d2ba6e6e877f369cff5cfd"
+    },
+    {
+      "string": 5,
+      "note": 64,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel01_E4_01.ogg",
+      "source_sha256": "b2f6a24537c70f22e529b1dba1f41ed1d4a26612a735992bf5b5bbdb304eefed",
+      "pcm_sha256": "939d3509e6c399934acc0a66fac99a0b470b45cbe4f6cb1b2b52ffd9e96eced0"
+    },
+    {
+      "string": 5,
+      "note": 64,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel02_E4_01.ogg",
+      "source_sha256": "24fcdefc6b57e131677cc2af9e5055d07a093470e687c9ba03569b4471d0428a",
+      "pcm_sha256": "0985ab80c7d96456752e6e99c297674c9b721e572553a895673acf2d13ea30d1"
+    },
+    {
+      "string": 5,
+      "note": 64,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel03_E4_01.ogg",
+      "source_sha256": "e78e82ac2b97a6cffeadcffaf0978de9f40754e760e5560952ca1a43645f0d2d",
+      "pcm_sha256": "94a9d5626151b4fb99af4c9ef148c2ad5aff411265b454fe7aef39e880eda66b"
+    },
+    {
+      "string": 5,
+      "note": 67,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel01_G4_01.ogg",
+      "source_sha256": "652dba0895f5022435163003f6e17963f4e97b323c8c0df087c4f90bf15c850d",
+      "pcm_sha256": "fc3733fd967eb400d4bc0e2311c6187c363eb52757006980d66f05575a45c8ff"
+    },
+    {
+      "string": 5,
+      "note": 67,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel02_G4_01.ogg",
+      "source_sha256": "b7119ffb46550e15e0fb3c358f4a8159addfd38810e6e17a4705c5e85ad56811",
+      "pcm_sha256": "2a0f744457ed8456d8465c22596a3847f92876a8348e01b44a64c9b8e5647964"
+    },
+    {
+      "string": 5,
+      "note": 67,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel03_G4_01.ogg",
+      "source_sha256": "10cc7ce31aa61137f53afd3387c41b263b2472a3a711ae52cea95e50ab796b63",
+      "pcm_sha256": "70403fb7789b299825b14b87afbadc3fd6e42b6a8281a9ab5931ce1850da83dc"
+    },
+    {
+      "string": 5,
+      "note": 70,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel01_As4_01.ogg",
+      "source_sha256": "05b7abbf0b97d9e88bc77b002e5561117564537e7e0db335335420dc449eb424",
+      "pcm_sha256": "71815870f07fc97d385860c2bf40476bf53b4a82b335c82a82f15c88b22b920e"
+    },
+    {
+      "string": 5,
+      "note": 70,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel02_As4_01.ogg",
+      "source_sha256": "cda62a154cad7001560e762f7faccbeb1a8ae7ca477ae0ad842ab9d34880db2e",
+      "pcm_sha256": "359e619992462fbb638c82727b5bf9c7eb7c0205436d0a0854585fd89bebaad8"
+    },
+    {
+      "string": 5,
+      "note": 70,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel03_As4_01.ogg",
+      "source_sha256": "2496f3e024e93e8868a63421e87c9b6be15cb587b60478618b4d27e6ae9566bf",
+      "pcm_sha256": "d39b45fe5ccd273fb90803ad85a38d7931eb02a55ba0068dc195e7da8c838fb8"
+    },
+    {
+      "string": 5,
+      "note": 73,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel01_Cs5_01.ogg",
+      "source_sha256": "ff7fec17c412910a7bf395d5a1fb96e04d9b0da9251a061a70a3fdb680b5767f",
+      "pcm_sha256": "fb1a2fbffe08e5cd59d98c90cb6a7e9c487e32bacb41e8c4b94e0373f5c89aa3"
+    },
+    {
+      "string": 5,
+      "note": 73,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel02_Cs5_01.ogg",
+      "source_sha256": "5b4fe6ed33a86e85eb890c333f8cedc2b71ed9bffcf6cbcce79ca12d2aa9743c",
+      "pcm_sha256": "55247045c17fe40ee878b1365a00494770784874767f7abbd653f89b07e904bd"
+    },
+    {
+      "string": 5,
+      "note": 73,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel03_Cs5_01.ogg",
+      "source_sha256": "17d682912a3b4e055fdb5403b107773e13fd0d27c4052a111f53c66497daa414",
+      "pcm_sha256": "4e8890af8e7242e1a58aafaafb0187639454d714566bd1844e8f3789114b5d65"
+    },
+    {
+      "string": 5,
+      "note": 76,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel01_E5_01.ogg",
+      "source_sha256": "ca5263762b926c44726d11e33da38549cd68c1870b3109930abab3cdc568ab6d",
+      "pcm_sha256": "9cebfbc15952d47441858480ca1596a04658a38e7a5dbf6c15509e9d8454977c"
+    },
+    {
+      "string": 5,
+      "note": 76,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel02_E5_01.ogg",
+      "source_sha256": "2f7cf450e61b854360acf96ffb61523e96e68622a31a62c6a49c13083557b50f",
+      "pcm_sha256": "1e60d18bb4be9705a8bcd5d16c12d2b9698d21da3fae6a5b490744efdadcebc5"
+    },
+    {
+      "string": 5,
+      "note": 76,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel03_E5_01.ogg",
+      "source_sha256": "06ca40adbbc0353dcd98330dde1b71387197fb502a94d314b29f25a50131fb69",
+      "pcm_sha256": "e088ef26e6eb0f5b5d9991d4d3c79e6faabb01cd291660865d3a5da0932de417"
+    },
+    {
+      "string": 5,
+      "note": 79,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel01_G5_01.ogg",
+      "source_sha256": "782b3fdd29a63cb9142ad0ff280a6f860be7e5f8edf7982405d73ee4e060617f",
+      "pcm_sha256": "62de97d6ec3c2ab69c9a7d36d4619631e5e9a3a5f53eb813a25be5af64d72509"
+    },
+    {
+      "string": 5,
+      "note": 79,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel02_G5_01.ogg",
+      "source_sha256": "57bc82af3eeea4fd97d908534d7595141b59bee15321ed2be659b5bc520f3f47",
+      "pcm_sha256": "10b9bba47700df37bc6054dcf23033e1c2973b4e4c071712a586ce476048d271"
+    },
+    {
+      "string": 5,
+      "note": 79,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel03_G5_01.ogg",
+      "source_sha256": "f880af3627ff0dd9d511837ac6e518ff57a68df8765b4abdf0a7b05364d76ace",
+      "pcm_sha256": "5dcf8403ab1e2511d2c8febf87fb1d7f8718d1600b7f2b53e53166c5c4adcee9"
+    },
+    {
+      "string": 5,
+      "note": 82,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 50048,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel01_As5_01.ogg",
+      "source_sha256": "346e7bbea715849fb6a43a1cc587ba2cf37e46b542af77ca792cdd8463a2c91a",
+      "pcm_sha256": "a43bd6e1bf733341ebbfde8e7d77aa800a75af723364af44db4bcc9b07ca9ad3"
+    },
+    {
+      "string": 5,
+      "note": 82,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel02_As5_01.ogg",
+      "source_sha256": "fd8271465da5ac009da2c5106f85169644185ce6e8b81181a654b8710cee69bc",
+      "pcm_sha256": "71cc0e1af07a6d2581290bcdb01627525b589c541dffb16c26bf9f7d2b9d3023"
+    },
+    {
+      "string": 5,
+      "note": 82,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel03_As5_01.ogg",
+      "source_sha256": "b65a837cc2dc3dba9a97ea83c2963e299d8ba0b4241ebe440b63f67646c2e42c",
+      "pcm_sha256": "d2fa1ed691e5da2bae2acfa2ac7d49e06f1bc34df88c151112fa43c3f03015ce"
+    },
+    {
+      "string": 5,
+      "note": 84,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 49664,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel01_C6_01.ogg",
+      "source_sha256": "4a0294ee5c62013f9e6c3819a461952d16095b291b3c403c8b86d805cadab2e1",
+      "pcm_sha256": "24ae728d239695a991d4a38ba8022cd743112c9e90cb0d78746d00a82ceb8203"
+    },
+    {
+      "string": 5,
+      "note": 84,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 59008,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel02_C6_01.ogg",
+      "source_sha256": "5a65e232fee42000b4d81a68ab5e2b871f597d6a3750c852e9c69caaefdaef9d",
+      "pcm_sha256": "a2b6d759ac168426b6489bea5811fa47c42e4ba919c452cd1dcf8262a9a7b143"
+    },
+    {
+      "string": 5,
+      "note": 84,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarSteel_StringHighE_Vel03_C6_01.ogg",
+      "source_sha256": "3161f340e532c1a531dd2d8b0fbb16be1c82ec81ee7b6ca83677d69c6c6396af",
+      "pcm_sha256": "884cbf272f96ac0fdceae37cfb0b6682d2d994a8ddc9a070a340489dc939a0b1"
+    }
+  ]
+}

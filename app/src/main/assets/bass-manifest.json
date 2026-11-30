@@ -1,0 +1,129 @@
+{
+  "source": "https://github.com/freepats/electric-bass-YR/tree/8dcb7ea9116f417273ef8c030d15e7b3aa654301",
+  "author": "Andrea Biasior and FreePats",
+  "license": "CC0-1.0",
+  "sample_rate": 24000,
+  "bank_sha256": "8f3d0568d957bc1b9e5f14112c25b20ede4090d2fcd6469b549aa71d62eaeaaa",
+  "samples": [
+    {
+      "string": 0,
+      "note": 28,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/finger/E.flac",
+      "source_sha256": "1e6ccfc378443626e2d581ea8ff7c8c455e55467fccdb85d8321344a43e26d46",
+      "pcm_sha256": "a6561281b9a23d619a552cba8614c3b3ce703b31a480256274fdb6ccb7be5cb6"
+    },
+    {
+      "string": 0,
+      "note": 29,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/finger/F.flac",
+      "source_sha256": "1ae547465673989bc6d99a4a109fc39a06bad130f6bfb9e1142cb5cb7e1fbcbf",
+      "pcm_sha256": "f6610bd038c21488d7dfab8f2572212dd1f49524020630c6dbbce4707b3e5225"
+    },
+    {
+      "string": 0,
+      "note": 30,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/finger/F#.flac",
+      "source_sha256": "a314889f2f58f87c5db479b88fb19448d83fab6aa7023094d8ddfeb0a4dc3b36",
+      "pcm_sha256": "3985d97c724a76a27f9f9d5fd83d39804e24d8918804973c745a0021b66d7a1e"
+    },
+    {
+      "string": 0,
+      "note": 31,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/finger/G.flac",
+      "source_sha256": "48c14de530c005366b51a534fd7d3179a8765a4fa3c12dd3194c0eab4f87bb51",
+      "pcm_sha256": "6f97cb45c0d655c513d9b06be15717ff7e9a1ef2547b8352aa880ddb948c24f0"
+    },
+    {
+      "string": 0,
+      "note": 32,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/finger/G#.flac",
+      "source_sha256": "0e3093804ce12bfeff996aa3dd5a304aa18e29e22bfd3dfa1b7b7edc4874910d",
+      "pcm_sha256": "4b33299a9c45b5592c657794db5d60830f91e78a7c3e26ca5ffe6a32429b350b"
+    },
+    {
+      "string": 0,
+      "note": 33,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/finger/A.flac",
+      "source_sha256": "c7efb91b6f7a668939b3237e8ca82955697cc7c6c59736768d02c535169dd7e2",
+      "pcm_sha256": "83c970082aecce7de16f78dc768e65a99feb9ece034400da70532175ba61c13a"
+    },
+    {
+      "string": 0,
+      "note": 34,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/finger/A#.flac",
+      "source_sha256": "561c1c7dacf11e30ad0170cf8dd2027deb81d90b8043fc7fa8935f6be371f0b8",
+      "pcm_sha256": "f76b4179606b947e4d50e2ed21ceee1ef6d2d3e2d298a3ebc018f8a7d7d9bf62"
+    },
+    {
+      "string": 0,
+      "note": 35,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/finger/B.flac",
+      "source_sha256": "a06bf84c78e0e001280c540561ff973756753eed2fc82edb8cf2f29efc69f286",
+      "pcm_sha256": "7a4ca1093abc0205a3836a6fefec9f3a927b88c1b18ec5ae9d0b6dea25857ec5"
+    },
+    {
+      "string": 0,
+      "note": 36,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/finger/C.flac",
+      "source_sha256": "e612eaeec3e502fa6a90382c698b2c4fa41d9ca5ed8f775a9a207beb9609a6f9",
+      "pcm_sha256": "893c3cf22df3fffb804cfb555f48b5d7f161c0e0ef06b358b5a0bcc8e6bab26c"
+    },
+    {
+      "string": 0,
+      "note": 37,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 69712,
+      "source": "samples/finger/C#.flac",
+      "source_sha256": "be3b898339dea26b5e7627e87dd353401d66273827599a0e7404017ff6b057fc",
+      "pcm_sha256": "9bb5b844e3d4cd878eae58264c313bbb857734883bd17d652593bb91f4159f55"
+    },
+    {
+      "string": 0,
+      "note": 38,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 61798,
+      "source": "samples/finger/D.flac",
+      "source_sha256": "bd93958974c455a09d9b887479285535374729a45fb544c8a4bff8206d8158ac",
+      "pcm_sha256": "632cc7d7dbd86f80048260c01ececca45bb963617edcd77bf33617b16af5ae25"
+    },
+    {
+      "string": 0,
+      "note": 39,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/finger/D#.flac",
+      "source_sha256": "f0ed805d30d9db76b59152162ea8d33cf43866b41b270ee9049243b501dcbc22",
+      "pcm_sha256": "dae61cf7e55e2af5a8feb769e7da56f062dcaf90c1758eb2bf2c89f186bccd2b"
+    }
+  ]
+}

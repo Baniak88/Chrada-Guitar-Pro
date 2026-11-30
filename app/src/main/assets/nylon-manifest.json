@@ -1,0 +1,1329 @@
+{
+  "source": "https://raw.githubusercontent.com/facebookincubator/Meta-open-sound/514c926efecdb3c7812bf00eedf8e5c8d61dd681/systems/instruments/meta-nylon-guitar",
+  "author": "Meta Open Sound",
+  "license": "CC0-1.0",
+  "sample_rate": 24000,
+  "bank_sha256": "6fe50511554476d8bbe5e26acf2dff2020a4879f9be87922ceb1fe0e8d173583",
+  "samples": [
+    {
+      "string": 0,
+      "note": 40,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel01Finger_E2_01.ogg",
+      "source_sha256": "145ce2503392ccf2d042e3f4cdbcebeec8acf45178850eae8ab1988e6fafb623",
+      "pcm_sha256": "6deb0f5a3e388d46e1888b6ec2c03807d84ec65c955c9563aec8c27d9ff361dc"
+    },
+    {
+      "string": 0,
+      "note": 40,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel02Pick_E2_01.ogg",
+      "source_sha256": "e09f5cc4f8dd171e467fcfdfab52a5439797f933b3187369657da83825471bc5",
+      "pcm_sha256": "a1874676e6052a5576b01231896f5f0aa226e62934091013cf28e0edd7df2e94"
+    },
+    {
+      "string": 0,
+      "note": 40,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel03Pick_E2_01.ogg",
+      "source_sha256": "38e9e6d8b1a1700c6aefb11610d83319b009fcb1fb2168cebb5a157de4ab7619",
+      "pcm_sha256": "7b90b8ae2f76854a089c40567ab592eb4cd5a547965c480bcefb3ff44e4214d8"
+    },
+    {
+      "string": 0,
+      "note": 43,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel01Finger_G2_01.ogg",
+      "source_sha256": "ad7558174f93be08f3f99c56fdbbda1700156751357160ce623ac43ad7e7f088",
+      "pcm_sha256": "dfe4824994ffb09480f036688183ae33ee3a95c03475782f27db1909a8a9418d"
+    },
+    {
+      "string": 0,
+      "note": 43,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel02Pick_G2_01.ogg",
+      "source_sha256": "9811677b8dadc9b20a57565e650ab92517bb75b73916228fb115dac9478d6d8e",
+      "pcm_sha256": "a5001ec0d6bbe145b34ff7344a62a7673330d52abd70c18c28360f709f86a16c"
+    },
+    {
+      "string": 0,
+      "note": 43,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel03Pick_G2_01.ogg",
+      "source_sha256": "d95708b8a70e9d02edb80b7b77ffff504e6668e4c86726d942989f3d058a503b",
+      "pcm_sha256": "8d0eddacdffc057362ddd72697ee867c7af7ffb3b2946041d7c18959aaed3d07"
+    },
+    {
+      "string": 0,
+      "note": 46,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel01Finger_As2_01.ogg",
+      "source_sha256": "63454909e5a2c9a41dbfdecf8f2509c886683fd093086db2d55e8d07238372a0",
+      "pcm_sha256": "b9c357e62b6fc10118425bb5fabec9d519c5a08b5b8c09b4c95212e1553879ec"
+    },
+    {
+      "string": 0,
+      "note": 46,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel02Pick_As2_01.ogg",
+      "source_sha256": "0fd62b1436b14c100a6f0b5a5309fed4914e93323018ec4f629c64610aa91fcc",
+      "pcm_sha256": "01435292753925badae28d9ccce186ae57a9ecd7192e85565abba844745b0b01"
+    },
+    {
+      "string": 0,
+      "note": 46,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel03Pick_As2_01.ogg",
+      "source_sha256": "d2f1f79b4372f070053cc235400b2f4bf586ad287140cd59fda33a5e29ba1303",
+      "pcm_sha256": "db305142747112f09cbca886267b36b4cbc32c37cedf6cfbc08eed0a63923f7a"
+    },
+    {
+      "string": 0,
+      "note": 49,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel01Finger_Cs3_01.ogg",
+      "source_sha256": "2ee9a718b0a2364871952ba07bb0d759c08af7c5efa71234dd7b235782dbdb55",
+      "pcm_sha256": "d65adabf08f4880e18d3f09fe7900e8dee0e05b02660d7b63a84ff0e5a8a13c7"
+    },
+    {
+      "string": 0,
+      "note": 49,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel02Pick_Cs3_01.ogg",
+      "source_sha256": "2fafea581d6a020ece836de0813ea7c8f4df46a4d83634a22438c414da88c56e",
+      "pcm_sha256": "478f535d5534c108dd5c81690c56feaa7983fbcdd521a66b005356a3d84dfff8"
+    },
+    {
+      "string": 0,
+      "note": 49,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel03Pick_Cs3_01.ogg",
+      "source_sha256": "8660e79d800a0baa3961cdb3cbcdb040cc8f5c17616fef5cfde68444e28e6868",
+      "pcm_sha256": "3362df31758b1d46594e998d49c4d85eba0658bf540530aba62ecf04dd475ae2"
+    },
+    {
+      "string": 0,
+      "note": 52,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel01Finger_E3_01.ogg",
+      "source_sha256": "42b83ea403d5cd0202b23f841a99023d4d7cb3839ac76a78e704c9c5345106f9",
+      "pcm_sha256": "fb690ac61035149f40021aa7d6e6d33e6ecb635ad7d1d98ce25b8e615602f060"
+    },
+    {
+      "string": 0,
+      "note": 52,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel02Pick_E3_01.ogg",
+      "source_sha256": "914435ae14d030775a49905ded778f703a68896e330f6de41dc21b9c3396b7a6",
+      "pcm_sha256": "3f51cfefdf6b3aa83b6e0320877f22a6a04dd26ae798e05f7ad3e506b3e1045b"
+    },
+    {
+      "string": 0,
+      "note": 52,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel03Pick_E3_01.ogg",
+      "source_sha256": "625cc1966d8babd8b46b5c17e34450abf11f136f280fb342547a8079902ee086",
+      "pcm_sha256": "233b6d2d826a45f3f6d1bc727b2f29c78ab725b8b393b6947e5e2fcc0ae447d5"
+    },
+    {
+      "string": 0,
+      "note": 55,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel01Finger_G3_01.ogg",
+      "source_sha256": "620facaeee542b42ee4938bbde242ed325243a10d85f3ed0c23937d736c95b96",
+      "pcm_sha256": "e5b588e80c37d29e119bc071e11c7fae4f04d13eeaf0d5200cdf8d3b15512af5"
+    },
+    {
+      "string": 0,
+      "note": 55,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel02Pick_G3_01.ogg",
+      "source_sha256": "4a99a5682ab87b89e2e6e3be3a1e499b7049580f5bef7cc50046d6ab8cc94557",
+      "pcm_sha256": "53ed5aeb5c9dc0077fba34ed295f7352c64c6d206f4d8a64dbe23f202df1c63b"
+    },
+    {
+      "string": 0,
+      "note": 55,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel03Pick_G3_01.ogg",
+      "source_sha256": "d2261bd928b834800209fc507cde50ea958a4c4237612847fce188c7d1f74081",
+      "pcm_sha256": "343a89b159c70ede6279a194f89bc3517d587f60aeba5f74ff77706ce6403493"
+    },
+    {
+      "string": 0,
+      "note": 58,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel01Finger_As3_01.ogg",
+      "source_sha256": "f1853f46113141a5adb0b30c5ff38d822055d7999691653a988ffa37e890d6d5",
+      "pcm_sha256": "486afc4b5f1fc6ae53f6b2a00c6050164465d662c0c3c3ea52d69c70c4429916"
+    },
+    {
+      "string": 0,
+      "note": 58,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel02Pick_As3_01.ogg",
+      "source_sha256": "b35b4e42dccb4e7e8db91b92f6a4dce9f70e7bd062dddfba4fba845fb8f56db3",
+      "pcm_sha256": "bfcd45c268d5e7987a523ff6fc115ad5d4fbb73f9a508fc1d7e54e3b5323dd96"
+    },
+    {
+      "string": 0,
+      "note": 58,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel03Pick_As3_01.ogg",
+      "source_sha256": "7127773625397ddb91068c7d817adf4539487888337e0e2dc3a3f98df87549ce",
+      "pcm_sha256": "6a49defbaaaae58bfe5584984742fb415e0c06d67ee32f9a5f8fa8301461b2b4"
+    },
+    {
+      "string": 0,
+      "note": 59,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel01Finger_B3_01.ogg",
+      "source_sha256": "5164e66c3e7f05b44ec16cd324fcca7fb401c77b8d5c1d32116ea890a1c6d6f0",
+      "pcm_sha256": "e1321ee38875828b1ecd192445c7854830d5889dc2f5fbfaee6a32761d585882"
+    },
+    {
+      "string": 0,
+      "note": 59,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel02Pick_B3_01.ogg",
+      "source_sha256": "09ac4a3d2ddfda7cbf050a76d6b87a288a994aa496493fe068b92b0cc838dd70",
+      "pcm_sha256": "e314ce2c8b4955d15f0de9e829591b1fddab93c4df614dd223d71ea3d6c1d83d"
+    },
+    {
+      "string": 0,
+      "note": 59,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringLowE_Vel03Pick_B3_01.ogg",
+      "source_sha256": "21e5b145a33bf6e0d458ee6998ca16b5f3d30446275c5e3be416e5e33c576385",
+      "pcm_sha256": "2543d6f7995c0c5b9f8e0acc9ec1ae0bbf979d007387b818ccb4650614c52ceb"
+    },
+    {
+      "string": 1,
+      "note": 45,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel01Finger_A2_01.ogg",
+      "source_sha256": "bdccb28f3c24422351d9f8aece2c53efbb8b8ef69df571457aadc6612a882d9d",
+      "pcm_sha256": "e73cdc6a4c2321be34615ae27f73d4d956b713c20791566b7fd59f9c1e0930e3"
+    },
+    {
+      "string": 1,
+      "note": 45,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel02Pick_A2_01.ogg",
+      "source_sha256": "e22de8b0e28a2cd4b532cbfd8ac90ac1463bbfa48333dcb97a4f17ecd7c25344",
+      "pcm_sha256": "75a26b784b96fe822fa79424a7251d8bb52db0f811035a8a3f714d3a74834bb3"
+    },
+    {
+      "string": 1,
+      "note": 45,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel03Pick_A2_01.ogg",
+      "source_sha256": "815a66f75e3bd10a031c29d9596cd145340b1a1c5b245be1d7e8b8051425404c",
+      "pcm_sha256": "f16315003ffae879c88eaa89107d7a763393587130e169f5d72963a997774aa8"
+    },
+    {
+      "string": 1,
+      "note": 48,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel01Finger_C3_01.ogg",
+      "source_sha256": "1d2fc1967e765530d1182f11896fef16a52427b81eae3a5e3386aa56828bc2a2",
+      "pcm_sha256": "aafda33f87054aac7410ce82a36dd4b473ae0d59fa1b3baa5829ee041f948840"
+    },
+    {
+      "string": 1,
+      "note": 48,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel02Pick_C3_01.ogg",
+      "source_sha256": "c1424fe2599a57723468eec00275114217e4e854427405fa1213c68fcbd075a4",
+      "pcm_sha256": "3ab83cd7a1b2aa1c395398227dcdbee32e1c7ac9e2e078e869698682848fd16c"
+    },
+    {
+      "string": 1,
+      "note": 48,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel03Pick_C3_01.ogg",
+      "source_sha256": "b0976d11d62960c75a93b148e5359791b1c85e26913acf1f3e0f459da218ef29",
+      "pcm_sha256": "86db792aa88f1e21e5b85fa26ec5d89d52e96069503803eb88e3abf76caa7876"
+    },
+    {
+      "string": 1,
+      "note": 51,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel01Finger_Ds3_01.ogg",
+      "source_sha256": "3e9b808be826f691a7f1fb21e43b6ae16f82f56dd34b46848eb8baa7c37d8aa9",
+      "pcm_sha256": "66253b08446b2334a5ed9e301bd40a704603e870c8248b94676d138091a33785"
+    },
+    {
+      "string": 1,
+      "note": 51,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel02Pick_Ds3_01.ogg",
+      "source_sha256": "5b22b4b817c905eda7b964ff47085671353757da6c428bea08c29a8aba7a4186",
+      "pcm_sha256": "91c6725cbeeeb63f26d6e30c360885ea79342c27349439b733ec1d49b79fbc52"
+    },
+    {
+      "string": 1,
+      "note": 51,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel03Pick_Ds3_01.ogg",
+      "source_sha256": "e03645d43658bef0f020c866018e4ad2ac613e1b975980fa0f31f5ad439a3128",
+      "pcm_sha256": "b4134faed8f262fbb7e262e143ec1643b025486f50a9d93453f91e6378f356bd"
+    },
+    {
+      "string": 1,
+      "note": 54,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel01Finger_Fs3_01.ogg",
+      "source_sha256": "854befc401a62054d67a5b77e2d0e9465760945688872d799e47bc922e6da53d",
+      "pcm_sha256": "7fd336dfca21e8fd452e512818b8d4feb02fa8726b32188d67e8a002e49af0f4"
+    },
+    {
+      "string": 1,
+      "note": 54,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel02Pick_Fs3_01.ogg",
+      "source_sha256": "aab7f6705a5e4c7c631f47442ff6f89796edf71636b4ae11f85a1a64cbdcbc6b",
+      "pcm_sha256": "3aa15b06c6aff224969eedb95aac51d7ee80f77c098e2b603a751bea8792f22a"
+    },
+    {
+      "string": 1,
+      "note": 54,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel03Pick_Fs3_01.ogg",
+      "source_sha256": "7a74dc86fac5a399b4e8fb65170eea486fa5d66a36b92bd8ff7bb9da10f12034",
+      "pcm_sha256": "8bab62be766ad2239028a018485c6a671af19723486d163db1163edc90ca4b41"
+    },
+    {
+      "string": 1,
+      "note": 57,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel01Finger_A3_01.ogg",
+      "source_sha256": "2037b422eb3b0512bf629e59c1e457f2cd2e0dd265cf3e3e1ad3e42c224c5f00",
+      "pcm_sha256": "d4bb4b2fdaccc39d9c91d11a16d375bc38c7381d88dd04f07d47c6fb9d052165"
+    },
+    {
+      "string": 1,
+      "note": 57,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel02Pick_A3_01.ogg",
+      "source_sha256": "a2a681c269d5c3dd72fe2a3c608d88794ded47269c83b3b834219b64628abc90",
+      "pcm_sha256": "73da120179b64ec6a40f1951927136f091ea12d98deed5205abf9dc30504d1a2"
+    },
+    {
+      "string": 1,
+      "note": 57,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel03Pick_A3_01.ogg",
+      "source_sha256": "2d3745640d461554dea0817748e377439a086eebdef1c21e12a649650ffc1eea",
+      "pcm_sha256": "beab81bf4fe211fca1072c91f108b73edbf01c1d551a0916c5aec29dbae85a01"
+    },
+    {
+      "string": 1,
+      "note": 60,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel01Finger_C4_01.ogg",
+      "source_sha256": "7b10691400013ef6c392e9caee88bfbc14aee7599c353a2bd30a7a5cb1c88b53",
+      "pcm_sha256": "c1a79a9b0c134d7806c160427bd6b612c2673701a41ccdf08188975d433a3c80"
+    },
+    {
+      "string": 1,
+      "note": 60,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel02Pick_C4_01.ogg",
+      "source_sha256": "269af7791c119ebb0e2db00b7958435fc95c366aba70044a932684cd913fc238",
+      "pcm_sha256": "d69418bc70e1a0cc5ea5d2c2898420d7948d768b535a12dd2da153a2b637753d"
+    },
+    {
+      "string": 1,
+      "note": 60,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel03Pick_C4_01.ogg",
+      "source_sha256": "30fa0f4f9fd9df7a9f4fd67b1a49153dff67a53e2c8ded967ce787dfeecf3d91",
+      "pcm_sha256": "7b3fde9991c0498afd3c99249aa5fb2544beda114adcf6eff9f4ca2f0a9dde54"
+    },
+    {
+      "string": 1,
+      "note": 63,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel01Finger_Ds4_01.ogg",
+      "source_sha256": "7bd40f4477b820901ad81db1e1de90d425535b535c915f6e01943aa40ad99808",
+      "pcm_sha256": "8f6de6b8eaea9cb79fb90983237500b2ef4bd1f64c92df8a037b5f620b137ed7"
+    },
+    {
+      "string": 1,
+      "note": 63,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel02Pick_Ds4_01.ogg",
+      "source_sha256": "f5763bcbd63839991233894d72fd36bf338ff379d7a067e2a7341edda3e9784d",
+      "pcm_sha256": "fcd86abdc1efcf4f75d0e3cbef99b3aaa348a707b3f16456dfe605abc2729b02"
+    },
+    {
+      "string": 1,
+      "note": 63,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringA_Vel03Pick_Ds4_01.ogg",
+      "source_sha256": "a428024eeef68266931beb8f59677520f425a91bcce8d16c2b4091fb54e9ebfe",
+      "pcm_sha256": "2fd0e944d59218ab7726e1a0c22c2e21344d08162a395e20ffac8263ab857f18"
+    },
+    {
+      "string": 2,
+      "note": 50,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel01Finger_D3_01.ogg",
+      "source_sha256": "ece6dc347e579a9f7c0686596075ee1a45ce425586c9841a597e9518b2ed5b97",
+      "pcm_sha256": "26fd444a067381959f5864f16a7002e1ea1b9767582f0cbe5ff5b088b1580bef"
+    },
+    {
+      "string": 2,
+      "note": 50,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel02Pick_D3_01.ogg",
+      "source_sha256": "6a40fe82d5954a1912650814d2a7b2ebae824e6997602f72f2bde822c9fab8d6",
+      "pcm_sha256": "60751fa5b387b670a251f354cbb0fc75281889f0909781f797f0febed7ad3f65"
+    },
+    {
+      "string": 2,
+      "note": 50,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel03Pick_D3_01.ogg",
+      "source_sha256": "eb2633044c0482bcce2a40f2b5f1c2e45eb655c4d38942212e614853d2195ff8",
+      "pcm_sha256": "8ec70b9bbc8fbda25c28c4a6c5988af06863c5bd9c28a11d94913e79c15c2f53"
+    },
+    {
+      "string": 2,
+      "note": 53,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel01Finger_F3_01.ogg",
+      "source_sha256": "284562ba17dc0737e6b6a461de228bfe74621067dfb6f4133f7092aa9e824c53",
+      "pcm_sha256": "e2701829fa3a6a1f2ee099edbdadaed03ce69f32d812ca96ef5018e5dfc7fe87"
+    },
+    {
+      "string": 2,
+      "note": 53,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel02Pick_F3_01.ogg",
+      "source_sha256": "891fdb7a05db0892997f0172d3394d07dfef0a983aa285c99b6d7f934e72dcfb",
+      "pcm_sha256": "ad71f92d9a07f62159a056cc5cec8f5c31a11e8fe68c7a2ac7b368e3d741d073"
+    },
+    {
+      "string": 2,
+      "note": 53,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel03Pick_F3_01.ogg",
+      "source_sha256": "a532471f609c47c090470f341797bda43f6d10ebd00f99dcd72ca86959af2195",
+      "pcm_sha256": "18a6de7140728c90438229578d649ccc347a564f65f965f3d4ba37e73f4b6da4"
+    },
+    {
+      "string": 2,
+      "note": 56,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel01Finger_Gs3_01.ogg",
+      "source_sha256": "a6e4062503847b2e50de6b2a9003afef4f28b572c48eec46a1460963ff5cd6e5",
+      "pcm_sha256": "9b417f932b60955fec515ea4d368f9bb7cc3687e212f64539b5a973505649818"
+    },
+    {
+      "string": 2,
+      "note": 56,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel02Pick_Gs3_01.ogg",
+      "source_sha256": "7b8a844881910fe084ebd4b5f57bcdb15dce2b2ebd9fc534a5d03f4f39766e58",
+      "pcm_sha256": "7fdfad752509e64c74074eb4a2a1ae2894277f41537c77f048ef61294080aa46"
+    },
+    {
+      "string": 2,
+      "note": 56,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel03Pick_Gs3_01.ogg",
+      "source_sha256": "83fc45cab8450ec23688f014b683446ad760af24d57f4deefeeccee8b967e4fb",
+      "pcm_sha256": "b7ce19c5035f318d9c7096ee61ba2c3dfd086f0321270e76a43e1c5be0ca1c9e"
+    },
+    {
+      "string": 2,
+      "note": 59,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel01Finger_B3_01.ogg",
+      "source_sha256": "486578e484f5ec51788e55b8b0d03dcf56326531cafbffcc105a4c5fe0426452",
+      "pcm_sha256": "2f1d324bf6eaa664def2302c9cdc7f1958dc11d5f1d3b6449ed1c5e733f7aebd"
+    },
+    {
+      "string": 2,
+      "note": 59,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel02Pick_B3_01.ogg",
+      "source_sha256": "9c33a035c882c5f35b689b418624a3bf807691e4328983ed5b2167b06d0a7408",
+      "pcm_sha256": "8c81619d9f0c88eaa34ace404f1b7f9c733569d63540ccc2fbe5baf257af09cb"
+    },
+    {
+      "string": 2,
+      "note": 59,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel03Pick_B3_01.ogg",
+      "source_sha256": "4a1823d1ff9c91dfc6059f933ff3791bdd4d5040269a96e5282ac0d847e839a6",
+      "pcm_sha256": "435b32025bb29658935212ae9f1e5ce980b3463a65c6b3616b8a3b74e34c1fcb"
+    },
+    {
+      "string": 2,
+      "note": 62,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel01Finger_D4_01.ogg",
+      "source_sha256": "a586aa2fc1244b14c8b235e11c692bb0efdd4a3fb25e207358d610e04732a360",
+      "pcm_sha256": "e7dce95e695050b453b0cb1c5d6b4728b8f7d7aac934d895abf7024785a8d0ee"
+    },
+    {
+      "string": 2,
+      "note": 62,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel02Pick_D4_01.ogg",
+      "source_sha256": "2ff82a743bc32550259e54cf8b693c687e29c3e167ed95e70047ef4b33ce4a64",
+      "pcm_sha256": "841dd4fd3a0fb811294b723be0091ee77e1d636c972e57b97e1aa6766170e7b0"
+    },
+    {
+      "string": 2,
+      "note": 62,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel03Pick_D4_01.ogg",
+      "source_sha256": "0da5e24690ec04c030cb9a24643758135f965bfbf343d5d59cde7f0b96819546",
+      "pcm_sha256": "70c65f093e5a66b7273a8d100ba1c5831204c180464a05d848653f3f2809cc76"
+    },
+    {
+      "string": 2,
+      "note": 65,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel01Finger_F4_01.ogg",
+      "source_sha256": "6c3ad14923644c9d440326de5d6836ced651951171fab79cfc1dccb619af7299",
+      "pcm_sha256": "302a081adeae98894ab75d9c56102f3b9010df52277290f7d15e56877f75f0c7"
+    },
+    {
+      "string": 2,
+      "note": 65,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel02Pick_F4_01.ogg",
+      "source_sha256": "e2ce106538d8c5bfc721e08b925553368f59da0f63f3b54cacaf29990129d3a5",
+      "pcm_sha256": "808b09ec3cdcbd580c309af0cbba98db7c664acce9ad762a8d6b2751bd04afbf"
+    },
+    {
+      "string": 2,
+      "note": 65,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel03Pick_F4_01.ogg",
+      "source_sha256": "a469daf541f3cb801147046d45219394841c5644fcf57a847d2308026777a404",
+      "pcm_sha256": "c0db040c143ce6f5aef9289118f25f9fe92b612a34c681c0c4f0c7ebe8e4b96a"
+    },
+    {
+      "string": 2,
+      "note": 68,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 47164,
+      "source": "ogg/INSGuitarNylon_StringD_Vel01Finger_Gs4_01.ogg",
+      "source_sha256": "692aebe370beda4eaf25291af3f62bff1679a419a6df5126effa2fc07624d383",
+      "pcm_sha256": "ca5880017263aae4e55c42585a156d257c0071ad9f841ee165a197ba86f48459"
+    },
+    {
+      "string": 2,
+      "note": 68,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 65537,
+      "source": "ogg/INSGuitarNylon_StringD_Vel02Pick_Gs4_01.ogg",
+      "source_sha256": "e2566eaf664c31fb84485d91c2440aa23a730f2ffaa5999ac00fda6db27f1bda",
+      "pcm_sha256": "a4d3772b89c14d2818b8cd5986aea962f03213e5e2003cee03b30159f946d6dc"
+    },
+    {
+      "string": 2,
+      "note": 68,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringD_Vel03Pick_Gs4_01.ogg",
+      "source_sha256": "edf4680971ede83551ecb567b5e15562a931f214c655cce2e98d811207ebd660",
+      "pcm_sha256": "282fb54c9e765895a7a03c1004fa92f63ea161b16b7f9e2de2e9c776d1791ce1"
+    },
+    {
+      "string": 3,
+      "note": 55,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel01Finger_G3_01.ogg",
+      "source_sha256": "f02c4b08753e037e03e7445414159ebe515401361fb2a85c185b90f554931d31",
+      "pcm_sha256": "905b5a668d8c737b5fd8684e59234284727b952942220bd1adfda9d8da0e5f5a"
+    },
+    {
+      "string": 3,
+      "note": 55,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel02Pick_G3_01.ogg",
+      "source_sha256": "9b0189aed03b9a3ba60b0673abe88961b932e6fa367bc876bcadc1b6b20d8863",
+      "pcm_sha256": "3c4c81ae44aced83805c59becaacc1239b69a01ae20c52a0f4fd2b86018e0256"
+    },
+    {
+      "string": 3,
+      "note": 55,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel03Pick_G3_01.ogg",
+      "source_sha256": "50d4914c68672e1fed11dd6e3c624358018914fed87c33f8103a63187ab4c4f7",
+      "pcm_sha256": "7fb393faec1c93602bbcacc6d1ec7aa841cec3cca985dfe2b96c1c2354374ffd"
+    },
+    {
+      "string": 3,
+      "note": 58,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel01Finger_As3_01.ogg",
+      "source_sha256": "9d3cd572dd2a51ce68531e9444bb3e5dfe613507462c22c56ff3050c3b7d13fc",
+      "pcm_sha256": "4ea644d1bddffd3f1c243cc9490879bc79364b9ab8a6df59b586e6d113cfea7f"
+    },
+    {
+      "string": 3,
+      "note": 58,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel02Pick_As3_01.ogg",
+      "source_sha256": "18a00f3abb22f73cd42bf7b2d0fc3e6e48240403a7bf0c62e62fed6533d6600a",
+      "pcm_sha256": "90caf7d3e1eae01a3c2fda1c26657ff150571c217d201997028a8561b76b8b8b"
+    },
+    {
+      "string": 3,
+      "note": 58,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel03Pick_As3_01.ogg",
+      "source_sha256": "4cd38703211898061e503d90f7ba10e5299cac22823b5c8c3cbbb05f19cc6b1d",
+      "pcm_sha256": "f2587de92e1ff8a87ebd2825cb55a5f8020de6c73d0ce987f0574385544634a2"
+    },
+    {
+      "string": 3,
+      "note": 61,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel01Finger_Cs4_01.ogg",
+      "source_sha256": "ec89f5fc022225ecbf4974362fc6903a118c29a2b95866740ab54c74b6af5b85",
+      "pcm_sha256": "d8b0a98976129f522120bf00041b06a452d13817591962eef866ab91803545fd"
+    },
+    {
+      "string": 3,
+      "note": 61,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel02Pick_Cs4_01.ogg",
+      "source_sha256": "b31583de4a2981b7afd4cb6f1c9f11016ae0176e11049d8255c9c0f2c3499430",
+      "pcm_sha256": "4b67aae0596242cc9f0bda211c37eab81ded1cc5a304e6b314e9d6916e6966ac"
+    },
+    {
+      "string": 3,
+      "note": 61,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel03Pick_Cs4_01.ogg",
+      "source_sha256": "e667a878b704d446b285d345d87f387c5ad80f7b7fb90c8f225d297b34d83911",
+      "pcm_sha256": "a55c6b51a078863b16cfa5f29fae7b7d475be85ee0cadf05b436320b67fe5f87"
+    },
+    {
+      "string": 3,
+      "note": 64,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel01Finger_E4_01.ogg",
+      "source_sha256": "9dc1a5b3001c0007f40e3cd4eb95ec070078e4d2442b1806dfd86b81895ecaf2",
+      "pcm_sha256": "9cc17b6fd2f74fb7432d7b6802d69986836f22a3d8b4761649af57ef318916c0"
+    },
+    {
+      "string": 3,
+      "note": 64,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel02Pick_E4_01.ogg",
+      "source_sha256": "2fd4853479393c8b07c22957746ed8e136a187165312abee450feb9ce51e3954",
+      "pcm_sha256": "04594891cafb99c1401286131e718600c5276f4e0198071b314e824cf35acc5c"
+    },
+    {
+      "string": 3,
+      "note": 64,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel03Pick_E4_01.ogg",
+      "source_sha256": "ad0c98c32b1e1b63604d41bac05252d526573e490e442ca51cab5dc2937f6d94",
+      "pcm_sha256": "c5ab0a0a01bd7e7b94dddc329d6ececf1d6f064f49d2e478c7a86ec9bfc2bb5d"
+    },
+    {
+      "string": 3,
+      "note": 67,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 71644,
+      "source": "ogg/INSGuitarNylon_StringG_Vel01Finger_G4_01.ogg",
+      "source_sha256": "3a97215607e8d08ff9cc54bbdc01cf06270fb0a1e6007624ee6428cec6b04927",
+      "pcm_sha256": "81cd561a746ebef51eaac2683b370832abb85e415d403284666e2481481afa73"
+    },
+    {
+      "string": 3,
+      "note": 67,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel02Pick_G4_01.ogg",
+      "source_sha256": "962c7e721bbd7bb0ce2155146d45770d028c5104c68d4307a9cdea0e08a48b89",
+      "pcm_sha256": "63edbf39ff6432d939ac814ff4ec297edf03a3468e5a4d12bb0fadb06a623a3f"
+    },
+    {
+      "string": 3,
+      "note": 67,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel03Pick_G4_01.ogg",
+      "source_sha256": "e3d6e64830bcfab51051e3a45084135b9de9c53a0ca1d4be33105fbfef69a50d",
+      "pcm_sha256": "6c543261c2cc8399793b1f237e9e55caf0894912c5da7691f6c737c00a1b5f25"
+    },
+    {
+      "string": 3,
+      "note": 70,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel01Finger_As4_01.ogg",
+      "source_sha256": "c8ee6598ec0c0ffc1fce8faa7b132cb87d6f22e69c7e0238f9fce98e1606a9b5",
+      "pcm_sha256": "cb3c88c38030249ecf18755148e758514d7bc46591c9f375c5cf161c578bf16b"
+    },
+    {
+      "string": 3,
+      "note": 70,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel02Pick_As4_01.ogg",
+      "source_sha256": "44219b980c4aed323693c7910f0014e19b78adbff5ddf3376561638989732b08",
+      "pcm_sha256": "1ec72393416956dab55f94b676a0bc56ccae13a27186aebe1231f3c6c3fbf988"
+    },
+    {
+      "string": 3,
+      "note": 70,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringG_Vel03Pick_As4_01.ogg",
+      "source_sha256": "18c994ddd95a6416e665708845e2d3c435d30597cd0ea29d02df4cd10ceb529c",
+      "pcm_sha256": "8a7a3198d569fa1c231b95b105612a12884e4e384ecc78ed7da083e99ddbc9f7"
+    },
+    {
+      "string": 3,
+      "note": 73,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 40971,
+      "source": "ogg/INSGuitarNylon_StringG_Vel01Finger_Cs5_01.ogg",
+      "source_sha256": "4b33a1d7ce7e8891a54c955acf3032151eb12942ef8d5903c1921e7f57d89def",
+      "pcm_sha256": "8924bf6ff57fc2b829c20eb782dad1d7ab4c1509f762c0027e186f7cb120e14b"
+    },
+    {
+      "string": 3,
+      "note": 73,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 34262,
+      "source": "ogg/INSGuitarNylon_StringG_Vel02Pick_Cs5_01.ogg",
+      "source_sha256": "3fa502d88918825690ec2706d1b3e5f31a5d2904fd5f6f9299b6824a30e59b25",
+      "pcm_sha256": "cb8ca6fb1f3ad04c319e029d9752eb7294482310a51116c29d21c64ffc0c49b2"
+    },
+    {
+      "string": 3,
+      "note": 73,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 47950,
+      "source": "ogg/INSGuitarNylon_StringG_Vel03Pick_Cs5_01.ogg",
+      "source_sha256": "106040f2a1a9378bf214886f7ef14e0d2898cb38dd57828fc2d6f5df0f2ed515",
+      "pcm_sha256": "9c07385314163f973effbd82d2ff6641623089a5b1eed358da0049878885fc2e"
+    },
+    {
+      "string": 4,
+      "note": 59,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel01Finger_B3_01.ogg",
+      "source_sha256": "dda8784fa36a36decddd7b39e729258755c89f74817bdfc18c842e5b50f02d7c",
+      "pcm_sha256": "219993e06d16adc0c38de7a1d1ae61b50bf649422de645ec16d36c906cee8bd0"
+    },
+    {
+      "string": 4,
+      "note": 59,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel02Pick_B3_01.ogg",
+      "source_sha256": "31afb1de95133b65cdc772988ec9476c7ce139898e56f54fb1d4c0ea724d3aba",
+      "pcm_sha256": "da9eccf9a0dbc5f4565ef7e2d2cc88b56c8b2391f3934b7a6d8e8e5a2c9460e7"
+    },
+    {
+      "string": 4,
+      "note": 59,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel03Pick_B3_01.ogg",
+      "source_sha256": "fd7c44812f96b61c67686ed045d7463ea880610e59a2006d8f1de38e438be676",
+      "pcm_sha256": "0eca4bfadd911d88255f60652c4b4c8abdad92c59900b9bd0c7a760f8ddedde6"
+    },
+    {
+      "string": 4,
+      "note": 62,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel01Finger_D4_01.ogg",
+      "source_sha256": "8421ff65db84f4ab166fb95a9b44805245601e49f36f59cd64e99de905c0faee",
+      "pcm_sha256": "9478827e634a288f4eb5b899a81afff1db0db132057fe6e8a663da785e6fadcc"
+    },
+    {
+      "string": 4,
+      "note": 62,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel02Pick_D4_01.ogg",
+      "source_sha256": "cc49f6c06ce11bdd752cbdfca8614a80edf727e6089b24175f1a9b24a60244b3",
+      "pcm_sha256": "05ac31168838845434196e419852ce5d7fafdc3c32929cf313936243a9fb2066"
+    },
+    {
+      "string": 4,
+      "note": 62,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel03Pick_D4_01.ogg",
+      "source_sha256": "3eb8c93299a935a9d205d867ee3b7da813274c5104c1ef33bf4f5d8f5de8c954",
+      "pcm_sha256": "755a939d022f6ece11d7e4ad57811dfe33977958b886a586a4c2b6a7e407432b"
+    },
+    {
+      "string": 4,
+      "note": 65,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel01Finger_F4_01.ogg",
+      "source_sha256": "7f1b1aa9f93e8203bedc57cc7a1e6e4ee5bf9c1f84a1f01d4f3638954904d3f3",
+      "pcm_sha256": "8eb7c15944c94f4e7d28cb0e4582464653fbcf10fb12e8821606ffa74c0a0ebd"
+    },
+    {
+      "string": 4,
+      "note": 65,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel02Pick_F4_01.ogg",
+      "source_sha256": "cef8a8cc3855455fa0334eb3e2d87249d1de41af220ab9f6c6482b4b17391bc5",
+      "pcm_sha256": "f8464b61bc9ee3dd457ef9d9188efcb26d888725652a9ad445a8e9c0158a9c83"
+    },
+    {
+      "string": 4,
+      "note": 65,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel03Pick_F4_01.ogg",
+      "source_sha256": "b016e12e8f19b5176f5ea7f8e06ffaf5fc10211289381b0f446d1105ea117391",
+      "pcm_sha256": "c687fa8f80f690fd68a860a42d976fee8f341a6c04bfc69d5395cd5fb585f4d4"
+    },
+    {
+      "string": 4,
+      "note": 68,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel01Finger_Gs4_01.ogg",
+      "source_sha256": "2ac3ce6fb43a674cd41ff50678093c514b3e6331696908bfe79196b931471d6d",
+      "pcm_sha256": "752c56bae8c9cb8c764a157b5634b47bf3298321a40567a1285fa02d40376916"
+    },
+    {
+      "string": 4,
+      "note": 68,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel02Pick_Gs4_01.ogg",
+      "source_sha256": "2fc15bab16a5eb3fc6803ac6144ab7a5ea21a27ce3a513c96ed72c08da6da07f",
+      "pcm_sha256": "b0613db7935f326505f0a3d60baa1c2bbea778dea3cb467c8d9da1652d328378"
+    },
+    {
+      "string": 4,
+      "note": 68,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel03Pick_Gs4_01.ogg",
+      "source_sha256": "a35290cfa9701d53394d8a61d77210b835a4afc77e318c26b8c914ce07400599",
+      "pcm_sha256": "2e9a5e0ebd10d243a570ed5910e55eb91f34dfe121198ff0860d87b35091ef54"
+    },
+    {
+      "string": 4,
+      "note": 71,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel01Finger_B4_01.ogg",
+      "source_sha256": "c680214fd4fc08c99f59afce6b3936392c581bdd9c3b2fc9c3977c6d9599e3dd",
+      "pcm_sha256": "9c8f80de89f00fe84c4555793a31d337af86f5529b34a17ad062deb3c855d600"
+    },
+    {
+      "string": 4,
+      "note": 71,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel02Pick_B4_01.ogg",
+      "source_sha256": "a3b1f4927c258cf31bc03be92ea5d7aa4e4e444b18e6965714be6a24d5c209ab",
+      "pcm_sha256": "80b090d3089b7868256b134d64358b963e7e2da8d27164b0b78874905dee301b"
+    },
+    {
+      "string": 4,
+      "note": 71,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringB_Vel03Pick_B4_01.ogg",
+      "source_sha256": "6f270807053f76683b1815d2fe41da0ec800b356e58ac7369c1064ed1958ecc2",
+      "pcm_sha256": "dd9a16d3a2ecb1d9a7af98600866e91c383fa08f1d6ef87fc30be70a7a0229ab"
+    },
+    {
+      "string": 4,
+      "note": 74,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 40343,
+      "source": "ogg/INSGuitarNylon_StringB_Vel01Finger_D5_01.ogg",
+      "source_sha256": "ae5010227d5cc3179fc8961a984480d3db26348cfc1652b0a31268326a8e2312",
+      "pcm_sha256": "95a9bc52b410f0a28a54fa52d8789183cfdbe2a08f6f671a25ccaf53c9ce0e21"
+    },
+    {
+      "string": 4,
+      "note": 74,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 56314,
+      "source": "ogg/INSGuitarNylon_StringB_Vel02Pick_D5_01.ogg",
+      "source_sha256": "84154cef16b77be9ccc59eb996c807923c4f1600ec5121b56f1df30b04cefbfd",
+      "pcm_sha256": "2d6508718e0e901586182266a1b64bbe1077811f4e936220acea1ea2ff6127b5"
+    },
+    {
+      "string": 4,
+      "note": 74,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 55362,
+      "source": "ogg/INSGuitarNylon_StringB_Vel03Pick_D5_01.ogg",
+      "source_sha256": "63e4d6331558ba53e8d9d4858b5633fec6d454dc634b9948a3a389ee4b9e8e4c",
+      "pcm_sha256": "51f9559b2e153ea1aca9567ff3851a681579b7c59935f4d118be49df7bf9ca95"
+    },
+    {
+      "string": 4,
+      "note": 77,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 42612,
+      "source": "ogg/INSGuitarNylon_StringB_Vel01Finger_F5_01.ogg",
+      "source_sha256": "927d69fa411a4452a594669bb1f1e2146aa5f1490665ba0094829ff328c19467",
+      "pcm_sha256": "05342309f44c736e25d563d20d408e0b268e7a8dea7deca02a5654be84c241c3"
+    },
+    {
+      "string": 4,
+      "note": 77,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 35320,
+      "source": "ogg/INSGuitarNylon_StringB_Vel02Pick_F5_01.ogg",
+      "source_sha256": "a78d8e42fbe78f46bc1afe8d92b74f554ae18f57a739e99127019331f83a739e",
+      "pcm_sha256": "a090c7dbd68f61898cb826ed08cf6e03bb16362270268cb965dfd8d9eb5bfba5"
+    },
+    {
+      "string": 4,
+      "note": 77,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 47798,
+      "source": "ogg/INSGuitarNylon_StringB_Vel03Pick_F5_01.ogg",
+      "source_sha256": "7468b0ae668675b2f58259e85774959bd4fa4320241c22c5fe635e04bf64669c",
+      "pcm_sha256": "885b0a6d8c2e52c6bf1083836630c875c2e79029afd5e57b7a4a97f109a5b819"
+    },
+    {
+      "string": 5,
+      "note": 64,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel01Finger_E4_01.ogg",
+      "source_sha256": "7743bd063c273a2e9e01252d74352ab86e0fc6d14a8206e9f53d5d2f98db0e65",
+      "pcm_sha256": "46c9aac67ea19dc7467ab0dc39a55ba997ff0bd508855b22d537bf75ec1dedd2"
+    },
+    {
+      "string": 5,
+      "note": 64,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel02Pick_E4_01.ogg",
+      "source_sha256": "e34a00254690b2a3f46dc8e38878b04997d3aec499cc589d0a5053ad8ea6c1cc",
+      "pcm_sha256": "2ab1a4f8260d4d7bd3933907c1d30659549fcdb7a9b7666024dc296b506bc206"
+    },
+    {
+      "string": 5,
+      "note": 64,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel03Pick_E4_01.ogg",
+      "source_sha256": "611560c02d33f4cb2e8ddb043993ceba62e5426c225829569829c9bd92b19541",
+      "pcm_sha256": "e4a25a18e2a41f196d808940ed2095bf05e5bb7596f59fb127dc7db56f74ec72"
+    },
+    {
+      "string": 5,
+      "note": 67,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel01Finger_G4_01.ogg",
+      "source_sha256": "fb75da29d5b76d90f617a9f5ba5813e0bed4cac8c087741b6f78d5b586d20a30",
+      "pcm_sha256": "062e84f294f44c71ffcf8428d0b8fe9ea21bb18dd1c9be654b13e9c006967cf1"
+    },
+    {
+      "string": 5,
+      "note": 67,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel02Pick_G4_01.ogg",
+      "source_sha256": "1abac816b9da39f145881bda26d064d8fff7a93b63032ca5db1702c8df30c4d7",
+      "pcm_sha256": "5eac2a28792df1117206a466e735e97d161efb6940613ff13e41fe46f3d2390d"
+    },
+    {
+      "string": 5,
+      "note": 67,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel03Pick_G4_01.ogg",
+      "source_sha256": "f3ce46abfb06371204eeffd5a9539803fea877125976a9351fd8174c172d25e2",
+      "pcm_sha256": "5e96cf5293f3b16ff16fc6504b087ee925c874553eab6c7354b3b0611736ffc9"
+    },
+    {
+      "string": 5,
+      "note": 70,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 50018,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel01Finger_As4_01.ogg",
+      "source_sha256": "000a1e8514fb95d2728dc9400acd044e782f3f8c179121f2e2877af8b77a969f",
+      "pcm_sha256": "0809138cb4fd3aec0ba6078b5cc03221643a8636848bc9ce53afcd2dcbba3578"
+    },
+    {
+      "string": 5,
+      "note": 70,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel02Pick_As4_01.ogg",
+      "source_sha256": "59c78a9c78f22d94e6842ed6a6f8b023f27356cff59520e03349e804fab4fa71",
+      "pcm_sha256": "eb595a912cc1e613b47448711a62600ce3800efc5e83fbcecfe7533048e8325a"
+    },
+    {
+      "string": 5,
+      "note": 70,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel03Pick_As4_01.ogg",
+      "source_sha256": "4f9bd83ee8b8eef91b79c5dd0371a467fd90a2bc429ef03be3a79ebed462973b",
+      "pcm_sha256": "03159a836a50c4c7be016de875dede3831ce51dc7165ab4008d8498470b34889"
+    },
+    {
+      "string": 5,
+      "note": 73,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 56441,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel01Finger_Cs5_01.ogg",
+      "source_sha256": "0e8bd6827f4c36381b1ed249b7ddab924a6fb77f3add10160093d922423726bd",
+      "pcm_sha256": "180814efda184450d45aec6fe9b42f03f8090eff9d62f74e87885cfdda195373"
+    },
+    {
+      "string": 5,
+      "note": 73,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 62871,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel02Pick_Cs5_01.ogg",
+      "source_sha256": "09feffdfd48d6641a741a048a14b84b9b6af1d55e37f3f62f7a5ca114c71ca4b",
+      "pcm_sha256": "b52f7ec7ad36b17271a54af82bc0058d6d4ce5ede5fd803d5a00e541be2b9af2"
+    },
+    {
+      "string": 5,
+      "note": 73,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel03Pick_Cs5_01.ogg",
+      "source_sha256": "66e55ecef33b9710c35c22bb3b1f817912e64b5128e2479782e6fa4cbfeb5f60",
+      "pcm_sha256": "f8b13fa9ac1338a76b73826d47f48cb6bd7cc0498983b3bf80d04afeddbed6ed"
+    },
+    {
+      "string": 5,
+      "note": 76,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 39234,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel01Finger_E5_01.ogg",
+      "source_sha256": "57f9c073cd1ee1365857151fb378c9fa452942eaf8a08de7d2a3a7beb12134a8",
+      "pcm_sha256": "a71a506fc1c8e636d0a4ed7783fffeaec7cca6fd914327a8140a321a36c74926"
+    },
+    {
+      "string": 5,
+      "note": 76,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 60289,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel02Pick_E5_01.ogg",
+      "source_sha256": "997452f7cd2f6b3248801aeb041266bcad75e5455d36b11885aba6a489c6bd6c",
+      "pcm_sha256": "7a7cbe28bbcd4a3a9a84bd35551b2f89815975f9cc7f82900a7e1aee2ca0727a"
+    },
+    {
+      "string": 5,
+      "note": 76,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 54818,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel03Pick_E5_01.ogg",
+      "source_sha256": "2ceaa3bd4bc0043d3635625ba76c025a10a27725b6ec5fffe1d5b25b30f2abe4",
+      "pcm_sha256": "c240ab6000c4554a91f5e762875492e2d0fef85b7f82f88b46669fa9d9ba3687"
+    },
+    {
+      "string": 5,
+      "note": 79,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 43538,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel01Finger_G5_01.ogg",
+      "source_sha256": "4f258f3d279ba879bbf72e604965beae90a90be7fa7b2df6ae5f060836212ca7",
+      "pcm_sha256": "82c59fd4fea4a46f0b3f66d1b961cc33650d8c68cc61d4f5ecf6998297cabbf6"
+    },
+    {
+      "string": 5,
+      "note": 79,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 49484,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel02Pick_G5_01.ogg",
+      "source_sha256": "7cb1460013bc7195ecf6b613992a2348f1699685173080709cc946a08aacd1be",
+      "pcm_sha256": "9e14706486d01292bc6dc89459094b88aade1a61bf42c4f4f2a3704c4c243575"
+    },
+    {
+      "string": 5,
+      "note": 79,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 51061,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel03Pick_G5_01.ogg",
+      "source_sha256": "ba969e265e114646d10f66e61ba6bbeb5062d8edd831765f414ba372b19f523b",
+      "pcm_sha256": "cf403af7a3b4d85f0831017bf2ca90873fb3b28af3a9cfba5173bc769b0735a1"
+    },
+    {
+      "string": 5,
+      "note": 82,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 41155,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel01Finger_As5_01.ogg",
+      "source_sha256": "aefaf0a981bc9961db7116144bb4b4ffba82bca932e35dc30ae979a31e912305",
+      "pcm_sha256": "6a0f8ea67ed9777727116d7d7483b3e01153c9f6a307025ef67f963bbc34452c"
+    },
+    {
+      "string": 5,
+      "note": 82,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 41871,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel02Pick_As5_01.ogg",
+      "source_sha256": "f432eef276011b28e6f0fa10034b5efebcd5a5941df5aff3c91d20e0bb15f75e",
+      "pcm_sha256": "37ef2fe6073181ad1a1b7f5c173e4b4be19e635fd3938174393395fb60e10abc"
+    },
+    {
+      "string": 5,
+      "note": 82,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 47127,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel03Pick_As5_01.ogg",
+      "source_sha256": "a1f3f3dea91a2216eb16c6eb7931ad60a9806b286f0b574dbee14d649a01c42a",
+      "pcm_sha256": "2c0f0971ba6cd830ca6d50b080d4597b94e89bf1b47fb6c38d21981b3635b72e"
+    },
+    {
+      "string": 5,
+      "note": 83,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 40258,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel01Finger_B5_01.ogg",
+      "source_sha256": "3c6a7deb256f9a54fad4e3967ba9d364415ffb6fd02f5717ec713b0ebcb2c558",
+      "pcm_sha256": "b724a185873e1f0e95a682563a818ad91938d558cb7b8898097e7e97d17ef9bc"
+    },
+    {
+      "string": 5,
+      "note": 83,
+      "velocity_layer": 2,
+      "articulation": "sustain",
+      "sample_count": 42722,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel02Pick_B5_01.ogg",
+      "source_sha256": "353a57c288876202c134c297db3760d53be4f47050602086444dfa4d6799d960",
+      "pcm_sha256": "6378fc8707fceab67f8f0b911c02a102e304e51de9b8b26ae69572ac824e210b"
+    },
+    {
+      "string": 5,
+      "note": 83,
+      "velocity_layer": 3,
+      "articulation": "sustain",
+      "sample_count": 48270,
+      "source": "ogg/INSGuitarNylon_StringHighE_Vel03Pick_B5_01.ogg",
+      "source_sha256": "68b98884e26e99f2bf0cb4e43538b5758a5b786ab5d5e15bca966fbefe05e4ee",
+      "pcm_sha256": "a79c21d0c63650139d644b412361664fb659d0e033d0719a1f4d82cbd9fe83fd"
+    }
+  ]
+}

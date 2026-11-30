@@ -1,0 +1,139 @@
+{
+  "source": "https://github.com/freepats/electric-guitar-FSBS-clean/tree/192cf0d9bf2c4ba6ead8e3524ba3f78818e4fe91",
+  "author": "FreePats",
+  "license": "CC0-1.0",
+  "sample_rate": 24000,
+  "bank_sha256": "65a6899e82016bc278b3fb1060b1958bd911633af0ed5e1669a0c0f3e4880570",
+  "samples": [
+    {
+      "string": 0,
+      "note": 36,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/bridge/small/C2_s1_01.flac",
+      "source_sha256": "769cef1cb056680d05ad093baf01ee1a3fbca521371290fe9a81cb2706c615ce",
+      "pcm_sha256": "de6a21ba975fa7ecbe0fd67731315405e59feff76343393ff0a91791308d510d"
+    },
+    {
+      "string": 0,
+      "note": 41,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/bridge/small/F2_s1_01.flac",
+      "source_sha256": "1ec869eb4cc3e2f1c1751f6e495c551a2f542122a9d1ef6cf064ad37c2a3a1b5",
+      "pcm_sha256": "8a4972e29ed056b6a734445cbdb0f3b4749e09cb7f1433ee91e4cf9c5803cf10"
+    },
+    {
+      "string": 0,
+      "note": 45,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/bridge/small/A2_s2_01.flac",
+      "source_sha256": "c63270dbb8d4600600662abf55d94a63123a68ff26bc04f1f560ae209817c76e",
+      "pcm_sha256": "40e5c76b107403ab2006cb5a8b027566f253cbb425e857c9807dafa0c545ca1e"
+    },
+    {
+      "string": 0,
+      "note": 48,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/bridge/small/C3_s2_02.flac",
+      "source_sha256": "4f6a0f6411e6ccf0cbde6bbe6148d916d8e513a16484237245be2095b00c3169",
+      "pcm_sha256": "34c6397d8f46b75244c6bac888a46034ddeb77617ea6c662485e8fb241ebc475"
+    },
+    {
+      "string": 0,
+      "note": 52,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/bridge/small/E3_s3_01.flac",
+      "source_sha256": "80f77c9ba5845ac0e827187b8e3b3952b5fb8a818a1a1d2e65cd5d1d690a8213",
+      "pcm_sha256": "3047ed7f5f45a120c494f3df891932f2f652347884e1f50ee4f088e396d3a7e7"
+    },
+    {
+      "string": 0,
+      "note": 55,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/bridge/small/G3_s4_01.flac",
+      "source_sha256": "37cdcff86d3d666dde739d96fe25f64ec864adbbf8adb6d131e2f24ea13dd200",
+      "pcm_sha256": "6178b5956f441debf137c868504f0bc6e159420aaca7a9494c558cc3138b8708"
+    },
+    {
+      "string": 0,
+      "note": 59,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/bridge/small/B3_s5_01.flac",
+      "source_sha256": "3a02f89dcd9a2431ddd2f91391f2b9f1b39a4fa335a4db09bb387f0a5a8b8b24",
+      "pcm_sha256": "f828869dca08e856e5db5eaa97fe1ad33253b322ad8b87c2f51e770a7622c4ff"
+    },
+    {
+      "string": 0,
+      "note": 64,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/bridge/small/E4_s6_01.flac",
+      "source_sha256": "d3797573c4eb28429484c923d3bf12157c7f409a64ad354601061134055d4f9f",
+      "pcm_sha256": "4ccf8be8178d7e7ce4006de76ceb536391f0defaaa6c70b934de71a49d3cdea6"
+    },
+    {
+      "string": 0,
+      "note": 67,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/bridge/small/G4_s6_01.flac",
+      "source_sha256": "33366b0a25842dc439b3be5d1b31b31ba44674d3c39348fa6eff6e39d5bc6314",
+      "pcm_sha256": "a54384473577baaafafdf2210cd13fd1c74c8c65534d613f6382af225c74b250"
+    },
+    {
+      "string": 0,
+      "note": 71,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/bridge/small/B4_s6_01.flac",
+      "source_sha256": "56823645bde6d2d4571d9827800c5e6002bb9729918f63eebbbaa10036a9f78d",
+      "pcm_sha256": "464c145208a9a3a935e7fa1c895a0d59b2f0236480450237d7d1d922b3a2be8a"
+    },
+    {
+      "string": 0,
+      "note": 74,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/bridge/small/D5_s6_01.flac",
+      "source_sha256": "2c718b0225600266bec188dc9d520d26169338b52e336404ad61eaff49043cce",
+      "pcm_sha256": "b422519f4290cc1aed150d60fda56e64f8dc59fbf18a68760907919dec202833"
+    },
+    {
+      "string": 0,
+      "note": 80,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 72000,
+      "source": "samples/bridge/small/G#5_s6_03.flac",
+      "source_sha256": "4027b0d7f6cab7df8398d161ed3f86a51cb621bf9a9e01f922455285bd91a4f6",
+      "pcm_sha256": "38b31dc834d7fcbc72f47068ce1bcccc3d6d1dfc4c2f55fd8347d3dfef724eb6"
+    },
+    {
+      "string": 0,
+      "note": 85,
+      "velocity_layer": 1,
+      "articulation": "sustain",
+      "sample_count": 69302,
+      "source": "samples/bridge/small/C#6_s6_01.flac",
+      "source_sha256": "1c4ab2abeb962c8b4e96bc72b67bacdbc803d3c07649f08a88b0bf81500ec143",
+      "pcm_sha256": "a644767ea549b4973fff85b70667f8cebc419c41565b88da24dca0953cad62c6"
+    }
+  ]
+}

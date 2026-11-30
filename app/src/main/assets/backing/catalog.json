@@ -1,0 +1,4765 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "file": "jam_00_00.ogg",
+      "title": "Copper Blues · Pocket",
+      "title_pl": "Miedziany blues · Równy puls",
+      "bpm": 88,
+      "key": "E",
+      "mode": "blues",
+      "bars": 12,
+      "beats_per_bar": 4,
+      "seconds": 32.727,
+      "chord_progression": [
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "caa7c29f98ac729b7f08d3aba3d65ffa03e553175c150222383896881108ce6e"
+    },
+    {
+      "file": "jam_00_01.ogg",
+      "title": "Copper Blues · Half Time",
+      "title_pl": "Miedziany blues · Półtempo",
+      "bpm": 72,
+      "key": "E",
+      "mode": "blues",
+      "bars": 12,
+      "beats_per_bar": 4,
+      "seconds": 40.0,
+      "chord_progression": [
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "46ccffb94180a17a26a65cfa6b531569c2eba7f210f8b11feded9a9f631b3235"
+    },
+    {
+      "file": "jam_00_02.ogg",
+      "title": "Copper Blues · Shuffle",
+      "title_pl": "Miedziany blues · Shuffle",
+      "bpm": 100,
+      "key": "E",
+      "mode": "blues",
+      "bars": 12,
+      "beats_per_bar": 4,
+      "seconds": 28.8,
+      "chord_progression": [
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "47eb46fa5b28af012044a50196f455dba9c175dcb3343daed98f3f7ee3088390"
+    },
+    {
+      "file": "jam_00_03.ogg",
+      "title": "Copper Blues · Straight Eighths",
+      "title_pl": "Miedziany blues · Proste ósemki",
+      "bpm": 114,
+      "key": "E",
+      "mode": "blues",
+      "bars": 12,
+      "beats_per_bar": 4,
+      "seconds": 25.263,
+      "chord_progression": [
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "91a14ec1287a2834f2f2862f284b5e6247a82d7bf063fdcc6a34cec6fa680d7a"
+    },
+    {
+      "file": "jam_00_04.ogg",
+      "title": "Copper Blues · Waltz",
+      "title_pl": "Miedziany blues · Walc",
+      "bpm": 78,
+      "key": "E",
+      "mode": "blues",
+      "bars": 12,
+      "beats_per_bar": 3,
+      "seconds": 27.692,
+      "chord_progression": [
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "5c96dc5d10825bd3d49bb8be49a96948d8480397ab9cad0c517e99644034dffc"
+    },
+    {
+      "file": "jam_00_05.ogg",
+      "title": "Copper Blues · Walking",
+      "title_pl": "Miedziany blues · Walking",
+      "bpm": 120,
+      "key": "E",
+      "mode": "blues",
+      "bars": 12,
+      "beats_per_bar": 4,
+      "seconds": 24.0,
+      "chord_progression": [
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "df3f14069f4b7ca2a480e91e2c84eeac2b1415aeb7aea9cab2d9d64a21680856"
+    },
+    {
+      "file": "jam_00_06.ogg",
+      "title": "Copper Blues · Sparse",
+      "title_pl": "Miedziany blues · Oszczędny rytm",
+      "bpm": 60,
+      "key": "E",
+      "mode": "blues",
+      "bars": 12,
+      "beats_per_bar": 4,
+      "seconds": 48.0,
+      "chord_progression": [
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "05974c86ea18ef32ce7b1116754b896dc2562e52522cd04d08c1b24492c371e4"
+    },
+    {
+      "file": "jam_00_07.ogg",
+      "title": "Copper Blues · Syncopated",
+      "title_pl": "Miedziany blues · Synkopa",
+      "bpm": 104,
+      "key": "E",
+      "mode": "blues",
+      "bars": 12,
+      "beats_per_bar": 4,
+      "seconds": 27.692,
+      "chord_progression": [
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "57dc16d4a5e8c0ed7055f0577fff8f39021e5853485b2bf247dcf46f98900a66"
+    },
+    {
+      "file": "jam_00_08.ogg",
+      "title": "Copper Blues · Six Eight",
+      "title_pl": "Miedziany blues · Sześć ósmych",
+      "bpm": 148,
+      "key": "E",
+      "mode": "blues",
+      "bars": 12,
+      "beats_per_bar": 6,
+      "seconds": 29.189,
+      "chord_progression": [
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "2fc605aad3b50919b424c7df7550b611bd724b4e11d8360c3137eabc0f4bff38"
+    },
+    {
+      "file": "jam_00_09.ogg",
+      "title": "Copper Blues · Driving",
+      "title_pl": "Miedziany blues · Mocny puls",
+      "bpm": 136,
+      "key": "E",
+      "mode": "blues",
+      "bars": 12,
+      "beats_per_bar": 4,
+      "seconds": 21.176,
+      "chord_progression": [
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "dbb3a558395ae17543ec1deb083358dde6da29d954f4f9aaeb268eafd1c4cf45"
+    },
+    {
+      "file": "jam_01_00.ogg",
+      "title": "Harbour Lights · Pocket",
+      "title_pl": "Światła portu · Równy puls",
+      "bpm": 90,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 21.333,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          3,
+          "major"
+        ],
+        [
+          10,
+          "sus"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "minor"
+        ]
+      ],
+      "sha256": "3c151efb4758c4f1464c028948fbaf9ec5aec0586ff5fb7153394e22a1ba13bf"
+    },
+    {
+      "file": "jam_01_01.ogg",
+      "title": "Harbour Lights · Half Time",
+      "title_pl": "Światła portu · Półtempo",
+      "bpm": 74,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 25.946,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          3,
+          "major"
+        ],
+        [
+          10,
+          "sus"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "minor"
+        ]
+      ],
+      "sha256": "3be83b3ca13460ff767fa200690af2a6a3252de5a8fd72c6d6451eea845b6253"
+    },
+    {
+      "file": "jam_01_02.ogg",
+      "title": "Harbour Lights · Shuffle",
+      "title_pl": "Światła portu · Shuffle",
+      "bpm": 102,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 18.824,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          3,
+          "major"
+        ],
+        [
+          10,
+          "sus"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "minor"
+        ]
+      ],
+      "sha256": "bc6f2d0e4b7a21c5a9eb5206a3c43cbb443c75d4a0fa667428bf51cee0f292b5"
+    },
+    {
+      "file": "jam_01_03.ogg",
+      "title": "Harbour Lights · Straight Eighths",
+      "title_pl": "Światła portu · Proste ósemki",
+      "bpm": 116,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 16.552,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          3,
+          "major"
+        ],
+        [
+          10,
+          "sus"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "minor"
+        ]
+      ],
+      "sha256": "4076aff29449831c5d3a8718733a95ab0b0e3908dc7b6f0ae36b9cd3bcf48302"
+    },
+    {
+      "file": "jam_01_04.ogg",
+      "title": "Harbour Lights · Waltz",
+      "title_pl": "Światła portu · Walc",
+      "bpm": 80,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 3,
+      "seconds": 18.0,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          3,
+          "major"
+        ],
+        [
+          10,
+          "sus"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "minor"
+        ]
+      ],
+      "sha256": "83e028acaab21b749cc2f28d84f589463d6d5b4d746970e0c4f16636c6f56adc"
+    },
+    {
+      "file": "jam_01_05.ogg",
+      "title": "Harbour Lights · Walking",
+      "title_pl": "Światła portu · Walking",
+      "bpm": 122,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 15.738,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          3,
+          "major"
+        ],
+        [
+          10,
+          "sus"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "minor"
+        ]
+      ],
+      "sha256": "c0229e232c35791ff4ae35c422a9b940ac272e23a27dbc38f5a8a36c5146ae65"
+    },
+    {
+      "file": "jam_01_06.ogg",
+      "title": "Harbour Lights · Sparse",
+      "title_pl": "Światła portu · Oszczędny rytm",
+      "bpm": 62,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 30.968,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          3,
+          "major"
+        ],
+        [
+          10,
+          "sus"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "minor"
+        ]
+      ],
+      "sha256": "a76ed6c13d4266f01aea7f02979c6c2eb8114499c9cbe5bf84964f0bca37763a"
+    },
+    {
+      "file": "jam_01_07.ogg",
+      "title": "Harbour Lights · Syncopated",
+      "title_pl": "Światła portu · Synkopa",
+      "bpm": 106,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 18.113,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          3,
+          "major"
+        ],
+        [
+          10,
+          "sus"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "minor"
+        ]
+      ],
+      "sha256": "cbae71c19d55061a229ab206444aa7ffbfacc9b5485742c8354ac4d4c71c82ab"
+    },
+    {
+      "file": "jam_01_08.ogg",
+      "title": "Harbour Lights · Six Eight",
+      "title_pl": "Światła portu · Sześć ósmych",
+      "bpm": 150,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 6,
+      "seconds": 19.2,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          3,
+          "major"
+        ],
+        [
+          10,
+          "sus"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "minor"
+        ]
+      ],
+      "sha256": "08246e128993fa60191e66d51390ce7c1560822b986b26e2a8d9c9fdd8bcb63e"
+    },
+    {
+      "file": "jam_01_09.ogg",
+      "title": "Harbour Lights · Driving",
+      "title_pl": "Światła portu · Mocny puls",
+      "bpm": 138,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 13.913,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          3,
+          "major"
+        ],
+        [
+          10,
+          "sus"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "minor"
+        ]
+      ],
+      "sha256": "f206d80be4bb01b761a46dfdf81b62b0d3b08be7780e687064304569cfa15934"
+    },
+    {
+      "file": "jam_02_00.ogg",
+      "title": "Northbound · Pocket",
+      "title_pl": "Na północ · Równy puls",
+      "bpm": 92,
+      "key": "D",
+      "mode": "Dorian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 20.87,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          10,
+          "maj7"
+        ],
+        [
+          3,
+          "maj7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          7,
+          "m7"
+        ],
+        [
+          0,
+          "m7"
+        ]
+      ],
+      "sha256": "a237f94a1b9c9298e7b8386c36209943eb2137fc30e8ac54cf810cccfa02d8d4"
+    },
+    {
+      "file": "jam_02_01.ogg",
+      "title": "Northbound · Half Time",
+      "title_pl": "Na północ · Półtempo",
+      "bpm": 76,
+      "key": "D",
+      "mode": "Dorian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 25.263,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          10,
+          "maj7"
+        ],
+        [
+          3,
+          "maj7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          7,
+          "m7"
+        ],
+        [
+          0,
+          "m7"
+        ]
+      ],
+      "sha256": "43cded0651906e21bdcbd0ee326850b424d3dd0ebcfa96277e8ad66ebbc974d7"
+    },
+    {
+      "file": "jam_02_02.ogg",
+      "title": "Northbound · Shuffle",
+      "title_pl": "Na północ · Shuffle",
+      "bpm": 104,
+      "key": "D",
+      "mode": "Dorian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 18.462,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          10,
+          "maj7"
+        ],
+        [
+          3,
+          "maj7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          7,
+          "m7"
+        ],
+        [
+          0,
+          "m7"
+        ]
+      ],
+      "sha256": "2c89351c44c9558306757d57488da7d950e1edffa39fc8ac2537fb33a86ac283"
+    },
+    {
+      "file": "jam_02_03.ogg",
+      "title": "Northbound · Straight Eighths",
+      "title_pl": "Na północ · Proste ósemki",
+      "bpm": 118,
+      "key": "D",
+      "mode": "Dorian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 16.271,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          10,
+          "maj7"
+        ],
+        [
+          3,
+          "maj7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          7,
+          "m7"
+        ],
+        [
+          0,
+          "m7"
+        ]
+      ],
+      "sha256": "87857d144d73dd4ab77663df3ecca3481fb5a0838e140e5ad89f38279ea7a426"
+    },
+    {
+      "file": "jam_02_04.ogg",
+      "title": "Northbound · Waltz",
+      "title_pl": "Na północ · Walc",
+      "bpm": 82,
+      "key": "D",
+      "mode": "Dorian",
+      "bars": 8,
+      "beats_per_bar": 3,
+      "seconds": 17.561,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          10,
+          "maj7"
+        ],
+        [
+          3,
+          "maj7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          7,
+          "m7"
+        ],
+        [
+          0,
+          "m7"
+        ]
+      ],
+      "sha256": "e32a934c8739c29f49668acd50d35626ccb5979fc0fc0de9cf1e3ffa1e210e29"
+    },
+    {
+      "file": "jam_02_05.ogg",
+      "title": "Northbound · Walking",
+      "title_pl": "Na północ · Walking",
+      "bpm": 124,
+      "key": "D",
+      "mode": "Dorian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 15.484,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          10,
+          "maj7"
+        ],
+        [
+          3,
+          "maj7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          7,
+          "m7"
+        ],
+        [
+          0,
+          "m7"
+        ]
+      ],
+      "sha256": "a72d5850ae31fa4c6c22bac4eaeb20131bb26f74219d1febc28e8a0b585cf14b"
+    },
+    {
+      "file": "jam_02_06.ogg",
+      "title": "Northbound · Sparse",
+      "title_pl": "Na północ · Oszczędny rytm",
+      "bpm": 64,
+      "key": "D",
+      "mode": "Dorian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 30.0,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          10,
+          "maj7"
+        ],
+        [
+          3,
+          "maj7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          7,
+          "m7"
+        ],
+        [
+          0,
+          "m7"
+        ]
+      ],
+      "sha256": "f86f02c8c2d9534e4874dcab75f105bd503a8adb2617e4b11942b5b6f6a195e3"
+    },
+    {
+      "file": "jam_02_07.ogg",
+      "title": "Northbound · Syncopated",
+      "title_pl": "Na północ · Synkopa",
+      "bpm": 108,
+      "key": "D",
+      "mode": "Dorian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 17.778,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          10,
+          "maj7"
+        ],
+        [
+          3,
+          "maj7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          7,
+          "m7"
+        ],
+        [
+          0,
+          "m7"
+        ]
+      ],
+      "sha256": "dd28580e71ca542ac72ebc9e8930f696ea26b4d932fa7138bfa03c658a9f1b7d"
+    },
+    {
+      "file": "jam_02_08.ogg",
+      "title": "Northbound · Six Eight",
+      "title_pl": "Na północ · Sześć ósmych",
+      "bpm": 152,
+      "key": "D",
+      "mode": "Dorian",
+      "bars": 8,
+      "beats_per_bar": 6,
+      "seconds": 18.947,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          10,
+          "maj7"
+        ],
+        [
+          3,
+          "maj7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          7,
+          "m7"
+        ],
+        [
+          0,
+          "m7"
+        ]
+      ],
+      "sha256": "769496670e8a98194bb0c932bc81fc250a3982a78d88752bd1340c638c5a1d57"
+    },
+    {
+      "file": "jam_02_09.ogg",
+      "title": "Northbound · Driving",
+      "title_pl": "Na północ · Mocny puls",
+      "bpm": 140,
+      "key": "D",
+      "mode": "Dorian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 13.714,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          10,
+          "maj7"
+        ],
+        [
+          3,
+          "maj7"
+        ],
+        [
+          5,
+          "7"
+        ],
+        [
+          7,
+          "m7"
+        ],
+        [
+          0,
+          "m7"
+        ]
+      ],
+      "sha256": "8cd02f034f4cbe640d09a6af8f800a3eb160354a440b6f67ea43683738175646"
+    },
+    {
+      "file": "jam_03_00.ogg",
+      "title": "After the Rain · Pocket",
+      "title_pl": "Po deszczu · Równy puls",
+      "bpm": 94,
+      "key": "C",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 20.426,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          9,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "bbc8546b801f4e1cbf34cf6721c17e3a07ea9df1a6193fdacf5caa743b4119f7"
+    },
+    {
+      "file": "jam_03_01.ogg",
+      "title": "After the Rain · Half Time",
+      "title_pl": "Po deszczu · Półtempo",
+      "bpm": 78,
+      "key": "C",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 24.615,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          9,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "8a7d616e3b71f5c94c5ed29a4f58e1ad5c57673179bb5a6cb5727782b22456e2"
+    },
+    {
+      "file": "jam_03_02.ogg",
+      "title": "After the Rain · Shuffle",
+      "title_pl": "Po deszczu · Shuffle",
+      "bpm": 106,
+      "key": "C",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 18.113,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          9,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "d9b8a623df39e3539ccaa5b3359dda1dea494dbedf8195dadb7b997a059436e0"
+    },
+    {
+      "file": "jam_03_03.ogg",
+      "title": "After the Rain · Straight Eighths",
+      "title_pl": "Po deszczu · Proste ósemki",
+      "bpm": 120,
+      "key": "C",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 16.0,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          9,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "1ef86774826397b727b22230daa6e29b287a3e8e950ff0c9422505f9ea30d5dd"
+    },
+    {
+      "file": "jam_03_04.ogg",
+      "title": "After the Rain · Waltz",
+      "title_pl": "Po deszczu · Walc",
+      "bpm": 84,
+      "key": "C",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 3,
+      "seconds": 17.143,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          9,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "1ba42034691657b2e57a562c1fdd14badd6458d231a7d70c25afbe0570b50b9f"
+    },
+    {
+      "file": "jam_03_05.ogg",
+      "title": "After the Rain · Walking",
+      "title_pl": "Po deszczu · Walking",
+      "bpm": 126,
+      "key": "C",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 15.238,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          9,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "b9b540edbd5d531d1f903b27503f6d48c1f0427c772f5fb488e5a9db7114a89a"
+    },
+    {
+      "file": "jam_03_06.ogg",
+      "title": "After the Rain · Sparse",
+      "title_pl": "Po deszczu · Oszczędny rytm",
+      "bpm": 66,
+      "key": "C",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 29.091,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          9,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "00d905ab05b87cc6c94302c20565bedefd7db5cbc640f23828481086491d6071"
+    },
+    {
+      "file": "jam_03_07.ogg",
+      "title": "After the Rain · Syncopated",
+      "title_pl": "Po deszczu · Synkopa",
+      "bpm": 110,
+      "key": "C",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 17.455,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          9,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "6e2f4d9a71d35ff6b20d9708239438a122ae9b0464a83cb608d90ad4d99fe4d3"
+    },
+    {
+      "file": "jam_03_08.ogg",
+      "title": "After the Rain · Six Eight",
+      "title_pl": "Po deszczu · Sześć ósmych",
+      "bpm": 154,
+      "key": "C",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 6,
+      "seconds": 18.701,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          9,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "358b53fd5be7b461d5cb8fdf16b78a22debe4fe7255a4b5f811c5181d453ec67"
+    },
+    {
+      "file": "jam_03_09.ogg",
+      "title": "After the Rain · Driving",
+      "title_pl": "Po deszczu · Mocny puls",
+      "bpm": 142,
+      "key": "C",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 13.521,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          9,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          5,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "m7"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "fbb3b0ef8394febf6b084dd032aea0e40d5e2e69fb603e14aa974c544e1c7641"
+    },
+    {
+      "file": "jam_04_00.ogg",
+      "title": "Field Road · Pocket",
+      "title_pl": "Polna droga · Równy puls",
+      "bpm": 96,
+      "key": "G",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 20.0,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          5,
+          "add9"
+        ],
+        [
+          0,
+          "major"
+        ],
+        [
+          7,
+          "sus"
+        ],
+        [
+          9,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ]
+      ],
+      "sha256": "93d75289da1fad446c2cbf4390ca0639c0c8424bb3e71443deae94445f1fb49f"
+    },
+    {
+      "file": "jam_04_01.ogg",
+      "title": "Field Road · Half Time",
+      "title_pl": "Polna droga · Półtempo",
+      "bpm": 80,
+      "key": "G",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 24.0,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          5,
+          "add9"
+        ],
+        [
+          0,
+          "major"
+        ],
+        [
+          7,
+          "sus"
+        ],
+        [
+          9,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ]
+      ],
+      "sha256": "48be4e9ef44982caf246b387f9981975316478eab0d4facd56bb50f03bcd7bb6"
+    },
+    {
+      "file": "jam_04_02.ogg",
+      "title": "Field Road · Shuffle",
+      "title_pl": "Polna droga · Shuffle",
+      "bpm": 108,
+      "key": "G",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 17.778,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          5,
+          "add9"
+        ],
+        [
+          0,
+          "major"
+        ],
+        [
+          7,
+          "sus"
+        ],
+        [
+          9,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ]
+      ],
+      "sha256": "64d7e4d577981a94450c0b1835865ea9eefe5456a9f8c6c57acb4cac4cd3f572"
+    },
+    {
+      "file": "jam_04_03.ogg",
+      "title": "Field Road · Straight Eighths",
+      "title_pl": "Polna droga · Proste ósemki",
+      "bpm": 122,
+      "key": "G",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 15.738,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          5,
+          "add9"
+        ],
+        [
+          0,
+          "major"
+        ],
+        [
+          7,
+          "sus"
+        ],
+        [
+          9,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ]
+      ],
+      "sha256": "ff00c74edbba13d8678a14ae57afe497fac8d848367d124e070693b3498cbf76"
+    },
+    {
+      "file": "jam_04_04.ogg",
+      "title": "Field Road · Waltz",
+      "title_pl": "Polna droga · Walc",
+      "bpm": 86,
+      "key": "G",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 3,
+      "seconds": 16.744,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          5,
+          "add9"
+        ],
+        [
+          0,
+          "major"
+        ],
+        [
+          7,
+          "sus"
+        ],
+        [
+          9,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ]
+      ],
+      "sha256": "4d36f8068f2ad2f5294300833de2962ef5396f8704d20787f6adc0db9519a318"
+    },
+    {
+      "file": "jam_04_05.ogg",
+      "title": "Field Road · Walking",
+      "title_pl": "Polna droga · Walking",
+      "bpm": 128,
+      "key": "G",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 15.0,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          5,
+          "add9"
+        ],
+        [
+          0,
+          "major"
+        ],
+        [
+          7,
+          "sus"
+        ],
+        [
+          9,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ]
+      ],
+      "sha256": "9b6c10117ef45724c8d7830182864a87f6179e8cd9497e0a95b33f6aa3fd7298"
+    },
+    {
+      "file": "jam_04_06.ogg",
+      "title": "Field Road · Sparse",
+      "title_pl": "Polna droga · Oszczędny rytm",
+      "bpm": 68,
+      "key": "G",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 28.235,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          5,
+          "add9"
+        ],
+        [
+          0,
+          "major"
+        ],
+        [
+          7,
+          "sus"
+        ],
+        [
+          9,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ]
+      ],
+      "sha256": "0d9dd303f4301e8b62a7d973ff6f509aa493507d93afd8f6f50c6085f11d17db"
+    },
+    {
+      "file": "jam_04_07.ogg",
+      "title": "Field Road · Syncopated",
+      "title_pl": "Polna droga · Synkopa",
+      "bpm": 112,
+      "key": "G",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 17.143,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          5,
+          "add9"
+        ],
+        [
+          0,
+          "major"
+        ],
+        [
+          7,
+          "sus"
+        ],
+        [
+          9,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ]
+      ],
+      "sha256": "af7a1385a8a4b91586cc8ce9440b39e0c845d604f87617be2f8a909074ace79a"
+    },
+    {
+      "file": "jam_04_08.ogg",
+      "title": "Field Road · Six Eight",
+      "title_pl": "Polna droga · Sześć ósmych",
+      "bpm": 156,
+      "key": "G",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 6,
+      "seconds": 18.462,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          5,
+          "add9"
+        ],
+        [
+          0,
+          "major"
+        ],
+        [
+          7,
+          "sus"
+        ],
+        [
+          9,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ]
+      ],
+      "sha256": "df3f9b95d6c1ef955304414bcd6c25b321fe3cc9d5b2bd1772679ae15c9ce8e9"
+    },
+    {
+      "file": "jam_04_09.ogg",
+      "title": "Field Road · Driving",
+      "title_pl": "Polna droga · Mocny puls",
+      "bpm": 144,
+      "key": "G",
+      "mode": "major",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 13.333,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          5,
+          "add9"
+        ],
+        [
+          0,
+          "major"
+        ],
+        [
+          7,
+          "sus"
+        ],
+        [
+          9,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ]
+      ],
+      "sha256": "5ba8a52ebb1da22dc4ffb04383a9535ad826009c0bf448ab9041cf3f2c70e6ed"
+    },
+    {
+      "file": "jam_05_00.ogg",
+      "title": "Red Courtyard · Pocket",
+      "title_pl": "Czerwony dziedziniec · Równy puls",
+      "bpm": 88,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 21.818,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "f50771d9dafb1158c0c16afdd591626363251883e413e09de428805a541c280c"
+    },
+    {
+      "file": "jam_05_01.ogg",
+      "title": "Red Courtyard · Half Time",
+      "title_pl": "Czerwony dziedziniec · Półtempo",
+      "bpm": 72,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 26.667,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "09d9152f7da372f46742d6d3f3985049d96cf29835fd83d8e44138947c89c6a1"
+    },
+    {
+      "file": "jam_05_02.ogg",
+      "title": "Red Courtyard · Shuffle",
+      "title_pl": "Czerwony dziedziniec · Shuffle",
+      "bpm": 100,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 19.2,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "1acff04f6c5cfaf1673f828baf4f2d5b8e0ca5be960d4fd2fd1d7c5c71e88b9c"
+    },
+    {
+      "file": "jam_05_03.ogg",
+      "title": "Red Courtyard · Straight Eighths",
+      "title_pl": "Czerwony dziedziniec · Proste ósemki",
+      "bpm": 114,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 16.842,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "ee20260e27ae65956f03d3bdacd535760bc835c3b5faeaa58eca830bc8bb6563"
+    },
+    {
+      "file": "jam_05_04.ogg",
+      "title": "Red Courtyard · Waltz",
+      "title_pl": "Czerwony dziedziniec · Walc",
+      "bpm": 78,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 3,
+      "seconds": 18.462,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "fe1eff8a223f230c5102d9b548997d14e6155fbe30cde7efc74a7086ec07f0d9"
+    },
+    {
+      "file": "jam_05_05.ogg",
+      "title": "Red Courtyard · Walking",
+      "title_pl": "Czerwony dziedziniec · Walking",
+      "bpm": 120,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 16.0,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "f1cb0a2006b69e905561f8309ee27afd5c344a8f6fc64a1b50c10edc0245b850"
+    },
+    {
+      "file": "jam_05_06.ogg",
+      "title": "Red Courtyard · Sparse",
+      "title_pl": "Czerwony dziedziniec · Oszczędny rytm",
+      "bpm": 60,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 32.0,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "126e3ef1d629a2ee991ac012a28b5a476ca251ae0d1bbea9879bbb49aaca7cf1"
+    },
+    {
+      "file": "jam_05_07.ogg",
+      "title": "Red Courtyard · Syncopated",
+      "title_pl": "Czerwony dziedziniec · Synkopa",
+      "bpm": 104,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 18.462,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "27a756915b1c9e8775910e1b08e2fd41298c2565cdb911829684056df3983d7e"
+    },
+    {
+      "file": "jam_05_08.ogg",
+      "title": "Red Courtyard · Six Eight",
+      "title_pl": "Czerwony dziedziniec · Sześć ósmych",
+      "bpm": 148,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 6,
+      "seconds": 19.459,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "9110972a62455c3d4d032793a25951ded2513bf272e501ac4d758732b54a237d"
+    },
+    {
+      "file": "jam_05_09.ogg",
+      "title": "Red Courtyard · Driving",
+      "title_pl": "Czerwony dziedziniec · Mocny puls",
+      "bpm": 136,
+      "key": "A",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 14.118,
+      "chord_progression": [
+        [
+          0,
+          "minor"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          8,
+          "major"
+        ],
+        [
+          7,
+          "major"
+        ],
+        [
+          5,
+          "minor"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "d58de1673cfbb622b041a2f5ae0bc1802ed586858a553336ce3fa579b039bb7e"
+    },
+    {
+      "file": "jam_06_00.ogg",
+      "title": "Relay · Pocket",
+      "title_pl": "Sztafeta · Równy puls",
+      "bpm": 90,
+      "key": "E",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 21.333,
+      "chord_progression": [
+        [
+          0,
+          "power"
+        ],
+        [
+          3,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          0,
+          "power"
+        ],
+        [
+          8,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          10,
+          "power"
+        ],
+        [
+          7,
+          "power"
+        ]
+      ],
+      "sha256": "1e42804a2584ab4817c367905dcc4390d7b8d16954ec57e00e6d72e6c5ad10a1"
+    },
+    {
+      "file": "jam_06_01.ogg",
+      "title": "Relay · Half Time",
+      "title_pl": "Sztafeta · Półtempo",
+      "bpm": 74,
+      "key": "E",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 25.946,
+      "chord_progression": [
+        [
+          0,
+          "power"
+        ],
+        [
+          3,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          0,
+          "power"
+        ],
+        [
+          8,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          10,
+          "power"
+        ],
+        [
+          7,
+          "power"
+        ]
+      ],
+      "sha256": "0f20dd3792115f9dcd5a856efeb0adfe3e3d95dbe29b2f924eee76eda74994fe"
+    },
+    {
+      "file": "jam_06_02.ogg",
+      "title": "Relay · Shuffle",
+      "title_pl": "Sztafeta · Shuffle",
+      "bpm": 102,
+      "key": "E",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 18.824,
+      "chord_progression": [
+        [
+          0,
+          "power"
+        ],
+        [
+          3,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          0,
+          "power"
+        ],
+        [
+          8,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          10,
+          "power"
+        ],
+        [
+          7,
+          "power"
+        ]
+      ],
+      "sha256": "1a98a354716e45fd036c6a6ffea3e095a3a1f03a5da41362edd3daca699231b1"
+    },
+    {
+      "file": "jam_06_03.ogg",
+      "title": "Relay · Straight Eighths",
+      "title_pl": "Sztafeta · Proste ósemki",
+      "bpm": 116,
+      "key": "E",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 16.552,
+      "chord_progression": [
+        [
+          0,
+          "power"
+        ],
+        [
+          3,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          0,
+          "power"
+        ],
+        [
+          8,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          10,
+          "power"
+        ],
+        [
+          7,
+          "power"
+        ]
+      ],
+      "sha256": "a6e6f6d50b0903c22073d9ae7a86461ee2025a91118b8842525eaa58ef560662"
+    },
+    {
+      "file": "jam_06_04.ogg",
+      "title": "Relay · Waltz",
+      "title_pl": "Sztafeta · Walc",
+      "bpm": 80,
+      "key": "E",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 3,
+      "seconds": 18.0,
+      "chord_progression": [
+        [
+          0,
+          "power"
+        ],
+        [
+          3,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          0,
+          "power"
+        ],
+        [
+          8,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          10,
+          "power"
+        ],
+        [
+          7,
+          "power"
+        ]
+      ],
+      "sha256": "78ee039519cc171f382661bfd9e82906ee7d31d30d3ac7e9e253bf947b7a5d17"
+    },
+    {
+      "file": "jam_06_05.ogg",
+      "title": "Relay · Walking",
+      "title_pl": "Sztafeta · Walking",
+      "bpm": 122,
+      "key": "E",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 15.738,
+      "chord_progression": [
+        [
+          0,
+          "power"
+        ],
+        [
+          3,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          0,
+          "power"
+        ],
+        [
+          8,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          10,
+          "power"
+        ],
+        [
+          7,
+          "power"
+        ]
+      ],
+      "sha256": "aff5c6e165e7fa002af881a5e6bb0393bef5a96fdbc0fdb0fd3140b2b93d5597"
+    },
+    {
+      "file": "jam_06_06.ogg",
+      "title": "Relay · Sparse",
+      "title_pl": "Sztafeta · Oszczędny rytm",
+      "bpm": 62,
+      "key": "E",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 30.968,
+      "chord_progression": [
+        [
+          0,
+          "power"
+        ],
+        [
+          3,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          0,
+          "power"
+        ],
+        [
+          8,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          10,
+          "power"
+        ],
+        [
+          7,
+          "power"
+        ]
+      ],
+      "sha256": "679836c46f6be2776d8e89048344f67c6dba518f7cccf30610be339c657fc0b3"
+    },
+    {
+      "file": "jam_06_07.ogg",
+      "title": "Relay · Syncopated",
+      "title_pl": "Sztafeta · Synkopa",
+      "bpm": 106,
+      "key": "E",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 18.113,
+      "chord_progression": [
+        [
+          0,
+          "power"
+        ],
+        [
+          3,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          0,
+          "power"
+        ],
+        [
+          8,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          10,
+          "power"
+        ],
+        [
+          7,
+          "power"
+        ]
+      ],
+      "sha256": "7daa99c04359a49e6baf4b4832154129616112bae6d11dd1ef87e745716533c1"
+    },
+    {
+      "file": "jam_06_08.ogg",
+      "title": "Relay · Six Eight",
+      "title_pl": "Sztafeta · Sześć ósmych",
+      "bpm": 150,
+      "key": "E",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 6,
+      "seconds": 19.2,
+      "chord_progression": [
+        [
+          0,
+          "power"
+        ],
+        [
+          3,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          0,
+          "power"
+        ],
+        [
+          8,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          10,
+          "power"
+        ],
+        [
+          7,
+          "power"
+        ]
+      ],
+      "sha256": "e577c62628d198bf802e1102139ef67ff81ed970a0a5f788071c94bb2e2f3728"
+    },
+    {
+      "file": "jam_06_09.ogg",
+      "title": "Relay · Driving",
+      "title_pl": "Sztafeta · Mocny puls",
+      "bpm": 138,
+      "key": "E",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 13.913,
+      "chord_progression": [
+        [
+          0,
+          "power"
+        ],
+        [
+          3,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          0,
+          "power"
+        ],
+        [
+          8,
+          "power"
+        ],
+        [
+          5,
+          "power"
+        ],
+        [
+          10,
+          "power"
+        ],
+        [
+          7,
+          "power"
+        ]
+      ],
+      "sha256": "9e73a8a8c308dcbf9623b4991cd04e24ed723eaf51c2e99e5e4401e61c243c35"
+    },
+    {
+      "file": "jam_07_00.ogg",
+      "title": "Glass Roof · Pocket",
+      "title_pl": "Szklany dach · Równy puls",
+      "bpm": 92,
+      "key": "F",
+      "mode": "Lydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 20.87,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          0,
+          "maj7"
+        ]
+      ],
+      "sha256": "680b6b3acf4ef07a59a53255a0bee97b4dcc5bd05cc8e7535d14d14f4a563744"
+    },
+    {
+      "file": "jam_07_01.ogg",
+      "title": "Glass Roof · Half Time",
+      "title_pl": "Szklany dach · Półtempo",
+      "bpm": 76,
+      "key": "F",
+      "mode": "Lydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 25.263,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          0,
+          "maj7"
+        ]
+      ],
+      "sha256": "b06bec3d49a8b6b279edbe0846a23e0221c9220706b2304021f7f8fb05b40665"
+    },
+    {
+      "file": "jam_07_02.ogg",
+      "title": "Glass Roof · Shuffle",
+      "title_pl": "Szklany dach · Shuffle",
+      "bpm": 104,
+      "key": "F",
+      "mode": "Lydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 18.462,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          0,
+          "maj7"
+        ]
+      ],
+      "sha256": "cdcff7ef7e2ad902efac096e4dddd4b883d6cbed0884c3c4863c0ca037d65fb4"
+    },
+    {
+      "file": "jam_07_03.ogg",
+      "title": "Glass Roof · Straight Eighths",
+      "title_pl": "Szklany dach · Proste ósemki",
+      "bpm": 118,
+      "key": "F",
+      "mode": "Lydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 16.271,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          0,
+          "maj7"
+        ]
+      ],
+      "sha256": "381df2e40537c3f40f89048e3afb32044f6e8dd938acfca777fbc9c546cd3ce2"
+    },
+    {
+      "file": "jam_07_04.ogg",
+      "title": "Glass Roof · Waltz",
+      "title_pl": "Szklany dach · Walc",
+      "bpm": 82,
+      "key": "F",
+      "mode": "Lydian",
+      "bars": 8,
+      "beats_per_bar": 3,
+      "seconds": 17.561,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          0,
+          "maj7"
+        ]
+      ],
+      "sha256": "dd71035c110abc0f5dc4baa79304f5f1acbf6b993b6528d578e1430b1b87d1f3"
+    },
+    {
+      "file": "jam_07_05.ogg",
+      "title": "Glass Roof · Walking",
+      "title_pl": "Szklany dach · Walking",
+      "bpm": 124,
+      "key": "F",
+      "mode": "Lydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 15.484,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          0,
+          "maj7"
+        ]
+      ],
+      "sha256": "cc433cf0e347066209ad72d6e21b8af767ce8cf4b8c948df332dc7568b44a12c"
+    },
+    {
+      "file": "jam_07_06.ogg",
+      "title": "Glass Roof · Sparse",
+      "title_pl": "Szklany dach · Oszczędny rytm",
+      "bpm": 64,
+      "key": "F",
+      "mode": "Lydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 30.0,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          0,
+          "maj7"
+        ]
+      ],
+      "sha256": "5d822a3a595aaf4677db19ec77cdf495e05e591837edb8a2f1b28d3bdea03d96"
+    },
+    {
+      "file": "jam_07_07.ogg",
+      "title": "Glass Roof · Syncopated",
+      "title_pl": "Szklany dach · Synkopa",
+      "bpm": 108,
+      "key": "F",
+      "mode": "Lydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 17.778,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          0,
+          "maj7"
+        ]
+      ],
+      "sha256": "8ef8721929df5f7117f133aa98c2706ec88d2a3e64e8c0c993a413cc31a22b59"
+    },
+    {
+      "file": "jam_07_08.ogg",
+      "title": "Glass Roof · Six Eight",
+      "title_pl": "Szklany dach · Sześć ósmych",
+      "bpm": 152,
+      "key": "F",
+      "mode": "Lydian",
+      "bars": 8,
+      "beats_per_bar": 6,
+      "seconds": 18.947,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          0,
+          "maj7"
+        ]
+      ],
+      "sha256": "d216d5a0b0daf21e3b4a55ee2e081d1e00f62baa63cf09cd1a75289dc1559689"
+    },
+    {
+      "file": "jam_07_09.ogg",
+      "title": "Glass Roof · Driving",
+      "title_pl": "Szklany dach · Mocny puls",
+      "bpm": 140,
+      "key": "F",
+      "mode": "Lydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 13.714,
+      "chord_progression": [
+        [
+          0,
+          "maj7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          0,
+          "add9"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          4,
+          "m7"
+        ],
+        [
+          2,
+          "major"
+        ],
+        [
+          7,
+          "maj7"
+        ],
+        [
+          0,
+          "maj7"
+        ]
+      ],
+      "sha256": "7f09352d36457d7529d963f35a2dd90492ed12be3499afb42e01cda136773275"
+    },
+    {
+      "file": "jam_08_00.ogg",
+      "title": "Wide River · Pocket",
+      "title_pl": "Szeroka rzeka · Równy puls",
+      "bpm": 94,
+      "key": "D",
+      "mode": "Mixolydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 20.426,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          10,
+          "add9"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          0,
+          "sus"
+        ],
+        [
+          7,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          0,
+          "major"
+        ]
+      ],
+      "sha256": "0bac32999b454462cb8505f25ab7d7ce50f5f0bf17d85a37aea4ccf70d5936ee"
+    },
+    {
+      "file": "jam_08_01.ogg",
+      "title": "Wide River · Half Time",
+      "title_pl": "Szeroka rzeka · Półtempo",
+      "bpm": 78,
+      "key": "D",
+      "mode": "Mixolydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 24.615,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          10,
+          "add9"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          0,
+          "sus"
+        ],
+        [
+          7,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          0,
+          "major"
+        ]
+      ],
+      "sha256": "60f0940b34d46b6c16b58d300a121c985bca7f45b3b573b6cdbb454edb89ff84"
+    },
+    {
+      "file": "jam_08_02.ogg",
+      "title": "Wide River · Shuffle",
+      "title_pl": "Szeroka rzeka · Shuffle",
+      "bpm": 106,
+      "key": "D",
+      "mode": "Mixolydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 18.113,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          10,
+          "add9"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          0,
+          "sus"
+        ],
+        [
+          7,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          0,
+          "major"
+        ]
+      ],
+      "sha256": "7e305ebce9520e8eecb6162753b0fc1acea86e1a904e2c0396c7b6b8e2d3f404"
+    },
+    {
+      "file": "jam_08_03.ogg",
+      "title": "Wide River · Straight Eighths",
+      "title_pl": "Szeroka rzeka · Proste ósemki",
+      "bpm": 120,
+      "key": "D",
+      "mode": "Mixolydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 16.0,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          10,
+          "add9"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          0,
+          "sus"
+        ],
+        [
+          7,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          0,
+          "major"
+        ]
+      ],
+      "sha256": "b834c0c0ff13a15cc490ce3287188a1683d48b6f371aee67e738c22959422aae"
+    },
+    {
+      "file": "jam_08_04.ogg",
+      "title": "Wide River · Waltz",
+      "title_pl": "Szeroka rzeka · Walc",
+      "bpm": 84,
+      "key": "D",
+      "mode": "Mixolydian",
+      "bars": 8,
+      "beats_per_bar": 3,
+      "seconds": 17.143,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          10,
+          "add9"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          0,
+          "sus"
+        ],
+        [
+          7,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          0,
+          "major"
+        ]
+      ],
+      "sha256": "3a25d73e9e3655fc33e3bebae0f67129b1108400d956b27286ff137b78d1556a"
+    },
+    {
+      "file": "jam_08_05.ogg",
+      "title": "Wide River · Walking",
+      "title_pl": "Szeroka rzeka · Walking",
+      "bpm": 126,
+      "key": "D",
+      "mode": "Mixolydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 15.238,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          10,
+          "add9"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          0,
+          "sus"
+        ],
+        [
+          7,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          0,
+          "major"
+        ]
+      ],
+      "sha256": "471611be4e52810ea326ef24f3b1b7cd08a87f83267040d0b3c71edbfedb7644"
+    },
+    {
+      "file": "jam_08_06.ogg",
+      "title": "Wide River · Sparse",
+      "title_pl": "Szeroka rzeka · Oszczędny rytm",
+      "bpm": 66,
+      "key": "D",
+      "mode": "Mixolydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 29.091,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          10,
+          "add9"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          0,
+          "sus"
+        ],
+        [
+          7,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          0,
+          "major"
+        ]
+      ],
+      "sha256": "459935654d7fdb483359650c903efc16bc2dd8f8be4ff5cc3b2fd1133ac334cc"
+    },
+    {
+      "file": "jam_08_07.ogg",
+      "title": "Wide River · Syncopated",
+      "title_pl": "Szeroka rzeka · Synkopa",
+      "bpm": 110,
+      "key": "D",
+      "mode": "Mixolydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 17.455,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          10,
+          "add9"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          0,
+          "sus"
+        ],
+        [
+          7,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          0,
+          "major"
+        ]
+      ],
+      "sha256": "12c64e2bbb6ee79b14d3d5daa153116398dc2f4ad11ffdc3ec49756366eccf05"
+    },
+    {
+      "file": "jam_08_08.ogg",
+      "title": "Wide River · Six Eight",
+      "title_pl": "Szeroka rzeka · Sześć ósmych",
+      "bpm": 154,
+      "key": "D",
+      "mode": "Mixolydian",
+      "bars": 8,
+      "beats_per_bar": 6,
+      "seconds": 18.701,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          10,
+          "add9"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          0,
+          "sus"
+        ],
+        [
+          7,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          0,
+          "major"
+        ]
+      ],
+      "sha256": "735e9a4fcba970b77d234c8edcdc6e3896884013f7041efa10af0a83288b9980"
+    },
+    {
+      "file": "jam_08_09.ogg",
+      "title": "Wide River · Driving",
+      "title_pl": "Szeroka rzeka · Mocny puls",
+      "bpm": 142,
+      "key": "D",
+      "mode": "Mixolydian",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 13.521,
+      "chord_progression": [
+        [
+          0,
+          "major"
+        ],
+        [
+          10,
+          "add9"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          0,
+          "sus"
+        ],
+        [
+          7,
+          "minor"
+        ],
+        [
+          5,
+          "major"
+        ],
+        [
+          10,
+          "major"
+        ],
+        [
+          0,
+          "major"
+        ]
+      ],
+      "sha256": "e2c0aefb34460f998e9570b06856a7db87c87fc0aa6548f41fd4392c02109fcd"
+    },
+    {
+      "file": "jam_09_00.ogg",
+      "title": "Night Shift · Pocket",
+      "title_pl": "Nocna zmiana · Równy puls",
+      "bpm": 96,
+      "key": "B",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 20.0,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "m7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "95a0be8ec18f82609cf5711a4543308eb3f9ba4b840a35844ce0ccdff2207a8a"
+    },
+    {
+      "file": "jam_09_01.ogg",
+      "title": "Night Shift · Half Time",
+      "title_pl": "Nocna zmiana · Półtempo",
+      "bpm": 80,
+      "key": "B",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 24.0,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "m7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "4d525187f6477c3b0a832ca4764cb11a2d370a28fa80d50487435873eb782f5e"
+    },
+    {
+      "file": "jam_09_02.ogg",
+      "title": "Night Shift · Shuffle",
+      "title_pl": "Nocna zmiana · Shuffle",
+      "bpm": 108,
+      "key": "B",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 17.778,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "m7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "1016d2c57b6b163b2fb875769a9e9e47395aec2fdce92f943c3d0119738def05"
+    },
+    {
+      "file": "jam_09_03.ogg",
+      "title": "Night Shift · Straight Eighths",
+      "title_pl": "Nocna zmiana · Proste ósemki",
+      "bpm": 122,
+      "key": "B",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 15.738,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "m7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "9c76c523ab63741b01e9be38fcf095aa6a604595730d1406016566b259cb8d9a"
+    },
+    {
+      "file": "jam_09_04.ogg",
+      "title": "Night Shift · Waltz",
+      "title_pl": "Nocna zmiana · Walc",
+      "bpm": 86,
+      "key": "B",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 3,
+      "seconds": 16.744,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "m7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "6cd8db6ae80f9589b0a80de6340e5362dd56728b88d440d7298f00ff18fa4a2b"
+    },
+    {
+      "file": "jam_09_05.ogg",
+      "title": "Night Shift · Walking",
+      "title_pl": "Nocna zmiana · Walking",
+      "bpm": 128,
+      "key": "B",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 15.0,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "m7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "947a4567d07746dd8422ef7525a6b3459b0e34a1e76ecc96f9a8e3ce7b169ddc"
+    },
+    {
+      "file": "jam_09_06.ogg",
+      "title": "Night Shift · Sparse",
+      "title_pl": "Nocna zmiana · Oszczędny rytm",
+      "bpm": 68,
+      "key": "B",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 28.235,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "m7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "6b64255176dd3e63c53bbde062f1df8ec3c9b436f0d56b05d011391176ab6b2d"
+    },
+    {
+      "file": "jam_09_07.ogg",
+      "title": "Night Shift · Syncopated",
+      "title_pl": "Nocna zmiana · Synkopa",
+      "bpm": 112,
+      "key": "B",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 17.143,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "m7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "d960aa78849ca695454a4551d1e5253bc13a21b663b09e262c24dbecb40e385c"
+    },
+    {
+      "file": "jam_09_08.ogg",
+      "title": "Night Shift · Six Eight",
+      "title_pl": "Nocna zmiana · Sześć ósmych",
+      "bpm": 156,
+      "key": "B",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 6,
+      "seconds": 18.462,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "m7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "b57f238af9e18d08bc14bf7b0a1689ab5385346686af656f487d213bbfaa246e"
+    },
+    {
+      "file": "jam_09_09.ogg",
+      "title": "Night Shift · Driving",
+      "title_pl": "Nocna zmiana · Mocny puls",
+      "bpm": 144,
+      "key": "B",
+      "mode": "minor",
+      "bars": 8,
+      "beats_per_bar": 4,
+      "seconds": 13.333,
+      "chord_progression": [
+        [
+          0,
+          "m7"
+        ],
+        [
+          5,
+          "m7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ],
+        [
+          0,
+          "m7"
+        ],
+        [
+          8,
+          "maj7"
+        ],
+        [
+          2,
+          "m7b5"
+        ],
+        [
+          7,
+          "7"
+        ]
+      ],
+      "sha256": "3f9212719dba2ab79a80889177761156caf61052e877ff3b39c1d647b09e3c12"
+    }
+  ]
+}
