@@ -1,0 +1,2 @@
+# Asset provenance
+No third-party assets have been acquired yet. For every sample, graphic, lesson, backing track and impulse response record source URL or original author, licence identifier, attribution, redistribution and modification permissions, local path and checksum. Prefer original recordings or verified CC0/redistributable assets; verify each licence separately. Do not use ripped commercial app assets or unlicensed songs. Synthetic samples may be temporary development fixtures only and must be clearly marked and replaced before release.
