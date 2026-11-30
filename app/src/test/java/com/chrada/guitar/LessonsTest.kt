@@ -5,10 +5,10 @@ import org.junit.Test
 
 class LessonsTest {
     @Test fun curriculumHasDistinctPlayablePhrases() {
-        assertEquals(12, Lessons.size)
+        assertEquals(20, Lessons.size)
         val exercises = Lessons.flatMap { it.exercises }
-        assertEquals(24, exercises.size)
-        assertEquals(24, exercises.distinct().size)
+        assertEquals(40, exercises.size)
+        assertEquals(40, exercises.distinct().size)
         for (phrase in exercises) {
             assertEquals(phrase.map(Cue::eighth), phrase.map(Cue::eighth).distinct().sorted())
             assertTrue(phrase.flatMap { it.notes }.all { it.string in 0..5 && it.fret in 0..9 })

@@ -4,6 +4,8 @@ import android.os.SystemClock
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -16,11 +18,15 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 internal fun LessonPanel(audioReady: Boolean, left: Boolean) {
+    val fretboard = remember { BringIntoViewRequester() }
+    val scope = rememberCoroutineScope()
     val database = PlayerDatabase.get(LocalContext.current)
     val polish = LocalConfiguration.current.locales[0].language == "pl"
     var lessonIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -60,7 +66,7 @@ internal fun LessonPanel(audioReady: Boolean, left: Boolean) {
                 if (step % 2 == 0) NativeAudio.tick(step % 8 == 0)
                 if (demo) {
                     cue?.notes?.forEach {
-                        NativeAudio.pluck(48 + it.string, Standard.notes[it.string] + it.fret, 0.68f)
+                        NativeAudio.pluck(48 + it.string, Standard.notes[it.string] + it.fret, 0.68f, technique = lesson.technique)
                     }
                 }
             }
@@ -105,7 +111,10 @@ internal fun LessonPanel(audioReady: Boolean, left: Boolean) {
             Button(onClick = { mode = if (mode == 1) 0 else 1 }, enabled = audioReady && mode != 2) {
                 Text(stringResource(if (mode == 1) R.string.stop else R.string.listen))
             }
-            Button(onClick = { mode = if (mode == 2) 0 else 2 }, enabled = audioReady && mode != 1) {
+            Button(onClick = {
+                mode = if (mode == 2) 0 else 2
+                if (mode == 2) scope.launch { fretboard.bringIntoView() }
+            }, enabled = audioReady && mode != 1) {
                 Text(stringResource(if (mode == 2) R.string.stop else R.string.practice))
             }
         }
@@ -118,7 +127,8 @@ internal fun LessonPanel(audioReady: Boolean, left: Boolean) {
             val columns = if (left) 9 downTo 0 else 0..9
             columns.forEach { Text(it.toString()) }
         }
-        Fretboard(Standard, left, 0, 10, audioReady && mode != 1, emptySet(), targets) { string, fret ->
+        Fretboard(Standard, left, 0, 10, audioReady && mode != 1, emptySet(), targets,
+            technique = lesson.technique, modifier = Modifier.bringIntoViewRequester(fretboard)) { string, fret ->
             session?.attempt(TabNote(string, fret), SystemClock.elapsedRealtime() - origin)
         }
     }

@@ -22,9 +22,10 @@ def verify_bank(file):
     assert magic == b"CGS1" and rate == manifest["sample_rate"] and count == len(manifest["samples"])
     position = 12
     for sample in manifest["samples"]:
-        string, note, layer, _, size = struct.unpack_from("<BBBBI", data, position)
+        string, note, layer, take, size = struct.unpack_from("<BBBBI", data, position)
         assert (string, note, layer + 1, size) == (sample["string"], sample["note"],
                                                    sample["velocity_layer"], sample["sample_count"])
+        assert take + 1 == sample.get("round_robin", 1)
         position += 8
         assert digest(data[position:position + size * 2]) == sample["pcm_sha256"]
         position += size * 2
@@ -34,7 +35,7 @@ def verify_bank(file):
 
 def main():
     banks = list(ASSETS.glob("*.cgs"))
-    assert len(banks) >= 5
+    assert len(banks) == 6
     count = sum(verify_bank(file) for file in banks)
     backing = ASSETS / "backing"
     catalog = json.loads((backing / "catalog.json").read_text())

@@ -27,7 +27,7 @@ On GitHub, open the Android Actions run and download the `chrada-guitar-pro-debu
 ```sh
 python3 tools/verify_assets.py
 g++ -std=c++17 -O2 -Wall -Wextra -Werror -Iapp/src/main/cpp tests/mixer_test.cpp -o /tmp/chrada-mixer-test
-/tmp/chrada-mixer-test app/src/main/assets/steel.cgs
+/tmp/chrada-mixer-test app/src/main/assets/steel.cgs app/src/main/assets/archtop.cgs
 ./gradlew :app:connectedDebugAndroidTest
 ```
 

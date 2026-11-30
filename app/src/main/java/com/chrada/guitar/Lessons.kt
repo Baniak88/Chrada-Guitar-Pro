@@ -6,7 +6,8 @@ internal data class Lesson(
     val instruction: String,
     val instructionPl: String,
     val tempo: Int,
-    val exercises: List<List<Cue>>
+    val exercises: List<List<Cue>>,
+    val technique: Int = 0
 )
 
 internal data class Cue(val eighth: Int, val notes: Set<TabNote>)
@@ -105,6 +106,65 @@ internal val Lessons = listOf(
             listOf(cue(0,2 to 7), cue(1,2 to 8), cue(2,2 to 9), cue(4,3 to 7), cue(6,2 to 2)),
             listOf(cue(0,1 to 0), cue(1,1 to 1), cue(2,1 to 2), cue(3,2 to 0), cue(4,2 to 2),
                 cue(6,1 to 2), cue(8,0 to 0))
+        )),
+    Lesson("Palm-muted pulse", "Puls z tłumieniem dłonią",
+        "On a physical guitar, rest the outer edge of the picking hand near the bridge so the pitch stays clear but decays quickly. Compare the shorter sound on the virtual fretboard. Keep the low notes even when the riff moves up a string.",
+        "Na gitarze oprzyj zewnętrzną krawędź dłoni przy mostku. Dźwięk ma zachować wysokość, ale szybko wygasnąć. Porównaj krótkie brzmienie wirtualnego gryfu. Utrzymaj równe niskie dźwięki także po zmianie struny.",
+        84, listOf(
+            listOf(cue(0,0 to 0), cue(1,0 to 0), cue(2,0 to 3), cue(3,0 to 0), cue(4,0 to 5), cue(6,0 to 3)),
+            listOf(cue(0,1 to 0), cue(1,1 to 0), cue(2,2 to 2), cue(3,1 to 0), cue(4,2 to 3), cue(5,2 to 2), cue(6,1 to 0))
+        ), technique = 1),
+    Lesson("Hammer into the next note", "Hammer-on na następny próg",
+        "Pick the lower note then hammer onto the higher fret with the next finger. Listen for an even second note with less pick attack. On the virtual fretboard, keep the finger down and glide to the marked fret as the second note is due.",
+        "Zagraj niższy dźwięk kostką, a następnie uderz palcem w wyższy próg. Drugi dźwięk ma być równy i bez ponownego ataku kostki. Na wirtualnym gryfie nie odrywaj palca i przejdź na wskazany próg w odpowiednim momencie.",
+        73, listOf(
+            listOf(cue(0,3 to 0), cue(1,3 to 2), cue(4,4 to 0), cue(5,4 to 3), cue(8,5 to 0), cue(9,5 to 2)),
+            listOf(cue(0,4 to 1), cue(1,4 to 3), cue(4,4 to 3), cue(5,4 to 5), cue(8,4 to 5), cue(9,4 to 8))
+        ), technique = 3),
+    Lesson("Pull off to a held note", "Pull-off do przytrzymanego dźwięku",
+        "Fret both notes before picking the higher one. Release the upper finger with a small sideways motion so the lower note sounds. Keep the lower finger still. On the virtual fretboard move from the higher fret to the lower fret without lifting.",
+        "Dociśnij oba progi przed zagraniem wyższego dźwięku. Zsuń górny palec lekko w bok, by zabrzmiał niższy dźwięk. Dolny palec pozostaw nieruchomo. Na wirtualnym gryfie przejdź z wyższego progu na niższy bez odrywania palca.",
+        71, listOf(
+            listOf(cue(0,5 to 3), cue(1,5 to 0), cue(4,4 to 3), cue(5,4 to 0), cue(8,3 to 2), cue(9,3 to 0)),
+            listOf(cue(0,5 to 7), cue(1,5 to 5), cue(4,5 to 5), cue(5,5 to 3),
+                cue(8,4 to 5), cue(9,4 to 3), cue(12,4 to 0))
+        ), technique = 3),
+    Lesson("Slide between positions", "Ślizg między pozycjami",
+        "Keep pressure on the string while shifting the fretting finger. The end of the slide should land in time. The virtual slide begins from the last sounding pitch as you move to an adjacent fret. Practice controlled ascents and descents before adding leaps.",
+        "Nie zmniejszaj nacisku podczas przesuwania palca. Koniec ślizgu powinien wypaść w rytmie. Wirtualny ślizg zaczyna się od ostatniego dźwięku po przejściu na sąsiedni próg. Najpierw ćwicz kontrolowane ślizgi w górę i w dół.",
+        62, listOf(
+            listOf(cue(0,3 to 4), cue(2,3 to 5), cue(4,4 to 4), cue(6,4 to 5), cue(8,4 to 6), cue(10,4 to 7)),
+            listOf(cue(0,5 to 9), cue(2,5 to 8), cue(4,5 to 7), cue(6,4 to 8), cue(8,4 to 7), cue(10,4 to 6))
+        ), technique = 2),
+    Lesson("Hear a whole-step bend", "Całotonowe podciągnięcie",
+        "A whole-step bend raises the pitch by two frets. The virtual bend rises automatically after the attack. On a physical guitar, first sound the target two frets higher, then bend the lower note to match that pitch. Leave space to hear the arrival.",
+        "Podciągnięcie o cały ton podnosi dźwięk o dwa progi. Wirtualny dźwięk wznosi się automatycznie po ataku. Na gitarze najpierw zagraj dźwięk docelowy dwa progi wyżej, a potem podciągnij niższy dźwięk do tej wysokości. Zostaw czas, by usłyszeć dojście.",
+        61, listOf(
+            listOf(cue(0,3 to 2), cue(4,3 to 4), cue(8,3 to 7), cue(12,3 to 4)),
+            listOf(cue(0,4 to 3), cue(4,4 to 5), cue(8,5 to 3), cue(12,5 to 5))
+        ), technique = 4),
+    Lesson("Delay the vibrato", "Wibrato po ataku",
+        "Attack the note clearly before introducing vibrato. Keep each note held through the gap and listen as the pitch oscillation grows. On a physical guitar, use a regular motion and return to the original pitch on each cycle.",
+        "Zacznij dźwięk czystym atakiem przed wprowadzeniem wibrata. Trzymaj dźwięk przez przerwę i posłuchaj, jak narasta kołysanie wysokości. Na gitarze poruszaj palcem regularnie i w każdym cyklu wracaj do pierwotnej wysokości.",
+        57, listOf(
+            listOf(cue(0,5 to 0), cue(4,5 to 3), cue(8,5 to 7), cue(12,5 to 3)),
+            listOf(cue(0,3 to 2), cue(4,4 to 3), cue(8,5 to 2), cue(12,4 to 0), cue(16,3 to 2))
+        ), technique = 5),
+    Lesson("Hear the Dorian sixth", "Seksta skali doryckiej",
+        "D Dorian uses B natural over a D minor sound. Compare the B on open B with B-flat at G fret 3. In the second phrase, place B in the middle and settle on D at the end to hear the modal color without a chord change.",
+        "W doryckiej od D dźwięk H brzmi na tle d-moll. Porównaj pustą strunę H z dźwiękiem B na trzecim progu struny G. W drugiej frazie umieść H w środku i zakończ na D, by usłyszeć tryb bez zmiany akordu.",
+        77, listOf(
+            listOf(cue(0,2 to 0), cue(2,2 to 3), cue(4,3 to 2), cue(6,3 to 3), cue(8,4 to 0), cue(10,4 to 3)),
+            listOf(cue(0,4 to 3), cue(1,4 to 1), cue(2,4 to 0), cue(3,3 to 2), cue(4,2 to 3), cue(6,2 to 0))
+        )),
+    Lesson("Alternate the bass under an A chord", "Naprzemienny bas pod akordem A",
+        "The thumb alternates open A and fretted E on the D string. Place the upper D-string E on the third beat when playing physically. In the second exercise use the stronger bass to mark each pair of notes and keep the upper voices lighter.",
+        "Kciuk gra naprzemiennie pustą strunę A oraz E na strunie D. W pierwszym ćwiczeniu umieść to E na trzecim uderzeniu. W drugim zaznacz mocniejszym basem każdą parę nut, grając górne głosy lżej.",
+        69, listOf(
+            listOf(cue(0,1 to 0), cue(1,3 to 2), cue(2,4 to 2), cue(3,5 to 0), cue(4,2 to 2),
+                cue(5,4 to 2), cue(6,3 to 2), cue(7,5 to 0)),
+            listOf(cue(0,1 to 0,5 to 0), cue(1,4 to 2), cue(2,2 to 2,3 to 2), cue(3,4 to 2),
+                cue(4,1 to 0,4 to 2), cue(5,5 to 0), cue(6,2 to 2,4 to 2))
         ))
 )
 

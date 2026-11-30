@@ -139,6 +139,8 @@ private fun GuitarApp(
     var left by rememberSaveable { mutableStateOf(initialLeft) }
     val tuning = tunings[tuningIndex.coerceIn(tunings.indices)]
     val assets = LocalContext.current.assets
+    val metronome = remember { MetronomeState() }
+    RunMetronome(metronome, audioReady)
     val backing = remember(assets) { BackingPlayer(assets) }
     DisposableEffect(backing) { onDispose(backing::stop) }
     LaunchedEffect(audioReady) { if (!audioReady) backing.stop() }
@@ -196,7 +198,7 @@ private fun GuitarApp(
                 }
                 1 -> ChordPanel(tuning, model, audioReady, instrument, left)
                 2 -> ScalePanel(tuning, left, audioReady, instrument)
-                3 -> ToolsPanel(audioReady)
+                3 -> ToolsPanel(audioReady, metronome)
                 4 -> EffectsPanel()
                 5 -> LessonPanel(audioReady, left)
                 6 -> BackingPanel(audioReady, backing)
@@ -226,9 +228,16 @@ private fun PlayPanel(
     var first by rememberSaveable { mutableIntStateOf(0) }
     var visible by rememberSaveable { mutableIntStateOf(6) }
     var showNotes by rememberSaveable { mutableStateOf(false) }
+    var technique by rememberSaveable { mutableIntStateOf(0) }
     val fretLimit = instrument.frets + 1
     val start = first.coerceAtMost(fretLimit - visible)
+    LaunchedEffect(chord) {
+        chord?.filter { it >= 0 }?.minOrNull()?.let { first = it.coerceAtMost(fretLimit - visible) }
+    }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+        val techniques = listOf(R.string.pick, R.string.palm_mute, R.string.slide,
+            R.string.legato, R.string.bend, R.string.vibrato).map { stringResource(it) }
+        Choice(techniques[technique], techniques) { technique = it }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.first_fret, start))
@@ -247,7 +256,7 @@ private fun PlayPanel(
             labels.forEach { Text(it.toString(), style = MaterialTheme.typography.labelMedium) }
         }
         Fretboard(tuning, left, start, visible, audioReady, scale, color = Color(instrument.color),
-            solo = solo, chord = chord)
+            solo = solo, chord = chord, technique = technique)
         TextButton(onClick = { showNotes = !showNotes }) { Text(stringResource(R.string.accessible_notes)) }
         if (showNotes) {
             tuning.notes.indices.reversed().forEach { string ->
@@ -259,7 +268,7 @@ private fun PlayPanel(
                         val label = stringResource(R.string.note_action, tuning.notes.size - string, fret, pitchLabel(note))
                         TextButton(
                             enabled = audioReady,
-                            onClick = { GuitarNotes.pluck(string, note, 0.8f) },
+                            onClick = { GuitarNotes.pluck(string, note, 0.8f, technique) },
                             modifier = Modifier.semantics { contentDescription = label }
                         ) { Text(pitchLabel(note)) }
                     }
@@ -273,20 +282,20 @@ private fun PlayPanel(
 internal fun Fretboard(
     tuning: Tuning, left: Boolean, first: Int, count: Int, ready: Boolean, scale: Set<Int>,
     targets: Set<TabNote> = emptySet(), color: Color = Color(0xFF503323),
-    solo: Boolean = false, chord: List<Int>? = null, onPluck: (Int, Int) -> Unit = { _, _ -> },
+    solo: Boolean = false, chord: List<Int>? = null, technique: Int = 0,
+    modifier: Modifier = Modifier, onPluck: (Int, Int) -> Unit = { _, _ -> },
 ) {
     val onPluckLatest by rememberUpdatedState(onPluck)
-    val active = remember(tuning, left, first, count, ready, solo, chord) { mutableStateMapOf<PointerId, Pair<Int, Int>>() }
+    val active = remember(tuning, left, first, count, ready, solo, chord, technique) { mutableStateMapOf<PointerId, Pair<Int, Int>>() }
     val description = stringResource(R.string.fretboard)
     Canvas(
-        Modifier.fillMaxWidth().height(172.dp).semantics { contentDescription = description }
-            .pointerInput(tuning, left, first, count, ready, solo, chord) {
+        modifier.fillMaxWidth().height(172.dp).semantics { contentDescription = description }
+            .pointerInput(tuning, left, first, count, ready, solo, chord, technique) {
                 if (!ready) return@pointerInput
                 fun cell(position: Offset): Pair<Int, Int> {
-                    val column = (position.x / size.width * count).toInt().coerceIn(0, count - 1)
-                    val row = (position.y / size.height * tuning.notes.size).toInt().coerceIn(tuning.notes.indices)
-                    val string = tuning.notes.lastIndex - row
-                    return string to (chord?.get(string) ?: (first + if (left) count - 1 - column else column))
+                    val (string, fret) = fretCell(position.x / size.width, position.y / size.height,
+                        tuning.notes.size, first, count, left)
+                    return string to (chord?.get(string) ?: fret)
                 }
                 try {
                     awaitPointerEventScope {
@@ -298,19 +307,17 @@ internal fun Fretboard(
                                     if (old != null && active.values.none { it.first == old.first }) {
                                         GuitarNotes.release(old.first)
                                     }
-                                } else {
+                                } else if (old != null || !change.previousPressed || change.position != change.previousPosition) {
                                     val now = cell(change.position)
                                     if (old != now) {
                                         if (solo) {
                                             active.values.map { it.first }.distinct().forEach(GuitarNotes::release)
                                             active.clear()
                                         } else if (old != null && old.first == now.first) {
-                                            GuitarNotes.release(old.first)
+                                            if (technique != 2 && technique != 3) GuitarNotes.release(old.first)
                                         }
                                         active[change.id] = now
-                                        val crossed = if (solo || old == null || old.first == now.first) listOf(now.first)
-                                        else if (old.first < now.first) (old.first + 1..now.first).toList()
-                                        else (old.first - 1 downTo now.first).toList()
+                                        val crossed = strummedStrings(old?.first, now.first, solo)
                                         val travel = (change.position - change.previousPosition).getDistance()
                                         val velocity = if (old == null) {
                                             (0.2f + change.pressure * 0.48f).coerceIn(0.15f, 1.0f)
@@ -320,7 +327,7 @@ internal fun Fretboard(
                                         crossed.forEach {
                                             val fret = chord?.get(it) ?: now.second
                                             if (fret >= 0) {
-                                                GuitarNotes.pluck(it, tuning.notes[it] + fret, velocity)
+                                                GuitarNotes.pluck(it, tuning.notes[it] + fret, velocity, technique)
                                                 onPluckLatest(it, fret)
                                             }
                                         }

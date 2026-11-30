@@ -11,6 +11,7 @@
 namespace chrada {
 struct Sample {
     int note;
+    int take;
     std::vector<int16_t> pcm;
 };
 
@@ -33,13 +34,14 @@ public:
             const auto string = header[0];
             const auto note = header[1];
             const auto layer = header[2];
+            const auto take = header[3];
             position += 8;
-            if (string >= 6 || note >= 128 || layer >= 3 || length < 2 ||
+            if (string >= 6 || note >= 128 || layer >= 3 || take >= 8 || length < 2 ||
                 length > rate * 10 || length > (size - position) / 2) return nullptr;
             auto& destination = result->sounds[string][layer];
             if (std::any_of(destination.begin(), destination.end(),
-                            [note](const Sample& item) { return item.note == note; })) return nullptr;
-            Sample entry{note, std::vector<int16_t>(length)};
+                            [note, take](const Sample& item) { return item.note == note && item.take == take; })) return nullptr;
+            Sample entry{note, take, std::vector<int16_t>(length)};
             for (uint32_t i = 0; i < length; ++i) {
                 const int value = data[position] | (data[position + 1] << 8);
                 entry.pcm[i] = static_cast<int16_t>(value >= 32768 ? value - 65536 : value);
@@ -49,7 +51,9 @@ public:
         }
         if (position != size) return nullptr;
         if (result->sounds[0][0].empty()) return nullptr;
-        const bool rootOnly = count == result->sounds[0][0].size();
+        size_t firstString = 0;
+        for (const auto& layer : result->sounds[0]) firstString += layer.size();
+        const bool rootOnly = count == firstString;
         if (!rootOnly) {
             for (const auto& string : result->sounds) {
                 for (const auto& layer : string) if (layer.empty()) return nullptr;
@@ -58,16 +62,25 @@ public:
         return result;
     }
 
-    const Sample* find(int string, int note, float velocity) const {
+    const Sample* find(int string, int note, float velocity, unsigned round = 0) const {
         const int midiVelocity = std::clamp(static_cast<int>(velocity * 127 + 0.5f), 1, 127);
         const int layer = midiVelocity <= 48 ? 0 : (midiVelocity <= 96 ? 1 : 2);
         const auto& mapped = sounds[std::clamp(string, 0, 5)][layer];
-        const auto& candidates = mapped.empty() ? sounds[0][0] : mapped;
+        const auto& fallback = sounds[0][layer].empty() ? sounds[0][0] : sounds[0][layer];
+        const auto& candidates = mapped.empty() ? fallback : mapped;
         auto closest = std::min_element(candidates.begin(), candidates.end(),
             [note](const Sample& first, const Sample& second) {
                 return std::abs(first.note - note) < std::abs(second.note - note);
             });
-        return closest == candidates.end() ? nullptr : &*closest;
+        if (closest == candidates.end()) return nullptr;
+        const int root = closest->note;
+        const auto takes = std::count_if(candidates.begin(), candidates.end(),
+                                         [root](const Sample& sample) { return sample.note == root; });
+        auto remaining = round % takes;
+        for (const auto& sample : candidates) {
+            if (sample.note == root && remaining-- == 0) return &sample;
+        }
+        return &*closest;
     }
 
 private:

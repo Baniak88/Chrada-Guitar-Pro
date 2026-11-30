@@ -62,4 +62,32 @@ int main(int argc, char** argv) {
         for (int pass = 0; pass < 3; ++pass) sampler.render(buffer.data(), buffer.size(), 48000);
         for (float sample : buffer) assert(sample == 0);
     }
+    if (argc > 2) {
+        std::ifstream stream(argv[2], std::ios::binary);
+        const std::vector<uint8_t> data((std::istreambuf_iterator<char>(stream)),
+                                        std::istreambuf_iterator<char>());
+        const auto bank = chrada::SampleBank::parse(data.data(), data.size());
+        assert(bank);
+        const auto* takeA = bank->find(2, 60, 0.8f, 0);
+        const auto* takeB = bank->find(2, 60, 0.8f, 1);
+        assert(takeA && takeB && takeA->note == takeB->note && takeA->take != takeB->take);
+        assert(bank->find(2, 60, 0.2f, 0) != takeA);
+        assert(bank->find(2, 60, 0.8f, 2) == takeA);
+
+        for (auto technique : {chrada::Technique::Mute, chrada::Technique::Slide, chrada::Technique::Legato,
+                               chrada::Technique::Bend, chrada::Technique::Vibrato}) {
+            chrada::Mixer plain(bank.get()), expressive(bank.get());
+            std::array<float, 4800> dry{};
+            for (auto* instance : {&plain, &expressive}) {
+                assert(instance->enqueue({chrada::Action::Pluck, 0, 55, 0.8f}));
+                instance->render(buffer.data(), buffer.size(), 48000);
+            }
+            assert(plain.enqueue({chrada::Action::Pluck, 0, 60, 0.8f}));
+            assert(expressive.enqueue({chrada::Action::Pluck, 0, 60, 0.8f, 0, technique}));
+            plain.render(dry.data(), dry.size(), 48000);
+            expressive.render(buffer.data(), buffer.size(), 48000);
+            assert(dry != buffer);
+            for (float sample : buffer) assert(std::isfinite(sample));
+        }
+    }
 }

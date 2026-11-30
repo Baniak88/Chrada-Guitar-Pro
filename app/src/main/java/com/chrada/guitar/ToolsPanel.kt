@@ -28,40 +28,48 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
+internal class MetronomeState {
+    var tempo by mutableIntStateOf(96)
+    var running by mutableStateOf(false)
+    var beat by mutableIntStateOf(0)
+}
+
 @Composable
-internal fun ToolsPanel(audioReady: Boolean) {
-    var tempo by rememberSaveable { mutableIntStateOf(96) }
-    var running by remember { mutableStateOf(false) }
-    var beat by remember { mutableIntStateOf(0) }
-    LaunchedEffect(audioReady, running, tempo) {
-        if (!audioReady || !running) {
-            beat = 0
+internal fun RunMetronome(state: MetronomeState, audioReady: Boolean) {
+    LaunchedEffect(audioReady, state.running, state.tempo) {
+        if (!audioReady || !state.running) {
+            state.beat = 0
+            if (!audioReady) state.running = false
             return@LaunchedEffect
         }
-        val period = 60_000.0 / tempo
+        val period = 60_000.0 / state.tempo
         val start = SystemClock.elapsedRealtime()
         var tick = 0L
         while (isActive) {
-            beat = (tick % 4).toInt() + 1
-            NativeAudio.tick(beat == 1)
+            state.beat = (tick % 4).toInt() + 1
+            NativeAudio.tick(state.beat == 1)
             tick++
             val elapsed = SystemClock.elapsedRealtime() - start
             if (elapsed > tick * period) tick = (elapsed / period).toLong() + 1
             delay((tick * period - elapsed).toLong().coerceAtLeast(1))
         }
     }
+}
+
+@Composable
+internal fun ToolsPanel(audioReady: Boolean, metronome: MetronomeState) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Text(stringResource(R.string.metronome), style = MaterialTheme.typography.titleLarge)
-        Text(stringResource(R.string.tempo, tempo))
-        Slider(tempo.toFloat(), { tempo = it.roundToInt() }, valueRange = 35f..220f)
+        Text(stringResource(R.string.tempo, metronome.tempo))
+        Slider(metronome.tempo.toFloat(), { metronome.tempo = it.roundToInt() }, valueRange = 35f..220f)
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(onClick = { running = !running }, enabled = audioReady) {
-                Text(stringResource(if (running) R.string.stop else R.string.start))
+            Button(onClick = { metronome.running = !metronome.running }, enabled = audioReady) {
+                Text(stringResource(if (metronome.running) R.string.stop else R.string.start))
             }
-            if (beat > 0) Text(stringResource(R.string.beat, beat), Modifier.padding(top = 12.dp))
+            if (metronome.beat > 0) Text(stringResource(R.string.beat, metronome.beat), Modifier.padding(top = 12.dp))
         }
         HorizontalDivider()
         TunerPanel(audioReady)
@@ -190,7 +198,7 @@ private fun RecordingPanel(audioReady: Boolean) {
             for (event in take.events) {
                 delay((event.time - (SystemClock.elapsedRealtime() - start)).coerceAtLeast(0))
                 if (event.velocity == 0) NativeAudio.release(event.string + 16)
-                else NativeAudio.pluck(event.string + 16, event.note, event.velocity / 127f, event.bank)
+                else NativeAudio.pluck(event.string + 16, event.note, event.velocity / 127f, event.bank, event.technique)
             }
             delay((take.duration - (SystemClock.elapsedRealtime() - start)).coerceAtLeast(0) + 1500)
             playing = false

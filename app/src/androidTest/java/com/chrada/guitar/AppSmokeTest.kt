@@ -38,7 +38,7 @@ class AppSmokeTest {
         assertTrue(handle != 0L)
         try {
             val buffer = ShortArray(512)
-            NativeAudio.renderEvent(handle, 0, 40, 92, 1)
+            NativeAudio.renderEvent(handle, 0, 40, 92, 1, 0)
             var peak = 0
             repeat(8) {
                 NativeAudio.renderFrames(handle, buffer, buffer.size, 44_100)

@@ -84,4 +84,11 @@
     <string name="favorites">Favorites</string>
     <string name="add_favorite">Add favorite</string>
     <string name="remove_favorite">Remove favorite</string>
+    <string name="archtop_guitar">Hollow-body archtop</string>
+    <string name="pick">Pick</string>
+    <string name="palm_mute">Palm mute</string>
+    <string name="slide">Slide</string>
+    <string name="legato">Hammer-on / pull-off</string>
+    <string name="bend">Whole-step bend</string>
+    <string name="vibrato">Vibrato</string>
 </resources>

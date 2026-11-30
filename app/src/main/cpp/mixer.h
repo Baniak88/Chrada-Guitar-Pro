@@ -11,17 +11,19 @@
 namespace chrada {
 
 enum class Action { Pluck, Release, Tick };
+enum class Technique { Pick, Mute, Slide, Legato, Bend, Vibrato };
 struct Command {
     Action action;
     int string = 0;
     int note = 0;
     float velocity = 0;
     int bank = 0;
+    Technique technique = Technique::Pick;
 };
 
 class Mixer {
 public:
-    using Banks = std::array<const SampleBank*, 7>;
+    using Banks = std::array<const SampleBank*, 8>;
 
     Mixer() = default;
     explicit Mixer(const SampleBank* bank) { banks[0] = bank; }
@@ -70,8 +72,24 @@ public:
                     }
                     const float fraction = voice.phase - position;
                     const float first = voice.sample->pcm[position];
-                    sample += voice.gain * (first + fraction * (voice.sample->pcm[position + 1] - first)) / 32768.0f;
-                    voice.phase += voice.step;
+                    float signal = (first + fraction * (voice.sample->pcm[position + 1] - first)) / 32768.0f;
+                    if (voice.technique == Technique::Mute) {
+                        voice.filtered += (signal - voice.filtered) * (5900.0f / sampleRate);
+                        signal = voice.filtered;
+                    }
+                    const float elapsed = voice.age / static_cast<float>(sampleRate);
+                    sample += voice.gain * std::min(elapsed * 750.0f, 1.0f) * signal;
+                    float step = voice.step;
+                    if (voice.technique == Technique::Slide && elapsed < 0.12f) {
+                        step += (voice.slideStart - step) * (1 - elapsed / 0.12f);
+                    } else if (voice.technique == Technique::Bend) {
+                        step *= 1 + 0.12246f * std::clamp((elapsed - 0.045f) / 0.19f, 0.0f, 1.0f);
+                    } else if (voice.technique == Technique::Vibrato) {
+                        const float depth = std::clamp((elapsed - 0.06f) * 4, 0.0f, 1.0f) * 0.018f;
+                        step *= 1 + depth * std::sin(circle * 5.4f * elapsed);
+                    }
+                    voice.phase += step;
+                    ++voice.age;
                     voice.gain *= voice.decay;
                     continue;
                 }
@@ -96,10 +114,16 @@ private:
         float gain = 0;
         float decay = 0;
         const Sample* sample = nullptr;
+        Technique technique = Technique::Pick;
+        int note = -1;
+        int age = 0;
+        float slideStart = 0;
+        float filtered = 0;
     };
 
     static constexpr float circle = 6.28318530718f;
     Banks banks{};
+    std::array<unsigned, 16> rounds{};
     Effects effects;
     static_assert(std::atomic<float>::is_always_lock_free);
     std::array<std::atomic<float>, Effects::count> levels{};
@@ -129,15 +153,35 @@ private:
         const int index = std::clamp(command.bank, 0, static_cast<int>(banks.size()) - 1);
         const auto* bank = banks[index];
         if (bank != nullptr) {
+            int previous = -1;
+            int youngest = INT32_MAX;
             for (auto& voice : voices) {
-                if (voice.string == command.string) voice.decay = releaseDecay(rate);
+                if (voice.string == command.string) {
+                    if (voice.gain > 0.003f && voice.age < youngest) {
+                        youngest = voice.age;
+                        previous = voice.note;
+                    }
+                    voice.decay = releaseDecay(rate);
+                }
             }
             const int string = command.string % 16;
             const auto sampleString = index == 5 ? string / 2 : (index == 6 ? std::max(0, string - 1) : string);
-            const auto* source = bank->find(sampleString, command.note, command.velocity);
+            const auto* source = bank->find(sampleString, command.note, command.velocity, rounds[string]++);
             if (source == nullptr) return;
             const float step = bank->rate * std::exp2((command.note - source->note) / 12.0f) / rate;
             *next = {command.string, 0, step, 0.45f + command.velocity * 0.45f, 1, source};
+            next->technique = command.technique;
+            next->note = command.note;
+            next->slideStart = step;
+            if (command.technique == Technique::Mute) {
+                next->decay = std::exp(-34.0f / rate);
+            } else if (command.technique == Technique::Slide && previous >= 0) {
+                next->slideStart = step * std::exp2(std::clamp(previous - command.note, -12, 12) / 12.0f);
+                next->phase = std::min(0.018f * bank->rate, source->pcm.size() * 0.1f);
+            } else if (command.technique == Technique::Legato && previous >= 0) {
+                next->phase = std::min(0.034f * bank->rate, source->pcm.size() * 0.12f);
+                next->gain *= 0.83f;
+            }
             return;
         }
         const float hz = 440.0f * std::exp2((std::clamp(command.note, 0, 127) - 69) / 12.0f);

@@ -16,20 +16,27 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Install pinned SDK packages
+        run: |
+          sdk_tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          echo "$sdk_tools" >> "$GITHUB_PATH"
+          (set +o pipefail; yes | "$sdk_tools/sdkmanager" --licenses >/dev/null)
+          "$sdk_tools/sdkmanager" --install "platforms;android-36" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
       - uses: gradle/actions/setup-gradle@v4
       - name: Verify bundled audio manifests
         run: python3 tools/verify_assets.py
       - name: Test native mixer on the host
         run: |
           g++ -std=c++17 -O2 -Wall -Wextra -Werror -Iapp/src/main/cpp tests/mixer_test.cpp -o /tmp/chrada-mixer-test
-          /tmp/chrada-mixer-test app/src/main/assets/steel.cgs
+          /tmp/chrada-mixer-test app/src/main/assets/steel.cgs app/src/main/assets/archtop.cgs
       - name: Verify and assemble
         run: ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
-      - name: Generate APK checksum
+      - name: Verify signed APK and generate checksum
         working-directory: app/build/outputs/apk/debug
-        run: sha256sum app-debug.apk > app-debug.apk.sha256
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/zipalign" -c -P 16 4 app-debug.apk
+          sha256sum app-debug.apk > app-debug.apk.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: chrada-guitar-pro-debug
@@ -46,8 +53,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Install pinned SDK packages
+        run: |
+          sdk_tools="$ANDROID_HOME/cmdline-tools/latest/bin"
+          echo "$sdk_tools" >> "$GITHUB_PATH"
+          (set +o pipefail; yes | "$sdk_tools/sdkmanager" --licenses >/dev/null)
+          "$sdk_tools/sdkmanager" --install "platforms;android-36" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
       - uses: gradle/actions/setup-gradle@v4
       - name: Enable hardware virtualization for Android
         run: |

@@ -84,4 +84,11 @@
     <string name="favorites">Ulubione</string>
     <string name="add_favorite">Dodaj do ulubionych</string>
     <string name="remove_favorite">Usuń z ulubionych</string>
+    <string name="archtop_guitar">Gitara hollow-body</string>
+    <string name="pick">Kostkowanie</string>
+    <string name="palm_mute">Tłumienie dłonią</string>
+    <string name="slide">Ślizg</string>
+    <string name="legato">Hammer-on / pull-off</string>
+    <string name="bend">Podciągnięcie o cały ton</string>
+    <string name="vibrato">Wibrato</string>
 </resources>

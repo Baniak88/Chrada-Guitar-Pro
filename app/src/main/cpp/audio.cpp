@@ -5,12 +5,12 @@
 #include "mixer.h"
 
 namespace {
-using Collection = std::array<std::unique_ptr<chrada::SampleBank>, 5>;
+using Collection = std::array<std::unique_ptr<chrada::SampleBank>, 6>;
 std::shared_ptr<const Collection> samples;
 
 chrada::Mixer::Banks mixerBanks(const Collection& library) {
     return {library[0].get(), library[1].get(), library[2].get(), library[3].get(),
-            library[4].get(), library[0].get(), library[2].get()};
+            library[4].get(), library[0].get(), library[2].get(), library[5].get()};
 }
 
 class Output final : public oboe::AudioStreamDataCallback, public oboe::AudioStreamErrorCallback {
@@ -67,7 +67,7 @@ Java_com_chrada_guitar_NativeAudio_prepare(JNIEnv* env, jobject, jobject assets)
     if (std::atomic_load(&samples)) return true;
     auto* manager = AAssetManager_fromJava(env, assets);
     if (!manager) return false;
-    constexpr std::array<const char*, 5> names{"steel.cgs", "nylon.cgs", "electric.cgs", "electric-jazz.cgs", "bass.cgs"};
+    constexpr std::array<const char*, 6> names{"steel.cgs", "nylon.cgs", "electric.cgs", "electric-jazz.cgs", "bass.cgs", "archtop.cgs"};
     auto library = std::make_shared<Collection>();
     for (size_t i = 0; i < names.size(); ++i) {
         std::unique_ptr<AAsset, decltype(&AAsset_close)> asset(
@@ -92,8 +92,8 @@ Java_com_chrada_guitar_NativeAudio_stop(JNIEnv*, jobject) {
     output.stop();
 }
 extern "C" JNIEXPORT void JNICALL
-Java_com_chrada_guitar_NativeAudio_pluck(JNIEnv*, jobject, jint string, jint note, jfloat velocity, jint bank) {
-    if (output.stream) output.mixer->enqueue({chrada::Action::Pluck, string, note, velocity, bank});
+Java_com_chrada_guitar_NativeAudio_pluck(JNIEnv*, jobject, jint string, jint note, jfloat velocity, jint bank, jint technique) {
+    if (output.stream) output.mixer->enqueue({chrada::Action::Pluck, string, note, velocity, bank, static_cast<chrada::Technique>(technique)});
 }
 extern "C" JNIEXPORT void JNICALL
 Java_com_chrada_guitar_NativeAudio_release(JNIEnv*, jobject, jint string) {
@@ -117,10 +117,10 @@ Java_com_chrada_guitar_NativeAudio_createRender(JNIEnv*, jobject) {
 
 extern "C" JNIEXPORT void JNICALL
 Java_com_chrada_guitar_NativeAudio_renderEvent(JNIEnv*, jobject, jlong handle,
-                                               jint string, jint note, jint velocity, jint bank) {
+                                               jint string, jint note, jint velocity, jint bank, jint technique) {
     auto* mixer = reinterpret_cast<chrada::Mixer*>(handle);
     if (velocity == 0) mixer->enqueue({chrada::Action::Release, string});
-    else mixer->enqueue({chrada::Action::Pluck, string, note, velocity / 127.0f, bank});
+    else mixer->enqueue({chrada::Action::Pluck, string, note, velocity / 127.0f, bank, static_cast<chrada::Technique>(technique)});
 }
 
 extern "C" JNIEXPORT void JNICALL

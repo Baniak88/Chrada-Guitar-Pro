@@ -9,7 +9,7 @@ import java.io.DataOutputStream
 import java.io.OutputStream
 import kotlin.math.roundToInt
 
-internal data class NoteEvent(val time: Int, val string: Int, val note: Int, val velocity: Int, val bank: Int = 0)
+internal data class NoteEvent(val time: Int, val string: Int, val note: Int, val velocity: Int, val bank: Int = 0, val technique: Int = 0)
 internal data class Take(val events: List<NoteEvent>, val duration: Int, val effects: List<Float> = emptyList())
 
 internal object GuitarNotes {
@@ -36,11 +36,11 @@ internal object GuitarNotes {
         events.clear()
     }
 
-    fun pluck(string: Int, note: Int, velocity: Float) {
-        NativeAudio.pluck(string, note, velocity, bank)
+    fun pluck(string: Int, note: Int, velocity: Float, technique: Int = 0) {
+        NativeAudio.pluck(string, note, velocity, bank, technique)
         val midiVelocity = (velocity * 127).roundToInt().coerceIn(1, 127)
         GuitarMidi.noteOn(string, note, midiVelocity)
-        capture(string, note, midiVelocity)
+        capture(string, note, midiVelocity, technique)
     }
 
     fun release(string: Int) {
@@ -51,12 +51,12 @@ internal object GuitarNotes {
 
     private fun elapsed(): Int = (SystemClock.elapsedRealtime() - startedAt).coerceAtMost(120_000).toInt()
 
-    private fun capture(string: Int, note: Int, velocity: Int) {
+    private fun capture(string: Int, note: Int, velocity: Int, technique: Int = 0) {
         if (!recording) return
         if (elapsed() >= 120_000 || events.size >= 20_000) {
             stop()
         } else {
-            events.add(NoteEvent(elapsed(), string, note, velocity, bank))
+            events.add(NoteEvent(elapsed(), string, note, velocity, bank, technique))
         }
     }
 }
@@ -118,7 +118,7 @@ internal fun renderWav(take: Take, output: OutputStream) {
         take.effects.forEachIndexed { index, value -> NativeAudio.setRenderEffect(handle, index, value) }
         writeWav(take, output, object : TakeRenderer {
             override fun apply(event: NoteEvent) {
-                NativeAudio.renderEvent(handle, event.string, event.note, event.velocity, event.bank)
+                NativeAudio.renderEvent(handle, event.string, event.note, event.velocity, event.bank, event.technique)
             }
             override fun render(samples: ShortArray, frames: Int, rate: Int) {
                 NativeAudio.renderFrames(handle, samples, frames, rate)
