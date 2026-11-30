@@ -5,3 +5,5 @@ local.properties
 .externalNativeBuild/
 .cxx/
 *.jks
+*.jks
+*.keystore

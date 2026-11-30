@@ -14,10 +14,31 @@ android {
         minSdk = 26
         targetSdk = 36
         externalNativeBuild { cmake { arguments += listOf("-DANDROID_STL=c++_shared", "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON") } }
-        versionCode = 1
+        versionCode = 12
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        versionName = "0.1.0"
+        versionName = "1.2"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+    }
+
+    // Release signing comes from the environment (CI secrets); the keystore is never committed.
+    val releaseKeystore = System.getenv("CHRADA_KEYSTORE")?.takeIf { it.isNotBlank() }
+    signingConfigs {
+        if (releaseKeystore != null) create("release") {
+            storeFile = file(releaseKeystore)
+            storePassword = System.getenv("CHRADA_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("CHRADA_KEY_ALIAS")
+            keyPassword = System.getenv("CHRADA_KEY_PASSWORD")
+            enableV1Signing = false
+            enableV2Signing = true
+            enableV3Signing = true
+        }
+    }
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            isDebuggable = false
+            if (releaseKeystore != null) signingConfig = signingConfigs.getByName("release")
+        }
     }
 
     androidResources { noCompress += listOf("cgs", "ogg") }

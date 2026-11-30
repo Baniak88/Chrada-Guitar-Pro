@@ -13,6 +13,12 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 Each successful push build also replaces the `debug-latest` pre-release on the repository's Releases page with `chrada-guitar-pro-debug.apk`, its `.sha256` file, and emulator screenshots, so the APK can be downloaded directly on a phone. Alternatively, open the Android Actions run and download the `chrada-guitar-pro-debug` artifact. It contains `app-debug.apk` and `app-debug.apk.sha256`. Check the download from the extracted directory with `sha256sum -c app-debug.apk.sha256`. The artifact uses Android's debug signing certificate. A release signing key is separate.
 
+## Release builds
+
+Version 1.2 (`versionCode` 12) is the first non-debug release. Pushing a `v*` tag runs `.github/workflows/release.yml`, which runs the unit tests and release lint and then assembles the release APK. When the repository has the secrets `CHRADA_KEYSTORE_BASE64` (the base64-encoded PKCS12 keystore), `CHRADA_KEYSTORE_PASSWORD`, `CHRADA_KEY_ALIAS`, and `CHRADA_KEY_PASSWORD`, Gradle signs the APK with APK Signature Scheme v2 and v3. The workflow then verifies the signature and 16 KiB alignment and publishes `chrada-guitar-pro-<version>.apk` with its SHA-256 on the Releases page. Without those secrets it creates a draft release with an unsigned APK for manual signing. The keystore and passwords are never committed. Keep a backup: Android installs updates only when they are signed with the same key.
+
+A release-signed APK cannot update an installed debug build, because the signing keys differ. Uninstall the debug build first.
+
 ## Use
 
 **Play** opens a full-screen stage. In landscape the system bars hide; swipe from an edge to show them. The toolbar opens the menu, instrument and tuning, the chord library, backing tracks, recording, effects, and play options. The strip under the toolbar is a miniature neck: tap or drag it to move the visible window, and use − and + to show more or fewer frets. Free, Solo, and Chord modes are next to the toolbar. In Chord mode a column of chord buttons appears beside the fretboard: tap a chord and swipe across the strings to strum it, long-press to remove it, and use + to add one. Plucked strings vibrate on screen.

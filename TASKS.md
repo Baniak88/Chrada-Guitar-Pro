@@ -31,7 +31,8 @@ Each stage must compile and include tests. Keep checkboxes truthful; update READ
 - [ ] Verify guitar articulation and playing feel by instrument. The app applies sample-based palm mute, slide, hammer-on and pull-off, a preset whole-step bend, and vibrato. Velocity-zone and sample coverage differ by bank.
 - [ ] Finish localization of music terminology and device accessibility checks. The core content is already bundled for offline use.
 - [ ] Validate microphone tuning on instruments, USB/Bluetooth MIDI with peripherals, audio focus and route changes, touch-to-audio latency, dropouts under load, background/foreground, rotation, and memory pressure on physical devices. The cloud executor has no physical Android device or KVM.
-- [ ] Complete release signing and distribution after physical-device and content gates pass.
+- [x] Release build type, version 1.2, and a tag-triggered release workflow that signs from repository secrets or drafts an unsigned APK. Version 1.2 is signed with the project release key outside the repository.
+- [ ] Store distribution after physical-device and content gates pass.
 
 ## Verification notes
 
