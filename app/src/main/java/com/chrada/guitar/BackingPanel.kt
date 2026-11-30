@@ -5,6 +5,7 @@ import android.media.AudioAttributes
 import android.media.MediaPlayer
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -12,6 +13,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -134,68 +136,79 @@ internal fun BackingPanel(audioReady: Boolean, player: BackingPlayer) {
             else -> true
         }
     }
-    LazyColumn(
-        Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        item {
-            StudioCard {
-                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    val keys = listOf(stringResource(R.string.all_keys)) + PitchNames
-                    Choice(keys[key], keys) { key = it }
-                    val speeds = listOf(R.string.all_tempos, R.string.slow_tempos, R.string.mid_tempos, R.string.fast_tempos)
-                        .map { stringResource(it) }
-                    Choice(speeds[pace], speeds) { pace = it }
-                }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.backing_volume, (player.volume * 100).roundToInt()))
-                        Slider(player.volume, player::changeVolume)
-                    }
-                    Column {
-                        val loopLabel = stringResource(R.string.loop)
-                        Text(loopLabel)
-                        Switch(player.looping, player::setLoop, Modifier.semantics { contentDescription = loopLabel })
-                    }
-                }
-                player.current?.let { active ->
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(active.label(polish), Modifier.weight(1f).padding(end = 12.dp),
-                            style = MaterialTheme.typography.titleMedium)
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        player.current?.let { active ->
+            Surface(
+                Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp),
+                color = MaterialTheme.colorScheme.secondaryContainer,
+            ) {
+                Column {
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(active.label(polish), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                         TextButton(player::stop) { Text(stringResource(R.string.stop)) }
                     }
                     if (player.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
                 }
-                if (failed || player.error) Text(stringResource(R.string.backing_error), color = MaterialTheme.colorScheme.error)
             }
         }
-        if (choices == null && !failed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-        if (choices?.isEmpty() == true) item { Text(stringResource(R.string.no_tracks)) }
-        if (choices != null) {
-            items(choices, key = Track::file) { track ->
-                ListItem(
-                    headlineContent = { Text(track.label(polish)) },
-                    modifier = Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)),
-                    colors = ListItemDefaults.colors(containerColor = if (track == player.current)
-                        MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface),
-                    supportingContent = {
-                        val mode = if (polish) when (track.mode) {
-                            "major" -> "dur"
-                            "minor" -> "moll"
-                            "Dorian" -> "dorycka"
-                            "Lydian" -> "lidyjska"
-                            "Mixolydian" -> "miksolidyjska"
-                            else -> track.mode
-                        } else track.mode
-                        Text(stringResource(R.string.track_info, "${track.key} $mode",
-                            track.bpm, track.bars, track.beats, if (track.beats == 6) 8 else 4))
-                    },
-                    trailingContent = {
-                        TextButton({ player.start(track) }, enabled = audioReady && track != player.current) {
-                            Text(stringResource(R.string.play))
+        LazyColumn(
+            Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            item {
+                StudioCard {
+                    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        val keys = listOf(stringResource(R.string.all_keys)) + PitchNames
+                        Choice(keys[key], keys) { key = it }
+                        val speeds = listOf(R.string.all_tempos, R.string.slow_tempos, R.string.mid_tempos, R.string.fast_tempos)
+                            .map { stringResource(it) }
+                        Choice(speeds[pace], speeds) { pace = it }
+                    }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(R.string.backing_volume, (player.volume * 100).roundToInt()))
+                            Slider(player.volume, player::changeVolume)
+                        }
+                        Column {
+                            val loopLabel = stringResource(R.string.loop)
+                            Text(loopLabel)
+                            Switch(player.looping, player::setLoop, Modifier.semantics { contentDescription = loopLabel })
                         }
                     }
-                )
+                    if (failed || player.error) Text(stringResource(R.string.backing_error), color = MaterialTheme.colorScheme.error)
+                }
+            }
+            if (choices == null && !failed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+            if (choices?.isEmpty() == true) item { Text(stringResource(R.string.no_tracks)) }
+            if (choices != null) {
+                items(choices, key = Track::file) { track ->
+                    ListItem(
+                        headlineContent = { Text(track.label(polish)) },
+                        modifier = Modifier.clip(RoundedCornerShape(12.dp)),
+                        colors = ListItemDefaults.colors(containerColor = if (track == player.current)
+                            MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface),
+                        supportingContent = {
+                            val mode = if (polish) when (track.mode) {
+                                "major" -> "dur"
+                                "minor" -> "moll"
+                                "Dorian" -> "dorycka"
+                                "Lydian" -> "lidyjska"
+                                "Mixolydian" -> "miksolidyjska"
+                                else -> track.mode
+                            } else track.mode
+                            Text(stringResource(R.string.track_info, "${track.key} $mode",
+                                track.bpm, track.bars, track.beats, if (track.beats == 6) 8 else 4))
+                        },
+                        trailingContent = {
+                            TextButton({ player.start(track) }, enabled = audioReady && track != player.current) {
+                                Text(stringResource(R.string.play))
+                            }
+                        }
+                    )
+                }
             }
         }
     }

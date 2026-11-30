@@ -20,7 +20,7 @@ Each stage must compile and include tests. Keep checkboxes truthful; update READ
 - [x] Tuner and metronome, virtual note-event recording and replay, WAV and MIDI export, bounded six-line ASCII tab import, and Android MIDI input/output UI. JVM tests cover pitch estimation, file structure, tab parsing, and MIDI parsing.
 - [x] 20 original bilingual lessons and 40 unique scored exercises with tab, tempo, count-in, feedback, and Room progress.
 
-- [x] Refresh the portrait and landscape layouts with a fretboard-first Play screen, consolidated instrument setup, a two-column chord browser on wide screens, and grouped controls on the practice and utility screens.
+- [x] Refresh the portrait and landscape layouts with a fretboard-first Play screen, consolidated instrument setup, a two-column chord browser on wide screens, grouped controls on the practice and utility screens, and a persistent Stop control during backing playback.
 
 ## Remaining release work
 

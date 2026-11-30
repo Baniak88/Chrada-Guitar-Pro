@@ -6,6 +6,7 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Canvas
@@ -73,7 +74,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+        )
         val preferences = getSharedPreferences("guitar", Context.MODE_PRIVATE)
         val initialInstrument = preferences.getInt("instrument", 0)
         val initialTuning = preferences.getInt("tuning", 0)
@@ -297,7 +301,14 @@ private fun PlayPanel(
     val fretLimit = instrument.frets + 1
     val start = first.coerceAtMost(fretLimit - visible)
     LaunchedEffect(chord) {
-        chord?.filter { it > 0 }?.minOrNull()?.let { first = it.coerceAtMost(fretLimit - visible) }
+        if (chord != null) {
+            val sounding = chord.filter { it >= 0 }
+            val lowest = sounding.minOrNull() ?: 0
+            val focus = if (lowest == 0 && (sounding.maxOrNull() ?: 0) >= visible) {
+                sounding.filter { it > 0 }.minOrNull() ?: 0
+            } else lowest
+            first = focus.coerceAtMost(fretLimit - visible)
+        }
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         val techniques = listOf(R.string.pick, R.string.palm_mute, R.string.slide,
