@@ -149,6 +149,7 @@ internal fun StageScreen(
         Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF0B0D0C), Color(0xFF1A1E1B))))
     ) {
         val wide = maxWidth > maxHeight
+        val roomy = maxWidth >= 760.dp
         val view = LocalView.current
         DisposableEffect(wide) {
             var context = view.context
@@ -180,7 +181,7 @@ internal fun StageScreen(
                     } else GuitarNotes.start()
                 }
                 ToolButton(StudioIcons.Tune, stringResource(R.string.effects), Color(0xFFFFC780)) { navigate(SCREEN_EFFECTS) }
-                if (wide && maxWidth >= 760.dp) {
+                if (wide && roomy) {
                     val capo = if (options.capo > 0) " · " + stringResource(R.string.capo_short, options.capo) else ""
                     Text("$instrumentTitle · ${tuning.name}$capo", Modifier.weight(1f).padding(horizontal = 8.dp),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
