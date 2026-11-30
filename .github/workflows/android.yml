@@ -74,9 +74,7 @@ jobs:
             bash -c 'status=0;
             ./gradlew --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.captureScreens=true || status=$?;
             mkdir -p ui-screens;
-            if adb shell run-as com.chrada.guitar test -d files/ui-screens; then
-            set -o pipefail; adb exec-out run-as com.chrada.guitar tar -C files/ui-screens -cf - . | tar -xf - -C ui-screens || exit 1;
-            fi;
+            adb pull /sdcard/Download/chrada-ui-screens/. ui-screens || exit 1;
             exit "$status"'
       - uses: actions/upload-artifact@v4
         if: always()

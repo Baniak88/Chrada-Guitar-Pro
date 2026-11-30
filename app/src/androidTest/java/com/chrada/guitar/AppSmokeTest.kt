@@ -1,8 +1,11 @@
 package com.chrada.guitar
 
+import android.content.ContentValues
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.os.Build
+import android.provider.MediaStore
 import androidx.compose.ui.test.*
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -10,7 +13,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.*
 import org.junit.Assume.assumeTrue
-import java.io.File
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -50,12 +52,19 @@ class AppSmokeTest {
     @Test fun captureStudioScreens() {
         assumeTrue(InstrumentationRegistry.getArguments().getString("captureScreens") == "true")
         val instrumentation = InstrumentationRegistry.getInstrumentation()
-        val output = File(instrumentation.targetContext.filesDir, "ui-screens").apply { mkdirs() }
+        if (Build.VERSION.SDK_INT < 29) return
+        val resolver = instrumentation.targetContext.contentResolver
         fun capture(name: String) {
             rule.waitForIdle()
             val screenshot = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
             try {
-                File(output, "$name.png").outputStream().use {
+                val values = ContentValues().apply {
+                    put(MediaStore.MediaColumns.DISPLAY_NAME, "$name.png")
+                    put(MediaStore.MediaColumns.MIME_TYPE, "image/png")
+                    put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/chrada-ui-screens")
+                }
+                val image = checkNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values))
+                checkNotNull(resolver.openOutputStream(image)).use {
                     check(screenshot.compress(Bitmap.CompressFormat.PNG, 100, it))
                 }
             } finally {
