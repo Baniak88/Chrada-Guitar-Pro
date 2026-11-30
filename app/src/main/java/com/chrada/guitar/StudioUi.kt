@@ -7,6 +7,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -104,6 +107,25 @@ internal fun ChipRow(
     ) {
         options.forEachIndexed { index, option ->
             FilterChip(index == selected, { select(index) }, label = { Text(option, maxLines = 1) }, enabled = enabled)
+        }
+    }
+}
+
+/** Compact drop-down for long lists (instruments, tunings, scales, lessons). */
+@Composable
+internal fun Choice(label: String, options: List<String>, enabled: Boolean = true, select: (Int) -> Unit) {
+    var expanded by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    Box {
+        OutlinedButton(onClick = { expanded = true }, enabled = enabled) {
+            Text(label, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = 220.dp))
+            Spacer(Modifier.width(8.dp))
+            Text("⌄", Modifier.clearAndSetSemantics {})
+        }
+        DropdownMenu(expanded, { expanded = false }) {
+            options.forEachIndexed { i, option ->
+                DropdownMenuItem(text = { Text(option) }, onClick = { expanded = false; select(i) })
+            }
         }
     }
 }
