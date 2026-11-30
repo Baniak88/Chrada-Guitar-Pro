@@ -22,8 +22,9 @@ jobs:
         run: |
           version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if gh release view "v$version" --repo "$REPO" >/dev/null 2>&1; then
-            echo "Release v$version already exists; nothing to do."
+          draft=$(gh release view "v$version" --repo "$REPO" --json isDraft --jq .isDraft 2>/dev/null || echo missing)
+          if [ "$draft" = "false" ]; then
+            echo "Release v$version is already published; nothing to do."
             echo "build=false" >> "$GITHUB_OUTPUT"
           else
             echo "build=true" >> "$GITHUB_OUTPUT"
@@ -81,12 +82,16 @@ jobs:
             name="chrada-guitar-pro-$version.apk"
             cp app-release.apk "$name"
             sha256sum "$name" > "$name.sha256"
+            gh release delete "$TAG" --repo "$REPO" --yes 2>/dev/null || true
             gh release create "$TAG" "$name" "$name.sha256" --repo "$REPO" --target "$SHA" \
-              --title "Chrada Guitar Pro $version" --notes "Signed release APK. SHA-256: $(cut -d' ' -f1 "$name.sha256")"
+              --title "Chrada Guitar Pro $version" --notes "Signed release APK (not debuggable). SHA-256: $(cut -d' ' -f1 "$name.sha256")"
           else
-            name="chrada-guitar-pro-$version-unsigned.apk"
-            cp app-release-unsigned.apk "$name"
-            sha256sum "$name" > "$name.sha256"
-            gh release create "$TAG" "$name" "$name.sha256" --repo "$REPO" --target "$SHA" --draft \
-              --title "Chrada Guitar Pro $version" --notes "Unsigned release build awaiting signing."
+            echo "::warning::Signing secrets are missing, so no release was published. The unsigned APK is attached to this run as an artifact."
+            cp app-release-unsigned.apk "chrada-guitar-pro-$version-unsigned.apk"
           fi
+      - uses: actions/upload-artifact@v4
+        if: steps.version.outputs.build == 'true'
+        with:
+          name: release-apk
+          path: app/build/outputs/apk/release/chrada-guitar-pro-*.apk*
+          if-no-files-found: error
