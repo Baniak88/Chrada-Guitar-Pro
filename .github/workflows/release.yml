@@ -2,6 +2,7 @@ name: Release
 
 on:
   push:
+    branches: [main]
     tags: ['v*']
   workflow_dispatch:
 
@@ -13,19 +14,38 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Decide whether this version needs a release
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Release v$version already exists; nothing to do."
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-java@v4
+        if: steps.version.outputs.build == 'true'
         with:
           distribution: temurin
           java-version: '17'
       - name: Install pinned SDK packages
+        if: steps.version.outputs.build == 'true'
         run: |
           sdk_tools="$ANDROID_HOME/cmdline-tools/latest/bin"
           (set +o pipefail; yes | "$sdk_tools/sdkmanager" --licenses >/dev/null)
           "$sdk_tools/sdkmanager" --install "platforms;android-36" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
       - uses: gradle/actions/setup-gradle@v4
+        if: steps.version.outputs.build == 'true'
       - name: Verify bundled audio manifests
+        if: steps.version.outputs.build == 'true'
         run: python3 tools/verify_assets.py
       - name: Restore the release keystore from secrets
+        if: steps.version.outputs.build == 'true'
         env:
           KEYSTORE_BASE64: ${{ secrets.CHRADA_KEYSTORE_BASE64 }}
         run: |
@@ -36,16 +56,19 @@ jobs:
             echo "No CHRADA_KEYSTORE_BASE64 secret: building an unsigned APK for manual signing."
           fi
       - name: Test and assemble release
+        if: steps.version.outputs.build == 'true'
         env:
           CHRADA_KEYSTORE_PASSWORD: ${{ secrets.CHRADA_KEYSTORE_PASSWORD }}
           CHRADA_KEY_ALIAS: ${{ secrets.CHRADA_KEY_ALIAS }}
           CHRADA_KEY_PASSWORD: ${{ secrets.CHRADA_KEY_PASSWORD }}
         run: ./gradlew --no-daemon :app:testReleaseUnitTest :app:lintRelease :app:assembleRelease
       - name: Publish release
+        if: steps.version.outputs.build == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
+          TAG: v${{ steps.version.outputs.version }}
+          SHA: ${{ github.sha }}
         run: |
           set -eu
           rm -f "$RUNNER_TEMP/release.jks"
@@ -58,12 +81,12 @@ jobs:
             name="chrada-guitar-pro-$version.apk"
             cp app-release.apk "$name"
             sha256sum "$name" > "$name.sha256"
-            gh release create "$TAG" "$name" "$name.sha256" --repo "$REPO" --verify-tag \
+            gh release create "$TAG" "$name" "$name.sha256" --repo "$REPO" --target "$SHA" \
               --title "Chrada Guitar Pro $version" --notes "Signed release APK. SHA-256: $(cut -d' ' -f1 "$name.sha256")"
           else
             name="chrada-guitar-pro-$version-unsigned.apk"
             cp app-release-unsigned.apk "$name"
             sha256sum "$name" > "$name.sha256"
-            gh release create "$TAG" "$name" "$name.sha256" --repo "$REPO" --verify-tag --draft \
+            gh release create "$TAG" "$name" "$name.sha256" --repo "$REPO" --target "$SHA" --draft \
               --title "Chrada Guitar Pro $version" --notes "Unsigned release build awaiting signing."
           fi
