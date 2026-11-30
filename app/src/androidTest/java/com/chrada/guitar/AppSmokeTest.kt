@@ -4,6 +4,7 @@ import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import androidx.compose.ui.test.*
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -76,16 +77,20 @@ class AppSmokeTest {
             R.string.tools to "08-tools",
         )
         for ((id, name) in destinations) {
-            rule.onNode(hasText(rule.activity.getString(id)) and hasClickAction()).performScrollTo().performClick()
+            rule.onNode(hasText(rule.activity.getString(id)) and hasClickAction())
+                .performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
             if (id == R.string.chords) {
                 rule.waitUntil(5_000) {
                     rule.onAllNodesWithText(rule.activity.getString(R.string.use_chord)).fetchSemanticsNodes().isNotEmpty()
                 }
             } else if (id == R.string.backing) {
-                rule.waitUntil(5_000) {
-                    rule.onAllNodesWithText("Copper Blues", substring = true).fetchSemanticsNodes().isNotEmpty() ||
-                        rule.onAllNodesWithText("Miedziany blues", substring = true).fetchSemanticsNodes().isNotEmpty()
+                val firstTrack = readBackingCatalog(instrumentation.targetContext.assets).first()
+                val list = rule.onNodeWithTag("backing-tracks").assertIsDisplayed()
+                val first = hasText(firstTrack.title) or hasText(firstTrack.titlePl)
+                if (rule.onAllNodes(first).fetchSemanticsNodes().isEmpty()) {
+                    list.performScrollToNode(first)
                 }
+                rule.onNode(first).assertIsDisplayed()
             }
             capture(name)
         }

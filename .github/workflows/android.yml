@@ -70,16 +70,21 @@ jobs:
           api-level: 35
           arch: x86_64
           disable-animations: true
-          script: |
-            ./gradlew --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.captureScreens=true
-            mkdir -p ui-screens
-            adb exec-out run-as com.chrada.guitar tar -C files/ui-screens -cf - . | tar -xf - -C ui-screens
+          script: >-
+            bash -c 'status=0;
+            ./gradlew --no-daemon :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.captureScreens=true || status=$?;
+            mkdir -p ui-screens;
+            if adb shell run-as com.chrada.guitar test -d files/ui-screens; then
+            set -o pipefail; adb exec-out run-as com.chrada.guitar tar -C files/ui-screens -cf - . | tar -xf - -C ui-screens || exit 1;
+            fi;
+            exit "$status"'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: emulator-test-report
           path: app/build/reports/androidTests/connected/debug/
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: studio-screens
           path: ui-screens/*.png

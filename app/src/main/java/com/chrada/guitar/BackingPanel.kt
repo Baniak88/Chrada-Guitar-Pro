@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.draw.clip
@@ -155,7 +156,7 @@ internal fun BackingPanel(audioReady: Boolean, player: BackingPlayer) {
             }
         }
         LazyColumn(
-            Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(bottom = 12.dp),
+            Modifier.weight(1f).fillMaxWidth().testTag("backing-tracks"), contentPadding = PaddingValues(bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             item {
