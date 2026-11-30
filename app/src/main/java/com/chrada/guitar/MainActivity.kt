@@ -277,8 +277,9 @@ private fun GuitarApp(
                     if (model.screen in MoreScreens) {
                         IconButton({ model.screen = SCREEN_MORE }) { Icon(StudioIcons.Back, stringResource(R.string.back)) }
                     }
-                    Text(stringResource(screenTitle), Modifier.weight(1f).semantics { heading() },
-                        style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(screenTitle), Modifier.semantics { heading() },
+                        style = MaterialTheme.typography.titleLarge, maxLines = 1)
+                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
                     if (model.screen <= SCREEN_SCALES) {
                         AssistChip(
                             onClick = { setup = true },
@@ -289,6 +290,7 @@ private fun GuitarApp(
                             leadingIcon = { Icon(StudioIcons.Tune, null, Modifier.size(18.dp)) },
                             modifier = Modifier.widthIn(max = 280.dp).testTag("setup"),
                         )
+                    }
                     }
                 }
                 if (audioFailed) Text(stringResource(R.string.audio_error), color = MaterialTheme.colorScheme.error)

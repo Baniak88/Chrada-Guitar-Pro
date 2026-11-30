@@ -21,6 +21,7 @@ Each stage must compile and include tests. Keep checkboxes truthful; update READ
 - [x] 20 original bilingual lessons and 40 unique scored exercises with tab, tempo, count-in, feedback, and Room progress.
 
 - [x] Refresh the portrait and landscape layouts with a fretboard-first Play screen, consolidated instrument setup, a two-column chord browser on wide screens, grouped controls on the practice and utility screens, and a persistent Stop control during backing playback.
+- [x] Simplify navigation to five sections (bottom bar in portrait, side rail in landscape) with Scales, Effects, Tools and instrument settings under More and Back support. Replace drop-downs and sliders on Play with segmented modes, technique chips, side arrows and zoom buttons; chord selection uses root/type chips; tools show one at a time; a mini player with Stop appears on every screen during backing playback.
 
 ## Remaining release work
 
@@ -38,3 +39,5 @@ At source revision `6d9f75c`, 13 JVM tests, native mixer tests, asset manifest c
 Both jobs passed in the [GitHub Actions run](https://github.com/Baniak88/Chrada-Guitar-Pro/actions/runs/46516912003). The API 35 x86_64 emulator passed two smoke tests for launch, guitar and chord interaction, bundled backing access, and native clip rendering. The [APK artifact](https://github.com/Baniak88/Chrada-Guitar-Pro/actions/runs/46516912003/artifacts/15424529722) contains the signed debug APK and its SHA-256. No physical Android device was attached. The real-device touch-to-audio target under 20 ms has no measured result yet.
 
 The UI revision at `148947e` passed lint, 13 JVM tests, and four emulator tests. The [CI run](https://github.com/Baniak88/Chrada-Guitar-Pro/actions/runs/46524025449) published the signed APK with SHA-256 and eight screenshots, including the Play screen in portrait and compact landscape.
+
+The navigation revision at `c5ce110` passed lint, 13 JVM tests, five emulator tests on API 35, and APK signature and alignment checks in [CI run 46528698573](https://github.com/Baniak88/Chrada-Guitar-Pro/actions/runs/46528698573). CI now replaces the [`debug-latest` pre-release](https://github.com/Baniak88/Chrada-Guitar-Pro/releases/tag/debug-latest) with the debug APK, its SHA-256 and nine screenshots after each successful push build. The emulator screen is 320×640 dp, and no physical device was tested.
