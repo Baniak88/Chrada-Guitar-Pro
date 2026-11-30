@@ -198,11 +198,11 @@ private fun GuitarApp(
 
     Scaffold { padding ->
         BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
-            val sidebar = maxWidth >= 600.dp && maxHeight < maxWidth
+            val sidebar = maxWidth >= 500.dp && maxHeight < maxWidth
             Row(Modifier.fillMaxSize()) {
                 if (sidebar) Surface(color = MaterialTheme.colorScheme.surface) {
                     Column(
-                        Modifier.width(120.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(8.dp),
+                        Modifier.width(104.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(8.dp),
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         destinations.forEachIndexed { index, title ->
@@ -591,7 +591,7 @@ private fun ChordPanel(tuning: Tuning, model: GuitarModel, ready: Boolean, instr
         }
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val wide = maxWidth >= 520.dp
+        val wide = maxWidth >= 420.dp
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
