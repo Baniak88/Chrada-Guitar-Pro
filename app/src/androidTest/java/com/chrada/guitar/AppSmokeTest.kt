@@ -62,6 +62,7 @@ class AppSmokeTest {
 
     @Test fun moreScreenOpensSecondaryToolsAndReturns() {
         val strings = rule.activity.resources
+        go(SCREEN_CHORDS)
         go(SCREEN_MORE)
         rule.onNode(hasText(strings.getString(R.string.tools)) and hasClickAction()).performScrollTo().performClick()
         rule.onNode(hasText(strings.getString(R.string.metronome)) and hasClickAction()).performClick()
@@ -116,6 +117,8 @@ class AppSmokeTest {
                 screenshot.recycle()
             }
         }
+        rule.onNodeWithContentDescription(rule.activity.getString(R.string.fretboard)).assertIsDisplayed()
+        Thread.sleep(1_000)
         capture("01-play-portrait")
         rule.activityRule.scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
         rule.waitUntil(10_000) { rule.activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE }
@@ -126,6 +129,8 @@ class AppSmokeTest {
         rule.waitUntil(10_000) {
             rule.onAllNodesWithContentDescription(chordName(7, 0)).fetchSemanticsNodes().isNotEmpty()
         }
+        rule.waitForIdle()
+        Thread.sleep(1_000)
         capture("03-play-chords-landscape")
         rule.activityRule.scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT }
         rule.waitUntil(10_000) { rule.activity.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT }

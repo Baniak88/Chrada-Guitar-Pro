@@ -180,24 +180,31 @@ internal fun StageScreen(
                     } else GuitarNotes.start()
                 }
                 ToolButton(StudioIcons.Tune, stringResource(R.string.effects), Color(0xFFFFC780)) { navigate(SCREEN_EFFECTS) }
-                if (wide) {
+                if (wide && maxWidth >= 760.dp) {
                     val capo = if (options.capo > 0) " · " + stringResource(R.string.capo_short, options.capo) else ""
                     Text("$instrumentTitle · ${tuning.name}$capo", Modifier.weight(1f).padding(horizontal = 8.dp),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 2, overflow = TextOverflow.Ellipsis)
                     Segments(modes, model.playMode, Modifier.width(270.dp)) { model.playMode = it }
+                } else if (wide) {
+                    Spacer(Modifier.weight(1f))
+                    Segments(modes, model.playMode, Modifier.width(236.dp)) { model.playMode = it }
                 } else Spacer(Modifier.weight(1f))
                 ToolButton(StudioIcons.Settings, stringResource(R.string.options), onClick = openOptions)
             }
             if (!wide) {
-                Segments(modes, model.playMode, Modifier.padding(horizontal = 10.dp, vertical = 4.dp)) { model.playMode = it }
+                Row(Modifier.padding(horizontal = 8.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Segments(modes, model.playMode, Modifier.weight(1f)) { model.playMode = it }
+                    Choice(techniques[technique], techniques) { technique = it }
+                }
             }
             Row(
                 Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Choice(techniques[technique], techniques) { technique = it }
+                if (wide) Choice(techniques[technique], techniques) { technique = it }
                 NeckOverview(instrument.frets, start, visible, left, Modifier.weight(1f).fillMaxHeight().padding(vertical = 6.dp)) {
                     first = it.coerceIn(0, fretLimit - visible)
                 }
