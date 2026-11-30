@@ -91,4 +91,6 @@
     <string name="legato">Hammer-on / pull-off</string>
     <string name="bend">Podciągnięcie o cały ton</string>
     <string name="vibrato">Wibrato</string>
+    <string name="instrument_setup">Ustawienia</string>
+    <string name="done">Gotowe</string>
 </resources>

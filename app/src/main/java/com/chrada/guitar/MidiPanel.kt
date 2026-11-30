@@ -189,7 +189,7 @@ internal object GuitarMidi {
 
 @Composable
 internal fun MidiPanel(audioReady: Boolean) {
-    Text(stringResource(R.string.midi_devices), style = MaterialTheme.typography.titleLarge)
+    StudioHeading(R.string.midi_devices)
     val inputs = GuitarMidi.ports.filter { it.type == MidiDeviceInfo.PortInfo.TYPE_OUTPUT }
     val outputs = GuitarMidi.ports.filter { it.type == MidiDeviceInfo.PortInfo.TYPE_INPUT }
     val none = stringResource(R.string.disconnected)

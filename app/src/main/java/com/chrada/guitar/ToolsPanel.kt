@@ -62,23 +62,23 @@ internal fun ToolsPanel(audioReady: Boolean, metronome: MetronomeState) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text(stringResource(R.string.metronome), style = MaterialTheme.typography.titleLarge)
-        Text(stringResource(R.string.tempo, metronome.tempo))
-        Slider(metronome.tempo.toFloat(), { metronome.tempo = it.roundToInt() }, valueRange = 35f..220f)
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(onClick = { metronome.running = !metronome.running }, enabled = audioReady) {
-                Text(stringResource(if (metronome.running) R.string.stop else R.string.start))
+        StudioCard {
+            StudioHeading(R.string.metronome)
+            Text(stringResource(R.string.tempo, metronome.tempo), style = MaterialTheme.typography.headlineSmall)
+            Slider(metronome.tempo.toFloat(), { metronome.tempo = it.roundToInt() }, valueRange = 35f..220f)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Button(onClick = { metronome.running = !metronome.running }, enabled = audioReady) {
+                    Text(stringResource(if (metronome.running) R.string.stop else R.string.start))
+                }
+                if (metronome.beat > 0) {
+                    Text(stringResource(R.string.beat, metronome.beat), Modifier.padding(top = 12.dp))
+                }
             }
-            if (metronome.beat > 0) Text(stringResource(R.string.beat, metronome.beat), Modifier.padding(top = 12.dp))
         }
-        HorizontalDivider()
-        TunerPanel(audioReady)
-        HorizontalDivider()
-        RecordingPanel(audioReady)
-        HorizontalDivider()
-        TabPanel(audioReady)
-        HorizontalDivider()
-        MidiPanel(audioReady)
+        StudioCard { TunerPanel(audioReady) }
+        StudioCard { RecordingPanel(audioReady) }
+        StudioCard { TabPanel(audioReady) }
+        StudioCard { MidiPanel(audioReady) }
     }
 }
 
@@ -103,7 +103,7 @@ private fun TunerPanel(foregroundAudio: Boolean) {
             listening = false
         }
     }
-    Text(stringResource(R.string.tuner), style = MaterialTheme.typography.titleLarge)
+    StudioHeading(R.string.tuner)
     Button(enabled = foregroundAudio, onClick = {
         if (listening) {
             listening = false
@@ -207,7 +207,7 @@ private fun RecordingPanel(audioReady: Boolean) {
             GuitarEffects.restore()
         }
     }
-    Text(stringResource(R.string.recording), style = MaterialTheme.typography.titleLarge)
+    StudioHeading(R.string.recording)
     Text(stringResource(R.string.record_hint))
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Button(onClick = {
@@ -281,7 +281,7 @@ private fun TabPanel(audioReady: Boolean) {
         }
         playing = false
     }
-    Text(stringResource(R.string.tab_import), style = MaterialTheme.typography.titleLarge)
+    StudioHeading(R.string.tab_import)
     Text(stringResource(R.string.tab_format))
     Button(onClick = { importFile.launch(arrayOf("text/plain")) }, enabled = !playing) {
         Text(stringResource(R.string.open_tab))

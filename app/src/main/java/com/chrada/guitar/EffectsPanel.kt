@@ -1,6 +1,7 @@
 package com.chrada.guitar
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -11,6 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import kotlin.math.roundToInt
 import com.chrada.guitar.Effect.*
 
@@ -115,7 +118,9 @@ internal object GuitarEffects {
 @Composable
 internal fun EffectsPanel() {
     val polish = LocalConfiguration.current.locales[0].language == "pl"
-    var selected by rememberSaveable { mutableIntStateOf(0) }
+    val selected = FxPresets.indexOfFirst { preset ->
+        Effect.entries.all { (preset.chain[it] ?: 0f) == GuitarEffects.levels[it.ordinal] }
+    }
     var effectIndex by rememberSaveable { mutableIntStateOf(0) }
     val effect = Effect.entries[effectIndex]
     val editable = !GuitarNotes.recording
@@ -123,27 +128,38 @@ internal fun EffectsPanel() {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.bypass), Modifier.padding(end = 12.dp))
-            Switch(GuitarEffects.bypass, GuitarEffects::changeBypass, enabled = editable)
+        StudioCard {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.bypass), Modifier.weight(1f))
+                val label = stringResource(R.string.bypass)
+                Switch(GuitarEffects.bypass, GuitarEffects::changeBypass,
+                    modifier = Modifier.semantics { contentDescription = label }, enabled = editable)
+            }
+            val names = FxPresets.map { if (polish) it.pl else it.en }
+            Choice(if (selected < 0) stringResource(R.string.custom_fx) else names[selected], names, editable) { index ->
+                Effect.entries.forEach { GuitarEffects.set(it, FxPresets[index].chain[it] ?: 0f) }
+            }
+            val active = Effect.entries.filter { GuitarEffects.levels[it.ordinal] > 0f }
+            if (active.isNotEmpty()) {
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    active.forEach {
+                        FilterChip(effect == it, { effectIndex = it.ordinal },
+                            label = { Text(if (polish) it.pl else it.en) })
+                    }
+                }
+            }
         }
-        val names = FxPresets.map { if (polish) it.pl else it.en }
-        Choice(if (selected < 0) stringResource(R.string.custom_fx) else names[selected], names, editable) { index ->
-            selected = index
-            Effect.entries.forEach { GuitarEffects.set(it, FxPresets[index].chain[it] ?: 0f) }
+        StudioCard {
+            Choice(if (polish) effect.pl else effect.en, Effect.entries.map { if (polish) it.pl else it.en }) {
+                effectIndex = it
+            }
+            val level = GuitarEffects.levels[effectIndex]
+            Text("${if (polish) effect.controlPl else effect.controlEn} · ${(level * 100).roundToInt()}%",
+                style = MaterialTheme.typography.titleMedium)
+            Slider(level, { GuitarEffects.set(effect, it) }, enabled = editable)
+            TextButton(enabled = level > 0 && editable, onClick = { GuitarEffects.set(effect, 0f) }) {
+                Text(stringResource(R.string.disable_effect))
+            }
         }
-        Choice(if (polish) effect.pl else effect.en, Effect.entries.map { if (polish) it.pl else it.en }) {
-            effectIndex = it
-        }
-        val level = GuitarEffects.levels[effectIndex]
-        Text("${if (polish) effect.controlPl else effect.controlEn} · ${(level * 100).roundToInt()}%")
-        Slider(level, {
-            selected = -1
-            GuitarEffects.set(effect, it)
-        }, enabled = editable)
-        TextButton(enabled = level > 0 && editable, onClick = {
-            selected = -1
-            GuitarEffects.set(effect, 0f)
-        }) { Text(stringResource(R.string.disable_effect)) }
     }
 }

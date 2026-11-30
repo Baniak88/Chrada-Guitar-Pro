@@ -15,7 +15,9 @@ On GitHub, open the Android Actions run and download the `chrada-guitar-pro-debu
 
 ## Use
 
-- **Play** offers free play, solo, and chord strumming. Use the instrument and tuning menus, swipe across strings, and use the fret controls to change position. Enable individual note buttons for screen reader use.
+Portrait layouts use top tabs. Wide landscape layouts use side navigation. The Android Actions run also exports PNG captures in the `studio-screens` artifact.
+
+- **Play** offers free play, solo, and chord strumming. Open **Setup** to change the instrument, tuning, or handedness. Swipe across strings and use the fret controls below the board to change position. Enable individual note buttons for screen reader use.
 - **Chords** supports labeled chord diagrams, alternate shapes, playback, favorites, and sending a selected shape to the fretboard. **Scales** highlights the chosen scale on the same fretboard.
 - **Learn** provides original lessons in both languages with tab, a count-in, variable tempo, note and timing feedback, and saved scores.
 - **Backing** provides offline arrangements filtered by tonic and tempo. The player continues across app tabs and has its own volume and loop controls.

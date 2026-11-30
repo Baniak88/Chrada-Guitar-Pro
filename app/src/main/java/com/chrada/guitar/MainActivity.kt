@@ -9,6 +9,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -16,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -26,6 +30,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
@@ -84,11 +89,7 @@ class MainActivity : ComponentActivity() {
             }
         }
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme(
-                primary = Color(0xFFFFC46B),
-                background = Color(0xFF121517),
-                surface = Color(0xFF1C2023)
-            )) {
+            MaterialTheme(colorScheme = StudioColors) {
                 GuitarApp(active, loadFailed, initialInstrument, initialTuning, initialLeft) { instrument, tuning, left ->
                     preferences.edit().putInt("instrument", instrument).putInt("tuning", tuning)
                         .putBoolean("left", left).apply()
@@ -132,6 +133,7 @@ private fun GuitarApp(
     initialLeft: Boolean, save: (Int, Int, Boolean) -> Unit
 ) {
     val model: GuitarModel = viewModel()
+    val screenState = rememberSaveableStateHolder()
     var instrumentIndex by rememberSaveable { mutableIntStateOf(initialInstrument.coerceIn(Instrument.entries.indices)) }
     val instrument = Instrument.entries[instrumentIndex]
     val tunings = instrument.tunings
@@ -145,63 +147,121 @@ private fun GuitarApp(
     DisposableEffect(backing) { onDispose(backing::stop) }
     LaunchedEffect(audioReady) { if (!audioReady) backing.stop() }
 
-    Scaffold { padding ->
-        Column(Modifier.padding(padding).padding(horizontal = 16.dp)) {
-            Row(
-                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge)
-                if (audioFailed) {
-                    Spacer(Modifier.width(16.dp))
-                    Text(stringResource(R.string.audio_error), color = MaterialTheme.colorScheme.error)
-                }
-            }
-            ScrollableTabRow(selectedTabIndex = model.screen, edgePadding = 0.dp) {
-                listOf(R.string.play, R.string.chords, R.string.scales, R.string.tools, R.string.effects, R.string.learn, R.string.backing).forEachIndexed { index, title ->
-                    Tab(model.screen == index, { model.screen = index }, text = { Text(stringResource(title)) })
-                }
-            }
-            if (model.screen <= 2) Row(
-                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                val titles = Instrument.entries.map { stringResource(it.title) }
-                Choice(titles[instrumentIndex], titles) { index ->
-                    instrumentIndex = index
-                    GuitarNotes.bank = index
-                    tuningIndex = 0
-                    model.shapeIndex = 0
-                    model.selectedShape = null
-                    save(instrumentIndex, tuningIndex, left)
-                }
-                Choice(tuning.name, tunings.map { it.name }) {
-                    tuningIndex = it
-                    model.shapeIndex = 0
-                    model.selectedShape = null
-                    save(instrumentIndex, tuningIndex, left)
-                }
-                Text(stringResource(R.string.left_handed))
-                Switch(left, { left = it; save(instrumentIndex, tuningIndex, left) })
-            }
-            when (model.screen) {
-                0 -> {
-                    val modes = listOf(R.string.free_play, R.string.solo_mode, R.string.chord_mode).map { stringResource(it) }
-                    Choice(modes[model.playMode], modes) { model.playMode = it }
-                    if (model.playMode == 2 && model.selectedShape == null) {
-                        Button(onClick = { model.screen = 1 }) { Text(stringResource(R.string.choose_chord)) }
-                    } else {
-                        PlayPanel(tuning, left, audioReady, instrument = instrument, solo = model.playMode == 1,
-                            chord = model.selectedShape.takeIf { model.playMode == 2 })
+    val destinations = listOf(R.string.play, R.string.chords, R.string.scales, R.string.learn,
+        R.string.backing, R.string.effects, R.string.tools)
+    val screenIds = listOf(0, 1, 2, 5, 6, 4, 3)
+    val selection = screenIds.indexOf(model.screen).coerceAtLeast(0)
+    var setup by rememberSaveable { mutableStateOf(false) }
+    val titles = Instrument.entries.map { stringResource(it.title) }
+    if (setup) {
+        AlertDialog(
+            onDismissRequest = { setup = false },
+            title = { Text(stringResource(R.string.instrument_setup)) },
+            text = {
+                Column(
+                    Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Choice(titles[instrumentIndex], titles) { index ->
+                        if (instrumentIndex != index) {
+                            instrumentIndex = index
+                            GuitarNotes.bank = index
+                            tuningIndex = 0
+                            model.shapeIndex = 0
+                            model.selectedShape = null
+                            save(instrumentIndex, tuningIndex, left)
+                        }
+                    }
+                    Choice(tuning.name, tunings.map { it.name }) {
+                        if (tuningIndex != it) {
+                            tuningIndex = it
+                            model.shapeIndex = 0
+                            model.selectedShape = null
+                            save(instrumentIndex, tuningIndex, left)
+                        }
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.left_handed), Modifier.weight(1f))
+                        val handLabel = stringResource(R.string.left_handed)
+                        Switch(left, { left = it; save(instrumentIndex, tuningIndex, left) },
+                            Modifier.semantics { contentDescription = handLabel })
                     }
                 }
-                1 -> ChordPanel(tuning, model, audioReady, instrument, left)
-                2 -> ScalePanel(tuning, left, audioReady, instrument)
-                3 -> ToolsPanel(audioReady, metronome)
-                4 -> EffectsPanel()
-                5 -> LessonPanel(audioReady, left)
-                6 -> BackingPanel(audioReady, backing)
+            },
+            confirmButton = { TextButton({ setup = false }) { Text(stringResource(R.string.done)) } },
+        )
+    }
+
+    Scaffold { padding ->
+        BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+            val sidebar = maxWidth >= 600.dp && maxHeight < maxWidth
+            Row(Modifier.fillMaxSize()) {
+                if (sidebar) Surface(color = MaterialTheme.colorScheme.surface) {
+                    Column(
+                        Modifier.width(120.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
+                        destinations.forEachIndexed { index, title ->
+                            FilterChip(selection == index, { model.screen = screenIds[index] },
+                                label = { Text(stringResource(title), maxLines = 1) }, modifier = Modifier.fillMaxWidth())
+                        }
+                    }
+                }
+                Column(Modifier.weight(1f).fillMaxHeight()) {
+                    if (!sidebar) {
+                        Text(stringResource(R.string.app_name), Modifier.padding(start = 16.dp, top = 9.dp, bottom = 3.dp),
+                            style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                        ScrollableTabRow(selectedTabIndex = selection, edgePadding = 4.dp) {
+                            destinations.forEachIndexed { index, title ->
+                                Tab(selection == index, { model.screen = screenIds[index] },
+                                    text = { Text(stringResource(title), maxLines = 1) })
+                            }
+                        }
+                    }
+                    Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = if (sidebar) 16.dp else 14.dp)) {
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                StudioHeading(destinations[selection])
+                                if (model.screen <= 2) {
+                                    Text("${titles[instrumentIndex]} · ${tuning.name}", maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                            if (model.screen <= 2) {
+                                TextButton({ setup = true }) { Text(stringResource(R.string.instrument_setup)) }
+                            }
+                        }
+                        if (audioFailed) Text(stringResource(R.string.audio_error), color = MaterialTheme.colorScheme.error)
+                        screenState.SaveableStateProvider(model.screen) {
+                            when (model.screen) {
+                                0 -> {
+                                    val modes = listOf(R.string.free_play, R.string.solo_mode, R.string.chord_mode).map { stringResource(it) }
+                                    if (model.playMode == 2 && model.selectedShape == null) {
+                                        StudioCard {
+                                            Choice(modes[model.playMode], modes) { model.playMode = it }
+                                            Button(onClick = { model.screen = 1 }) { Text(stringResource(R.string.choose_chord)) }
+                                        }
+                                    } else {
+                                        PlayPanel(tuning, left, audioReady, instrument = instrument, solo = model.playMode == 1,
+                                            chord = model.selectedShape.takeIf { model.playMode == 2 },
+                                            modeControl = { Choice(modes[model.playMode], modes) { model.playMode = it } })
+                                    }
+                                }
+                                1 -> ChordPanel(tuning, model, audioReady, instrument, left)
+                                2 -> ScalePanel(tuning, left, audioReady, instrument)
+                                3 -> ToolsPanel(audioReady, metronome)
+                                4 -> EffectsPanel()
+                                5 -> LessonPanel(audioReady, left)
+                                6 -> BackingPanel(audioReady, backing)
+                            }
+                        }
+                    }
+                }
             }
         }
     }
@@ -211,7 +271,11 @@ private fun GuitarApp(
 internal fun Choice(label: String, options: List<String>, enabled: Boolean = true, select: (Int) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     Box {
-        OutlinedButton(onClick = { expanded = true }, enabled = enabled) { Text(label) }
+        OutlinedButton(onClick = { expanded = true }, enabled = enabled) {
+            Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 220.dp))
+            Spacer(Modifier.width(8.dp))
+            Text("⌄", Modifier.clearAndSetSemantics {})
+        }
         DropdownMenu(expanded, { expanded = false }) {
             options.forEachIndexed { i, option ->
                 DropdownMenuItem(text = { Text(option) }, onClick = { expanded = false; select(i) })
@@ -224,6 +288,7 @@ internal fun Choice(label: String, options: List<String>, enabled: Boolean = tru
 private fun PlayPanel(
     tuning: Tuning, left: Boolean, audioReady: Boolean, scale: Set<Int> = emptySet(),
     instrument: Instrument = Instrument.STEEL, solo: Boolean = false, chord: List<Int>? = null,
+    modeControl: @Composable () -> Unit = {},
 ) {
     var first by rememberSaveable { mutableIntStateOf(0) }
     var visible by rememberSaveable { mutableIntStateOf(6) }
@@ -232,31 +297,49 @@ private fun PlayPanel(
     val fretLimit = instrument.frets + 1
     val start = first.coerceAtMost(fretLimit - visible)
     LaunchedEffect(chord) {
-        chord?.filter { it >= 0 }?.minOrNull()?.let { first = it.coerceAtMost(fretLimit - visible) }
+        chord?.filter { it > 0 }?.minOrNull()?.let { first = it.coerceAtMost(fretLimit - visible) }
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         val techniques = listOf(R.string.pick, R.string.palm_mute, R.string.slide,
             R.string.legato, R.string.bend, R.string.vibrato).map { stringResource(it) }
-        Choice(techniques[technique], techniques) { technique = it }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.first_fret, start))
-                Slider(start.toFloat(), { first = it.roundToInt() }, valueRange = 0f..(fretLimit - visible).toFloat())
-            }
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.visible_frets, visible))
-                Slider(visible.toFloat(), {
-                    visible = it.roundToInt()
-                    first = first.coerceAtMost(fretLimit - visible)
-                }, valueRange = 4f..12f, steps = 7)
+        Row(
+            Modifier.horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            modeControl()
+            Choice(techniques[technique], techniques) { technique = it }
+        }
+        Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+            Column {
+                Row(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+                    val labels = (start until start + visible).let { if (left) it.reversed() else it.toList() }
+                    labels.forEach { fret ->
+                        Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                            Text(fret.toString(), style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
+                }
+                Fretboard(tuning, left, start, visible, audioReady, scale, color = Color(instrument.color),
+                    solo = solo, chord = chord, technique = technique,
+                    height = (tuning.notes.size * 22).coerceIn(166, 264).dp)
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
-            val labels = (start until start + visible).let { if (left) it.reversed() else it.toList() }
-            labels.forEach { Text(it.toString(), style = MaterialTheme.typography.labelMedium) }
+        Spacer(Modifier.height(10.dp))
+        StudioCard {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.first_fret, start))
+                    Slider(start.toFloat(), { first = it.roundToInt() }, valueRange = 0f..(fretLimit - visible).toFloat())
+                }
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.visible_frets, visible))
+                    Slider(visible.toFloat(), {
+                        visible = it.roundToInt()
+                        first = first.coerceAtMost(fretLimit - visible)
+                    }, valueRange = 4f..12f, steps = 7)
+                }
+            }
         }
-        Fretboard(tuning, left, start, visible, audioReady, scale, color = Color(instrument.color),
-            solo = solo, chord = chord, technique = technique)
         TextButton(onClick = { showNotes = !showNotes }) { Text(stringResource(R.string.accessible_notes)) }
         if (showNotes) {
             tuning.notes.indices.reversed().forEach { string ->
@@ -283,13 +366,13 @@ internal fun Fretboard(
     tuning: Tuning, left: Boolean, first: Int, count: Int, ready: Boolean, scale: Set<Int>,
     targets: Set<TabNote> = emptySet(), color: Color = Color(0xFF503323),
     solo: Boolean = false, chord: List<Int>? = null, technique: Int = 0,
-    modifier: Modifier = Modifier, onPluck: (Int, Int) -> Unit = { _, _ -> },
+    modifier: Modifier = Modifier, height: androidx.compose.ui.unit.Dp = 172.dp, onPluck: (Int, Int) -> Unit = { _, _ -> },
 ) {
     val onPluckLatest by rememberUpdatedState(onPluck)
     val active = remember(tuning, left, first, count, ready, solo, chord, technique) { mutableStateMapOf<PointerId, Pair<Int, Int>>() }
     val description = stringResource(R.string.fretboard)
     Canvas(
-        modifier.fillMaxWidth().height(172.dp).semantics { contentDescription = description }
+        modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(10.dp)).semantics { contentDescription = description }
             .pointerInput(tuning, left, first, count, ready, solo, chord, technique) {
                 if (!ready) return@pointerInput
                 fun cell(position: Offset): Pair<Int, Int> {
@@ -345,7 +428,16 @@ internal fun Fretboard(
     ) {
         val cellWidth = size.width / count
         val spacing = size.height / tuning.notes.size
-        drawRect(Brush.verticalGradient(listOf(color, Color(0xFF211815))))
+        drawRect(Brush.verticalGradient(listOf(color, Color(0xFF26221C), color.copy(alpha = .78f))))
+        for (column in 0 until count) {
+            val fret = first + if (left) count - 1 - column else column
+            val x = (column + .5f) * cellWidth
+            if (fret in listOf(3, 5, 7, 9, 12, 15, 17, 19, 21, 24)) {
+                val double = fret % 12 == 0
+                drawCircle(Color(0x55F1DFBA), 4.dp.toPx(), Offset(x, size.height * if (double) .32f else .5f))
+                if (double) drawCircle(Color(0x55F1DFBA), 4.dp.toPx(), Offset(x, size.height * .68f))
+            }
+        }
         for (column in 1 until count) {
             val x = column * cellWidth
             drawLine(Color(0xFF9F8B78), Offset(x, 0f), Offset(x, size.height), 2.dp.toPx())
@@ -380,7 +472,8 @@ private fun ScalePanel(tuning: Tuning, left: Boolean, ready: Boolean, instrument
             Spacer(Modifier.width(8.dp))
             Choice(Scales[index].name, Scales.map { it.name }) { index = it }
         }
-        Text(pitches.joinToString(" · ") { PitchNames[it] })
+        Text(pitches.joinToString(" · ") { PitchNames[it] }, Modifier.padding(bottom = 6.dp),
+            color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleMedium)
         PlayPanel(tuning, left, ready, pitches, instrument)
     }
 }
@@ -409,30 +502,35 @@ private fun ChordPanel(tuning: Tuning, model: GuitarModel, ready: Boolean, instr
             voicings(if (instrument == Instrument.TWELVE) Standard else tuning, root, type, instrument.frets)
         }
     }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-        OutlinedTextField(search, { search = it }, label = { Text(stringResource(R.string.search_chords)) }, singleLine = true)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(favoriteOnly, { favoriteOnly = !favoriteOnly }, label = { Text(stringResource(R.string.favorites)) })
-            val favorite = (root to model.chordType) in favorites
-            TextButton(onClick = {
-                val quality = model.chordType
-                scope.launch {
-                    favorites = withContext(Dispatchers.IO) {
-                        if (favorite) database.player().removeFavorite(root, quality)
-                        else database.player().addFavorite(PlayerDatabase.Favorite(root, quality))
-                        refreshFavorites()
+    val filters: @Composable () -> Unit = {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            OutlinedTextField(search, { search = it }, modifier = Modifier.fillMaxWidth(),
+                label = { Text(stringResource(R.string.search_chords)) }, singleLine = true)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(favoriteOnly, { favoriteOnly = !favoriteOnly }, label = { Text(stringResource(R.string.favorites)) })
+                val favorite = (root to model.chordType) in favorites
+                TextButton(onClick = {
+                    val quality = model.chordType
+                    scope.launch {
+                        favorites = withContext(Dispatchers.IO) {
+                            if (favorite) database.player().removeFavorite(root, quality)
+                            else database.player().addFavorite(PlayerDatabase.Favorite(root, quality))
+                            refreshFavorites()
+                        }
                     }
-                }
-            }) { Text(stringResource(if (favorite) R.string.remove_favorite else R.string.add_favorite)) }
-        }
-        if (options.isNotEmpty()) {
-            Choice(label, options.map { it.third }) {
-                val (root, type) = options[it]
-                model.chordRoot = root
-                model.chordType = type
-                model.shapeIndex = 0
+                }) { Text(stringResource(if (favorite) R.string.remove_favorite else R.string.add_favorite)) }
             }
-        } else Text(stringResource(R.string.no_chords))
+            if (options.isNotEmpty()) {
+                Choice(label, options.map { it.third }) {
+                    val (root, type) = options[it]
+                    model.chordRoot = root
+                    model.chordType = type
+                    model.shapeIndex = 0
+                }
+            } else Text(stringResource(R.string.no_chords))
+        }
+    }
+    val diagram: @Composable () -> Unit = {
         val results = shapes
         if (results == null) {
             CircularProgressIndicator()
@@ -442,35 +540,58 @@ private fun ChordPanel(tuning: Tuning, model: GuitarModel, ready: Boolean, instr
             val index = model.shapeIndex.coerceIn(results.indices)
             val shape = results[index]
             val frets = if (instrument == Instrument.TWELVE) shape.frets.flatMap { listOf(it, it) } else shape.frets
-            ChordDiagram(shape, left)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                shape.frets.forEachIndexed { string, fret ->
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(pitchLabel((if (instrument == Instrument.TWELVE) Standard else tuning).notes[string]))
-                        Text(when {
-                            fret < 0 -> stringResource(R.string.muted)
-                            fret == 0 -> "0"
-                            else -> stringResource(R.string.fretted, fret, shape.fingers[string])
-                        }, style = MaterialTheme.typography.titleLarge)
+            StudioCard {
+                Text(label, style = MaterialTheme.typography.headlineSmall)
+                ChordDiagram(shape, left)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    shape.frets.forEachIndexed { string, fret ->
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(pitchLabel((if (instrument == Instrument.TWELVE) Standard else tuning).notes[string]))
+                            Text(when {
+                                fret < 0 -> stringResource(R.string.muted)
+                                fret == 0 -> "0"
+                                else -> stringResource(R.string.fretted, fret, shape.fingers[string])
+                            }, style = MaterialTheme.typography.titleLarge)
+                        }
                     }
                 }
+                Row(
+                    Modifier.horizontalScroll(rememberScrollState()),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TextButton({ model.shapeIndex = index - 1 }, enabled = index > 0) { Text(stringResource(R.string.previous)) }
+                    Text(stringResource(R.string.shape_index, index + 1, results.size))
+                    TextButton({ model.shapeIndex = index + 1 }, enabled = index < results.lastIndex) { Text(stringResource(R.string.next)) }
+                }
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(enabled = ready, onClick = {
+                        frets.forEachIndexed { string, fret ->
+                            if (fret >= 0) GuitarNotes.pluck(string, tuning.notes[string] + fret, 0.75f)
+                        }
+                    }) { Text(stringResource(R.string.play_chord)) }
+                    OutlinedButton(onClick = {
+                        model.selectedShape = frets
+                        model.playMode = 2
+                        model.screen = 0
+                    }) { Text(stringResource(R.string.use_chord)) }
+                }
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton({ model.shapeIndex = index - 1 }, enabled = index > 0) { Text(stringResource(R.string.previous)) }
-                Text(stringResource(R.string.shape_index, index + 1, results.size))
-                TextButton({ model.shapeIndex = index + 1 }, enabled = index < results.lastIndex) { Text(stringResource(R.string.next)) }
-            }
-            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(enabled = ready, onClick = {
-                    frets.forEachIndexed { string, fret ->
-                        if (fret >= 0) GuitarNotes.pluck(string, tuning.notes[string] + fret, 0.75f)
-                    }
-                }) { Text(stringResource(R.string.play_chord)) }
-                OutlinedButton(onClick = {
-                    model.selectedShape = frets
-                    model.playMode = 2
-                    model.screen = 0
-                }) { Text(stringResource(R.string.use_chord)) }
+        }
+    }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val wide = maxWidth >= 520.dp
+        Column(
+            Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            if (wide) {
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Box(Modifier.weight(0.82f)) { filters() }
+                    Box(Modifier.weight(1.18f)) { diagram() }
+                }
+            } else {
+                filters()
+                diagram()
             }
         }
     }

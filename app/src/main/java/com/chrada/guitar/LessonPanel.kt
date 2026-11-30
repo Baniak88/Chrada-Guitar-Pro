@@ -101,14 +101,19 @@ internal fun LessonPanel(audioReady: Boolean, left: Boolean) {
             tempo = Lessons[it].tempo
             result = null
         }
-        Text(if (polish) lesson.instructionPl else lesson.instruction)
+        StudioCard {
+            Text(if (polish) lesson.instructionPl else lesson.instruction,
+                style = MaterialTheme.typography.bodyLarge)
+        }
         val exerciseNames = lesson.exercises.indices.map { stringResource(R.string.exercise, it + 1) }
         Choice(exerciseNames[exercise], exerciseNames, mode == 0) { exercise = it; result = null }
-        Text(lessonTab(phrase), Modifier.horizontalScroll(rememberScrollState()), fontFamily = FontFamily.Monospace)
+        StudioCard {
+            Text(lessonTab(phrase), Modifier.horizontalScroll(rememberScrollState()), fontFamily = FontFamily.Monospace)
+        }
         Text(stringResource(R.string.tempo, tempo))
         Slider(tempo.toFloat(), { tempo = it.roundToInt() }, valueRange = 40f..160f, enabled = mode == 0)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(onClick = { mode = if (mode == 1) 0 else 1 }, enabled = audioReady && mode != 2) {
+            OutlinedButton(onClick = { mode = if (mode == 1) 0 else 1 }, enabled = audioReady && mode != 2) {
                 Text(stringResource(if (mode == 1) R.string.stop else R.string.listen))
             }
             Button(onClick = {

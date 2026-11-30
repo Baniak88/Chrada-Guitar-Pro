@@ -16,6 +16,9 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -123,47 +126,58 @@ internal fun BackingPanel(audioReady: Boolean, player: BackingPlayer) {
         tracks = withContext(Dispatchers.IO) { runCatching { readBackingCatalog(assets) }.getOrNull() }
         failed = tracks == null
     }
-    Column(Modifier.fillMaxSize().padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val keys = listOf(stringResource(R.string.all_keys)) + PitchNames
-            Choice(keys[key], keys) { key = it }
-            val speeds = listOf(R.string.all_tempos, R.string.slow_tempos, R.string.mid_tempos, R.string.fast_tempos)
-                .map { stringResource(it) }
-            Choice(speeds[pace], speeds) { pace = it }
+    val choices = tracks?.filter { track ->
+        (key == 0 || PitchNames[key - 1] == track.key) && when (pace) {
+            1 -> track.bpm < 90
+            2 -> track.bpm in 90..119
+            3 -> track.bpm >= 120
+            else -> true
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.backing_volume, (player.volume * 100).roundToInt()))
-                Slider(player.volume, player::changeVolume)
-            }
-            Column {
-                Text(stringResource(R.string.loop))
-                Switch(player.looping, player::setLoop)
+    }
+    LazyColumn(
+        Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        item {
+            StudioCard {
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val keys = listOf(stringResource(R.string.all_keys)) + PitchNames
+                    Choice(keys[key], keys) { key = it }
+                    val speeds = listOf(R.string.all_tempos, R.string.slow_tempos, R.string.mid_tempos, R.string.fast_tempos)
+                        .map { stringResource(it) }
+                    Choice(speeds[pace], speeds) { pace = it }
+                }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.backing_volume, (player.volume * 100).roundToInt()))
+                        Slider(player.volume, player::changeVolume)
+                    }
+                    Column {
+                        val loopLabel = stringResource(R.string.loop)
+                        Text(loopLabel)
+                        Switch(player.looping, player::setLoop, Modifier.semantics { contentDescription = loopLabel })
+                    }
+                }
+                player.current?.let { active ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(active.label(polish), Modifier.weight(1f).padding(end = 12.dp),
+                            style = MaterialTheme.typography.titleMedium)
+                        TextButton(player::stop) { Text(stringResource(R.string.stop)) }
+                    }
+                    if (player.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+                }
+                if (failed || player.error) Text(stringResource(R.string.backing_error), color = MaterialTheme.colorScheme.error)
             }
         }
-        val active = player.current
-        if (active != null) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(active.label(polish), Modifier.weight(1f).padding(end = 12.dp))
-                TextButton(player::stop) { Text(stringResource(R.string.stop)) }
-            }
-            if (player.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
-        }
-        if (failed || player.error) Text(stringResource(R.string.backing_error), color = MaterialTheme.colorScheme.error)
-        val choices = tracks?.filter { track ->
-            (key == 0 || PitchNames[key - 1] == track.key) && when (pace) {
-                1 -> track.bpm < 90
-                2 -> track.bpm in 90..119
-                3 -> track.bpm >= 120
-                else -> true
-            }
-        }
-        if (choices == null && !failed) LinearProgressIndicator(Modifier.fillMaxWidth())
-        if (choices?.isEmpty() == true) Text(stringResource(R.string.no_tracks))
-        if (choices != null) LazyColumn {
+        if (choices == null && !failed) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
+        if (choices?.isEmpty() == true) item { Text(stringResource(R.string.no_tracks)) }
+        if (choices != null) {
             items(choices, key = Track::file) { track ->
                 ListItem(
                     headlineContent = { Text(track.label(polish)) },
+                    modifier = Modifier.clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)),
+                    colors = ListItemDefaults.colors(containerColor = if (track == player.current)
+                        MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface),
                     supportingContent = {
                         val mode = if (polish) when (track.mode) {
                             "major" -> "dur"
@@ -182,7 +196,6 @@ internal fun BackingPanel(audioReady: Boolean, player: BackingPlayer) {
                         }
                     }
                 )
-                HorizontalDivider()
             }
         }
     }

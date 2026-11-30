@@ -1,10 +1,15 @@
 package com.chrada.guitar
 
+import android.content.pm.ActivityInfo
+import android.content.res.Configuration
+import android.graphics.Bitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.*
+import org.junit.Assume.assumeTrue
+import java.io.File
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -19,13 +24,67 @@ class AppSmokeTest {
         rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).performTouchInput {
             swipe(centerLeft + androidx.compose.ui.geometry.Offset(20f, 4f), centerRight)
         }
-        rule.onNodeWithText(strings.getString(R.string.chords)).performClick()
+        rule.onNode(hasText(strings.getString(R.string.chords)) and hasClickAction()).performClick()
         rule.onNodeWithText(strings.getString(R.string.search_chords)).assertIsDisplayed()
         rule.waitUntil(5_000) {
             rule.onAllNodesWithText(strings.getString(R.string.use_chord)).fetchSemanticsNodes().isNotEmpty()
         }
         rule.onNodeWithText(strings.getString(R.string.use_chord)).performScrollTo().performClick()
         rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertExists()
+    }
+
+    @Test fun instrumentSetupOpensAndReturnsToPlayableFretboard() {
+        val strings = rule.activity.resources
+        val setup = strings.getString(R.string.instrument_setup)
+        rule.onNode(hasText(setup) and hasClickAction()).performClick()
+        val leftHand = rule.onNodeWithContentDescription(strings.getString(R.string.left_handed))
+        leftHand.assertIsDisplayed()
+        leftHand.performClick()
+        leftHand.performClick()
+        rule.onNodeWithText(strings.getString(R.string.done)).performClick()
+        rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertIsDisplayed()
+    }
+
+    @Test fun captureStudioScreens() {
+        assumeTrue(InstrumentationRegistry.getArguments().getString("captureScreens") == "true")
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val output = File(instrumentation.targetContext.filesDir, "ui-screens").apply { mkdirs() }
+        fun capture(name: String) {
+            rule.waitForIdle()
+            val screenshot = checkNotNull(instrumentation.uiAutomation.takeScreenshot())
+            try {
+                File(output, "$name.png").outputStream().use {
+                    check(screenshot.compress(Bitmap.CompressFormat.PNG, 100, it))
+                }
+            } finally {
+                screenshot.recycle()
+            }
+        }
+        capture("01-play-portrait")
+        rule.activityRule.scenario.onActivity { it.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE }
+        rule.waitUntil(10_000) { rule.activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE }
+        rule.onNodeWithContentDescription(rule.activity.getString(R.string.fretboard)).assertIsDisplayed()
+        capture("02-play-landscape")
+
+        val destinations = listOf(
+            R.string.chords to "03-chords",
+            R.string.scales to "04-scales",
+            R.string.learn to "05-learn",
+            R.string.backing to "06-backing",
+            R.string.effects to "07-effects",
+            R.string.tools to "08-tools",
+        )
+        for ((id, name) in destinations) {
+            rule.onNode(hasText(rule.activity.getString(id)) and hasClickAction()).performScrollTo().performClick()
+            if (id == R.string.chords) {
+                rule.waitUntil(5_000) {
+                    rule.onAllNodesWithText(rule.activity.getString(R.string.use_chord)).fetchSemanticsNodes().isNotEmpty()
+                }
+            } else if (id == R.string.backing) {
+                rule.waitUntil(5_000) { rule.onAllNodesWithText(rule.activity.getString(R.string.play)).fetchSemanticsNodes().size > 1 }
+            }
+            capture(name)
+        }
     }
 
     @Test fun bundledAudioCanBeReadByAndroidAndRenderedNatively() {
