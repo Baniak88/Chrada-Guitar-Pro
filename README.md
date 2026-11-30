@@ -15,13 +15,16 @@ Each successful push build also replaces the `debug-latest` pre-release on the r
 
 ## Use
 
-Portrait layouts use a bottom navigation bar and landscape layouts use a side rail, each with five sections: **Play**, **Chords**, **Learn**, **Backing**, and **More**. **More** opens Scales, Effects, Tools, and instrument settings. Android's Back gesture returns to the previous level. While a backing track plays, a mini player with a Stop button stays above every screen.
+**Play** opens a full-screen stage. In landscape the system bars hide; swipe from an edge to show them. The toolbar opens the menu, instrument and tuning, the chord library, backing tracks, recording, effects, and play options. The strip under the toolbar is a miniature neck: tap or drag it to move the visible window, and use − and + to show more or fewer frets. Free, Solo, and Chord modes are next to the toolbar. In Chord mode a column of chord buttons appears beside the fretboard: tap a chord and swipe across the strings to strum it, long-press to remove it, and use + to add one. Plucked strings vibrate on screen.
 
-- **Play** has three modes (Free, Solo, Chord) and one-tap technique chips. The chip in the header changes the instrument, tuning, or handedness. Swipe across strings to strum. The arrows beside the fretboard move along the neck and the − and + buttons change how many frets are visible. Enable individual note buttons for screen reader use.
+**Play options** set the capo (0 to 12), note names on the fretboard, let ring (notes keep sounding after you lift a finger), vibration on touch, left-handed mode, note buttons for screen readers, and the app language (System, English, or Polski). Android 13 and newer also list the app's languages in system settings.
+
+The other sections use a bottom navigation bar in portrait and a side rail in landscape: **Play**, **Chords**, **Learn**, **Backing**, and **More**. **More** opens Scales, Effects, Tools, instrument settings, and play options. Android's Back gesture returns to the previous level. While a backing track plays, a mini player with a Stop button appears above every screen.
+
 - **Chords** selects a root and chord type from chips or by search. Each chord shows a diagram, alternate shapes, playback, a favorite star, and **Strum on fretboard**. **Scales** highlights the chosen scale on the same fretboard.
 - **Learn** provides original lessons in both languages with tab, a count-in, variable tempo, note and timing feedback, and saved scores.
 - **Backing** provides offline arrangements filtered by key and tempo chips, with volume and loop controls.
-- **Effects** provides an adjustable guitar signal chain, presets, and global bypass.
+- **Effects** is a pedalboard of 20 effects, each with an on/off switch and an amount slider: overdrive, distortion, fuzz, compressor, EQ, noise gate, chorus, flanger, phaser, tremolo, delay, reverb, auto wah, amp, cabinet, octave up, ring modulator, bitcrusher, pitch vibrato, and tone. It also has 60 presets, global bypass, and a control that turns every effect off.
 - **Tools** shows one tool at a time: microphone tuner, metronome, session recording with WAV and MIDI export, six-line ASCII tab import, and Android MIDI ports. The tuner requests microphone access when started. Recordings capture virtual guitar note events and effects settings. Keep exported takes through Android's document picker.
 
 ## Verification

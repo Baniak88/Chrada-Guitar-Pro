@@ -15,13 +15,14 @@ Each stage must compile and include tests. Keep checkboxes truthful; update READ
 
 - [x] Android application and Gradle wrapper configured with Android 16 target, Android 8 minimum, three ABIs, Compose, NDK, and Oboe. GitHub Actions builds and publishes a debug APK and SHA-256 when its build job succeeds.
 - [x] Original 100-track backing catalog, independent volume, filters, looping, and manifest/hash verification.
-- [x] 15 DSP effects and 50 distinct presets with adjustable amounts and bypass. Host tests detect finite, changed output for each effect at 44.1, 48, and 96 kHz.
+- [x] 20 DSP effects (the 15 required plus octave up, ring modulator, bitcrusher, pitch vibrato, and tone) and 60 distinct presets with adjustable amounts and bypass. Host tests detect finite, changed output for each effect at 44.1, 48, and 96 kHz.
 - [x] 23 named tunings and 32 scales. JVM tests check 51,672 distinct E-standard chord shapes for valid pitch classes, no more than four stopped strings, and bounded fret span. Guitarist review of muting and fingering comfort remains open.
 - [x] Tuner and metronome, virtual note-event recording and replay, WAV and MIDI export, bounded six-line ASCII tab import, and Android MIDI input/output UI. JVM tests cover pitch estimation, file structure, tab parsing, and MIDI parsing.
 - [x] 20 original bilingual lessons and 40 unique scored exercises with tab, tempo, count-in, feedback, and Room progress.
 
 - [x] Refresh the portrait and landscape layouts with a fretboard-first Play screen, consolidated instrument setup, a two-column chord browser on wide screens, grouped controls on the practice and utility screens, and a persistent Stop control during backing playback.
 - [x] Simplify navigation to five sections (bottom bar in portrait, side rail in landscape) with Scales, Effects, Tools and instrument settings under More and Back support. Replace drop-downs and sliders on Play with segmented modes, technique chips, side arrows and zoom buttons; chord selection uses root/type chips; tools show one at a time; a mini player with Stop appears on every screen during backing playback.
+- [x] Full-screen stage for Play with an original realistic fretboard, a draggable neck overview, an editable chord panel, and play options: capo, note names, let ring, haptics, note buttons, and an in-app language switch (System, English, Polski).
 
 ## Remaining release work
 
