@@ -101,7 +101,6 @@
     <string name="setup_hint">Rodzaj gitary, strój i tryb dla leworęcznych</string>
     <string name="zoom_in">Pokaż mniej progów</string>
     <string name="zoom_title">Wybierz poziom powiększenia</string>
-    <string name="visible_frets">Widoczne progi: %1$d</string>
     <string name="whole_neck">Cały gryf</string>
     <string name="zoom_close">Zbliżenie</string>
     <string name="ok">OK</string>
