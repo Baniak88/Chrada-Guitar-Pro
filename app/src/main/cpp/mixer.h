@@ -66,13 +66,22 @@ public:
                 if (voice.gain < 0.0001f) continue;
                 if (voice.sample != nullptr) {
                     const auto position = static_cast<size_t>(voice.phase);
-                    if (position + 1 >= voice.sample->pcm.size()) {
+                    const auto& pcm = voice.sample->pcm;
+                    if (position + 2 >= pcm.size()) {
                         voice.gain = 0;
                         continue;
                     }
-                    const float fraction = voice.phase - position;
-                    const float first = voice.sample->pcm[position];
-                    float signal = (first + fraction * (voice.sample->pcm[position + 1] - first)) / 32768.0f;
+                    // 4-point Hermite interpolation: far less high-frequency imaging and dulling than
+                    // linear interpolation when samples are pitched across the neck.
+                    const float t = voice.phase - position;
+                    const float y0 = position > 0 ? pcm[position - 1] : pcm[position];
+                    const float y1 = pcm[position];
+                    const float y2 = pcm[position + 1];
+                    const float y3 = pcm[position + 2];
+                    const float c1 = 0.5f * (y2 - y0);
+                    const float c2 = y0 - 2.5f * y1 + 2 * y2 - 0.5f * y3;
+                    const float c3 = 0.5f * (y3 - y0) + 1.5f * (y1 - y2);
+                    float signal = (((c3 * t + c2) * t + c1) * t + y1) / 32768.0f;
                     if (voice.technique == Technique::Mute) {
                         voice.filtered += (signal - voice.filtered) * (5900.0f / sampleRate);
                         signal = voice.filtered;
@@ -102,7 +111,7 @@ public:
                 if (voice.phase >= circle) voice.phase -= circle;
                 voice.gain *= voice.decay;
             }
-            output[i] = std::clamp(effects.process(sample, sampleRate) + percussion, -1.0f, 1.0f);
+            output[i] = limit(effects.process(sample, sampleRate) + percussion);
         }
     }
 
@@ -132,6 +141,15 @@ private:
     std::atomic<unsigned> read{0};
     std::atomic<unsigned> write{0};
     std::atomic<bool> panic{false};
+
+    /** Transparent below 0.8, then a smooth knee that approaches but never exceeds full scale (no hard clipping). */
+    static float limit(float x) {
+        const float magnitude = std::abs(x);
+        if (magnitude <= 0.8f) return x;
+        const float over = (magnitude - 0.8f) / 0.2f;
+        const float shaped = 0.8f + 0.2f * over / (1 + over);
+        return x < 0 ? -shaped : shaped;
+    }
 
     static float releaseDecay(int rate) {
         return std::exp(-45.0f / static_cast<float>(rate));

@@ -449,14 +449,9 @@ private fun PlayPanel(
     val techniques = listOf(R.string.pick, R.string.palm_mute, R.string.slide,
         R.string.legato, R.string.bend, R.string.vibrato).map { stringResource(it) }
     val zoom: @Composable () -> Unit = {
-        Row {
-            IconButton({
-                visible = (visible + 1).coerceAtMost(12)
-                first = first.coerceAtMost(fretLimit - visible)
-            }, enabled = visible < 12) { Icon(StudioIcons.Minus, stringResource(R.string.zoom_out)) }
-            IconButton({ visible = (visible - 1).coerceAtLeast(4) }, enabled = visible > 4) {
-                Icon(StudioIcons.Plus, stringResource(R.string.zoom_in))
-            }
+        ZoomControls(visible.coerceAtMost(fretLimit), fretLimit) {
+            visible = it.coerceIn(MinZoom, fretLimit)
+            first = first.coerceIn(0, fretLimit - visible)
         }
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -853,7 +848,7 @@ internal fun Fretboard(
             if (realistic && fret > 0) {
                 labelPaint.color = if (maple) android.graphics.Color.argb(190, 40, 28, 16)
                     else android.graphics.Color.argb(150, 245, 232, 210)
-                labelPaint.textSize = minOf(spacing * .42f, 15.dp.toPx())
+                labelPaint.textSize = minOf(spacing * .42f, 15.dp.toPx(), cellWidth * .55f)
                 drawContext.canvas.nativeCanvas.drawText(fret.toString(), x, spacing * .9f + labelPaint.textSize / 3, labelPaint)
             }
         }
@@ -934,7 +929,7 @@ internal fun Fretboard(
                     drawCircle(Brush.radialGradient(listOf(lighten(marker, .35f), marker), center, r), r, center)
                 }
                 if (noteNames && (marker != null || chord == null)) {
-                    labelPaint.textSize = minOf(spacing * .36f, 12.dp.toPx())
+                    labelPaint.textSize = minOf(spacing * .36f, 12.dp.toPx(), radius * 1.15f)
                     labelPaint.color = if (marker != null) android.graphics.Color.rgb(40, 24, 8)
                         else android.graphics.Color.argb(200, 255, 248, 235)
                     if (marker == null) {

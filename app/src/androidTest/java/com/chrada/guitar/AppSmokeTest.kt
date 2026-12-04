@@ -84,6 +84,31 @@ class AppSmokeTest {
         rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertIsDisplayed()
     }
 
+    /** Opens the zoom dialog, moves the slider and confirms; [beforeConfirm] runs while the dialog is shown. */
+    private fun setZoom(frets: Float, beforeConfirm: () -> Unit = {}) {
+        rule.onNodeWithTag("zoom").performClick()
+        rule.onNodeWithText(rule.activity.getString(R.string.zoom_title)).assertIsDisplayed()
+        rule.onNodeWithTag("zoom-slider").performSemanticsAction(SemanticsActions.SetProgress) { it(frets) }
+        rule.waitForIdle()
+        beforeConfirm()
+        rule.onNodeWithTag("zoom-ok").performClick()
+        rule.waitForIdle()
+    }
+
+    @Test fun zoomDialogShowsWholeNeckAndRestores() {
+        val strings = rule.activity.resources
+        setZoom(MaxZoom.toFloat())
+        rule.onNodeWithTag("zoom").assertTextContains("∞", substring = true)
+        rule.onNodeWithContentDescription(strings.getString(R.string.zoom_out)).assertIsNotEnabled()
+        setZoom(5f)
+        rule.onNodeWithTag("zoom").assertTextContains("5", substring = true)
+        rule.onNodeWithContentDescription(strings.getString(R.string.zoom_in)).performClick()
+        rule.onNodeWithTag("zoom").assertTextContains("4", substring = true)
+        rule.onNodeWithContentDescription(strings.getString(R.string.zoom_in)).assertIsNotEnabled()
+        setZoom(7f)
+        rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertIsDisplayed()
+    }
+
     @Test fun instrumentSetupOpensAndReturnsToPlayableFretboard() {
         val strings = rule.activity.resources
         rule.onNodeWithTag("setup").performClick()
@@ -124,6 +149,11 @@ class AppSmokeTest {
         rule.waitUntil(10_000) { rule.activity.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE }
         rule.onNodeWithContentDescription(rule.activity.getString(R.string.fretboard)).assertIsDisplayed()
         capture("02-play-landscape")
+        setZoom(MaxZoom.toFloat()) { capture("02a-zoom-dialog") }
+        rule.onNodeWithTag("zoom").assertTextContains("∞", substring = true)
+        Thread.sleep(500)
+        capture("02b-whole-neck-landscape")
+        setZoom(7f)
         rule.onNode(hasText(rule.activity.getString(R.string.chord_mode)) and hasClickAction())
             .performSemanticsAction(SemanticsActions.OnClick)
         rule.waitUntil(10_000) {

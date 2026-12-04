@@ -23,6 +23,8 @@ Each stage must compile and include tests. Keep checkboxes truthful; update READ
 - [x] Refresh the portrait and landscape layouts with a fretboard-first Play screen, consolidated instrument setup, a two-column chord browser on wide screens, grouped controls on the practice and utility screens, and a persistent Stop control during backing playback.
 - [x] Simplify navigation to five sections (bottom bar in portrait, side rail in landscape) with Scales, Effects, Tools and instrument settings under More and Back support. Replace drop-downs and sliders on Play with segmented modes, technique chips, side arrows and zoom buttons; chord selection uses root/type chips; tools show one at a time; a mini player with Stop appears on every screen during backing playback.
 - [x] Full-screen stage for Play with an original realistic fretboard, a draggable neck overview, an editable chord panel, and play options: capo, note names, let ring, haptics, note buttons, and an in-app language switch (System, English, Polski).
+- [x] Zoom: −/+ buttons and a "Choose zoom level" slider dialog show from 4 frets up to the whole neck on Play and Scales. The zoom on Play is remembered.
+- [x] Effects sound quality: 4x oversampled drive stages with biquad tone shaping, a Freeverb-style reverb, damped delay repeats, parameter smoothing, Hermite sample interpolation, and a soft output limiter. In the native test signal, distortion aliasing fell from about −31 dB to −82 dB.
 
 ## Remaining release work
 
@@ -31,7 +33,7 @@ Each stage must compile and include tests. Keep checkboxes truthful; update READ
 - [ ] Verify guitar articulation and playing feel by instrument. The app applies sample-based palm mute, slide, hammer-on and pull-off, a preset whole-step bend, and vibrato. Velocity-zone and sample coverage differ by bank.
 - [ ] Finish localization of music terminology and device accessibility checks. The core content is already bundled for offline use.
 - [ ] Validate microphone tuning on instruments, USB/Bluetooth MIDI with peripherals, audio focus and route changes, touch-to-audio latency, dropouts under load, background/foreground, rotation, and memory pressure on physical devices. The cloud executor has no physical Android device or KVM.
-- [x] Release build type, version 1.2, and a tag-triggered release workflow that signs from repository secrets or drafts an unsigned APK. Version 1.2 is signed with the project release key outside the repository.
+- [x] Release build type, version 1.3, and a tag-triggered release workflow that signs from repository secrets or drafts an unsigned APK. Versions 1.2 and later are signed with the project release key, which is kept outside the repository.
 - [ ] Store distribution after physical-device and content gates pass.
 
 ## Verification notes

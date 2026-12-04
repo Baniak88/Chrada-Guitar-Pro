@@ -67,6 +67,9 @@ internal class PlayOptions(private val preferences: SharedPreferences) {
         private set
     var chords by mutableStateOf(decodeChords(preferences.getString("chord_set", null)))
         private set
+    /** Number of fret cells shown on the stage; the instrument's own fret count caps it when drawn. */
+    var zoom by mutableIntStateOf(preferences.getInt("zoom", 7).coerceIn(MinZoom, MaxZoom))
+        private set
     val language: String get() = preferences.getString("language", "") ?: ""
 
     fun changeCapo(value: Int) { capo = value.coerceIn(0, 12); preferences.edit().putInt("capo", capo).apply() }
@@ -74,6 +77,7 @@ internal class PlayOptions(private val preferences: SharedPreferences) {
     fun changeLetRing(value: Boolean) { letRing = value; preferences.edit().putBoolean("let_ring", value).apply() }
     fun changeHaptics(value: Boolean) { haptics = value; preferences.edit().putBoolean("haptics", value).apply() }
     fun changeNoteButtons(value: Boolean) { noteButtons = value; preferences.edit().putBoolean("note_buttons", value).apply() }
+    fun changeZoom(value: Int) { zoom = value.coerceIn(MinZoom, MaxZoom); preferences.edit().putInt("zoom", zoom).apply() }
     fun changeLanguage(tag: String) { preferences.edit().putString("language", tag).commit() }
     fun addChord(chord: Pair<Int, Int>) { if (chord !in chords) saveChords(chords + chord) }
     fun removeChord(chord: Pair<Int, Int>) { saveChords(chords - chord) }
@@ -82,6 +86,59 @@ internal class PlayOptions(private val preferences: SharedPreferences) {
         chords = value
         preferences.edit().putString("chord_set", encodeChords(value)).apply()
     }
+}
+
+internal const val MinZoom = 4
+/** Fret cells of the longest neck (open string plus 24 frets). */
+internal const val MaxZoom = 25
+
+/** −/+ buttons around a button that shows the visible fret count and opens the zoom slider dialog. */
+@Composable
+internal fun ZoomControls(visible: Int, limit: Int, change: (Int) -> Unit) {
+    var dialog by remember { mutableStateOf(false) }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        IconButton({ change(visible + 1) }, enabled = visible < limit) {
+            Icon(StudioIcons.Minus, stringResource(R.string.zoom_out))
+        }
+        TextButton({ dialog = true }, Modifier.testTag("zoom"), contentPadding = PaddingValues(horizontal = 6.dp)) {
+            Icon(StudioIcons.Zoom, stringResource(R.string.zoom_title), Modifier.size(20.dp))
+            Spacer(Modifier.width(3.dp))
+            Text(if (visible >= limit) "∞" else visible.toString(), fontWeight = FontWeight.Bold)
+        }
+        IconButton({ change(visible - 1) }, enabled = visible > MinZoom) {
+            Icon(StudioIcons.Plus, stringResource(R.string.zoom_in))
+        }
+    }
+    if (dialog) ZoomDialog(visible, limit, change) { dialog = false }
+}
+
+/** "Choose zoom level": a slider from four frets up to the whole neck. */
+@Composable
+internal fun ZoomDialog(visible: Int, limit: Int, change: (Int) -> Unit, close: () -> Unit) {
+    var value by remember { mutableFloatStateOf(visible.coerceIn(MinZoom, limit).toFloat()) }
+    val frets = value.roundToInt()
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text(stringResource(R.string.zoom_title)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    if (frets >= limit) stringResource(R.string.whole_neck) else stringResource(R.string.visible_frets, frets),
+                    style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary,
+                )
+                Slider(value, { value = it }, Modifier.testTag("zoom-slider"),
+                    valueRange = MinZoom.toFloat()..limit.toFloat(), steps = (limit - MinZoom - 1).coerceAtLeast(0))
+                Row(Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.zoom_close), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                    Text(stringResource(R.string.whole_neck), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        },
+        confirmButton = { TextButton({ change(frets); close() }, Modifier.testTag("zoom-ok")) { Text(stringResource(R.string.ok)) } },
+        dismissButton = { TextButton(close) { Text(stringResource(R.string.cancel)) } },
+    )
 }
 
 /** The default chord panel: the open-position chords most songs start with. */
@@ -125,10 +182,9 @@ internal fun StageScreen(
     val context = LocalContext.current
     val playTuning = remember(tuning, options.capo) { Tuning(tuning.name, tuning.notes.map { it + options.capo }) }
     var first by remember { mutableIntStateOf(0) }
-    var zoom by remember { mutableIntStateOf(7) }
     var technique by remember { mutableIntStateOf(0) }
     val fretLimit = instrument.frets + 1
-    val visible = zoom.coerceIn(4, minOf(13, fretLimit))
+    val visible = options.zoom.coerceIn(MinZoom, fretLimit)
     val start = first.coerceIn(0, fretLimit - visible)
     val chordMode = model.playMode == 2
     val chord = model.selectedShape.takeIf { chordMode }
@@ -209,12 +265,10 @@ internal fun StageScreen(
                 NeckOverview(instrument.frets, start, visible, left, Modifier.weight(1f).fillMaxHeight().padding(vertical = 6.dp)) {
                     first = it.coerceIn(0, fretLimit - visible)
                 }
-                IconButton({
-                    zoom = (visible + 1).coerceAtMost(minOf(13, fretLimit))
-                    first = first.coerceAtMost(fretLimit - zoom)
-                }, enabled = visible < minOf(13, fretLimit)) { Icon(StudioIcons.Minus, stringResource(R.string.zoom_out)) }
-                IconButton({ zoom = (visible - 1).coerceAtLeast(4) }, enabled = visible > 4) {
-                    Icon(StudioIcons.Plus, stringResource(R.string.zoom_in))
+                ZoomControls(visible, fretLimit) {
+                    val zoom = it.coerceIn(MinZoom, fretLimit)
+                    options.changeZoom(zoom)
+                    first = first.coerceIn(0, fretLimit - zoom)
                 }
             }
             Row(Modifier.weight(1f).fillMaxWidth().padding(start = 6.dp, end = 6.dp, bottom = 6.dp)) {

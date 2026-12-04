@@ -100,6 +100,11 @@
     <string name="tools_hint">Tuner, metronome, recording, tab import, MIDI</string>
     <string name="setup_hint">Guitar type, tuning and left-handed mode</string>
     <string name="zoom_in">Show fewer frets</string>
+    <string name="zoom_title">Choose zoom level</string>
+    <string name="visible_frets">Visible frets: %1$d</string>
+    <string name="whole_neck">Whole neck</string>
+    <string name="zoom_close">Close-up</string>
+    <string name="ok">OK</string>
     <string name="zoom_out">Show more frets</string>
     <string name="move_lower">Move toward the nut</string>
     <string name="move_higher">Move up the neck</string>
