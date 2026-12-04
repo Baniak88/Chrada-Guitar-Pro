@@ -109,6 +109,20 @@ class AppSmokeTest {
         rule.onNodeWithContentDescription(strings.getString(R.string.fretboard)).assertIsDisplayed()
     }
 
+    @Test fun effectSwitchReachesTheAudioEngine() {
+        go(SCREEN_EFFECTS)
+        val polish = rule.activity.resources.configuration.locales[0].language == "pl"
+        val name = if (polish) Effect.DISTORTION.pl else Effect.DISTORTION.en
+        rule.onNodeWithContentDescription(name).performScrollTo().performClick()
+        rule.waitForIdle()
+        assertEquals(0.5f, GuitarEffects.levels[Effect.DISTORTION.ordinal])
+        assertEquals(0.5f, NativeAudio.effectLevel(Effect.DISTORTION.ordinal))
+        rule.onNodeWithTag("fx-test-chord").performClick()
+        rule.onNodeWithContentDescription(name).performScrollTo().performClick()
+        rule.waitForIdle()
+        assertEquals(0f, NativeAudio.effectLevel(Effect.DISTORTION.ordinal))
+    }
+
     @Test fun instrumentSetupOpensAndReturnsToPlayableFretboard() {
         val strings = rule.activity.resources
         rule.onNodeWithTag("setup").performClick()

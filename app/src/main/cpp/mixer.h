@@ -42,6 +42,10 @@ public:
         if (index >= 0 && index < Effects::count) levels[index].store(value, std::memory_order_relaxed);
     }
 
+    float effect(int index) const {
+        return index >= 0 && index < Effects::count ? levels[index].load(std::memory_order_relaxed) : -1;
+    }
+
     void silence() { panic.store(true, std::memory_order_release); }
 
     void render(float* output, int count, int sampleRate) {

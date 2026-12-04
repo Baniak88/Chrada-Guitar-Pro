@@ -1,5 +1,9 @@
 package com.chrada.guitar
 
+import androidx.compose.ui.platform.testTag
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -164,9 +168,18 @@ internal fun EffectsPanel() {
                             modifier = Modifier.semantics { contentDescription = label }, enabled = editable)
                     }
                 }
-                TextButton(enabled = editable && Effect.entries.any { GuitarEffects.levels[it.ordinal] > 0f },
-                    onClick = { Effect.entries.forEach { GuitarEffects.set(it, 0f) } }) {
-                    Text(stringResource(R.string.all_effects_off))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    val scope = rememberCoroutineScope()
+                    FilledTonalButton({ scope.launch { strumTestChord() } }, Modifier.testTag("fx-test-chord")) {
+                        Icon(StudioIcons.Play, null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.test_chord))
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    TextButton(enabled = editable && Effect.entries.any { GuitarEffects.levels[it.ordinal] > 0f },
+                        onClick = { Effect.entries.forEach { GuitarEffects.set(it, 0f) } }) {
+                        Text(stringResource(R.string.all_effects_off))
+                    }
                 }
             }
             Effect.entries.chunked(columns).forEach { row ->
@@ -176,6 +189,16 @@ internal fun EffectsPanel() {
                 }
             }
         }
+    }
+}
+
+/** Strums an open E major chord on the current instrument so effect changes can be heard on this screen. */
+private suspend fun strumTestChord() {
+    val shape = listOf(0, 2, 2, 1, 0, 0)
+    Standard.notes.indices.forEach { GuitarNotes.release(it) }
+    shape.forEachIndexed { string, fret ->
+        GuitarNotes.pluck(string, Standard.notes[string] + fret, 0.72f)
+        delay(28)
     }
 }
 

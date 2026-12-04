@@ -137,6 +137,7 @@
     <string name="remove_chord_hint">Long-press a chord in the panel to remove it.</string>
     <string name="remove_chord">Remove %1$s</string>
     <string name="preset">Preset</string>
+    <string name="test_chord">Play test chord</string>
     <string name="all_effects_off">Turn all effects off</string>
     <string name="stop_backing">Stop backing track</string>
 </resources>

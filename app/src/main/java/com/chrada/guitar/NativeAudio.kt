@@ -10,6 +10,8 @@ internal object NativeAudio {
     external fun release(string: Int)
     external fun tick(accent: Boolean)
     external fun setEffect(index: Int, amount: Float)
+    /** The level the audio engine currently applies for an effect (for tests and diagnostics). */
+    external fun effectLevel(index: Int): Float
     external fun setRenderEffect(handle: Long, index: Int, amount: Float)
     external fun createRender(): Long
     external fun renderEvent(handle: Long, string: Int, note: Int, velocity: Int, bank: Int, technique: Int)

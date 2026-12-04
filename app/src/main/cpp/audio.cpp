@@ -7,6 +7,9 @@
 namespace {
 using Collection = std::array<std::unique_ptr<chrada::SampleBank>, 6>;
 std::shared_ptr<const Collection> samples;
+// Effect settings live here as well as in the mixer, so a stream restarted after a route change,
+// focus loss or rotation starts with the effects the player chose instead of a dry signal.
+std::array<std::atomic<float>, chrada::Effects::count> effectLevels{};
 
 chrada::Mixer::Banks mixerBanks(const Collection& library) {
     return {library[0].get(), library[1].get(), library[2].get(), library[3].get(),
@@ -21,6 +24,9 @@ public:
         auto bank = std::atomic_load(&samples);
         if (!bank) return false;
         mixer = std::make_unique<chrada::Mixer>(mixerBanks(*bank));
+        for (int index = 0; index < chrada::Effects::count; ++index) {
+            mixer->setEffect(index, effectLevels[index].load(std::memory_order_relaxed));
+        }
 
         oboe::AudioStreamBuilder builder;
         builder.setDirection(oboe::Direction::Output)
@@ -143,7 +149,15 @@ Java_com_chrada_guitar_NativeAudio_destroyRender(JNIEnv*, jobject, jlong handle)
 
 extern "C" JNIEXPORT void JNICALL
 Java_com_chrada_guitar_NativeAudio_setEffect(JNIEnv*, jobject, jint index, jfloat amount) {
+    if (index < 0 || index >= chrada::Effects::count) return;
+    effectLevels[index].store(amount, std::memory_order_relaxed);
     if (output.stream) output.mixer->setEffect(index, amount);
+}
+
+extern "C" JNIEXPORT jfloat JNICALL
+Java_com_chrada_guitar_NativeAudio_effectLevel(JNIEnv*, jobject, jint index) {
+    if (index < 0 || index >= chrada::Effects::count) return -1;
+    return output.mixer ? output.mixer->effect(index) : effectLevels[index].load(std::memory_order_relaxed);
 }
 
 extern "C" JNIEXPORT void JNICALL
